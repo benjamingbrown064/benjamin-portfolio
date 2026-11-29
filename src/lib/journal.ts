@@ -55,11 +55,13 @@ export const JOURNAL: JournalEntry[] = [
     date: "2026-11-27", // Ben, 29 Nov: dated 27 Nov (matches the cover lettering)
     category: "The Handover",
     issue: "No. 3",
-    excerpt: "Five things that changed in AI from 21 to 28 November, in plain English. What each one looks like in a real business, and one thing to do about it this week.",
+    excerpt: "Five things that changed in AI from 21 to 27 November, in plain English. What each one looks like in a real business, and one thing to do about it this week.",
     minutes: 7,
     cover: `${HANDOVER_3}/cover.jpg`, // Ben's export, Benjamin (34).zip
     coverAlt: "Ben Brown leaning on a table in a dark studio, arms folded. Lettering reads: The Handover, weekly AI roundup, number 3, 27 November 2026.",
     thumb: `${HANDOVER_3}/thumb.jpg`,
+    panel: `${HANDOVER_3}/panel.jpg`, // Ben's home panel image, Benjamin (35).zip (text-free, glow baked in)
+    panelPos: "50% 50%",
   },
   {
     slug: "the-1-percent-training-videos",
