@@ -305,3 +305,16 @@ html[data-theme="dark"] .dg-card.ink ul li,html[data-theme="dark"] .dg-card.ink 
 /* site (25 Nov, Ben): tall phone screenshots (.ax-shot) were stretched sideways. ".ax-body figure img" (width:100%) outranks
    ".ax-shot img" (width:auto), so the picture filled the panel width while max-height held its height. Keep its own shape. */
 .ax-body .ax-shot img{width:auto;max-width:100%}
+/* The Handover No. 3: three- and five-card rows (Ben, Benjamin (34).zip) */
+.dg-cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dg-cards.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dg-cards.c5 .dg-t{font-size:clamp(17px,1.45vw,18px);hyphens:manual;overflow-wrap:normal;word-break:normal} /* Ben, 29 Nov: no split words */
+.dg-cards.c5 .dg-card{padding-left:22px;padding-right:22px}
+.dg-cards.c5 .dg-k{white-space:nowrap}
+@media(max-width:1100px){.dg-cards.c5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.dg-cards.c3,.dg-cards.c5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.dg-cards.c3,.dg-cards.c5{grid-template-columns:minmax(0,1fr)}}
+.ax-body .ax-do+.ax-code,.ax-body .ax-do+.ax-steps{margin-top:12px}
+/* Skim highlights (orange text, no background) */
+.ax-body mark.hl{background:none;color:#C8410B;font-weight:600}
+html[data-theme="dark"] .ax-body mark.hl{color:#FF8A4C}
