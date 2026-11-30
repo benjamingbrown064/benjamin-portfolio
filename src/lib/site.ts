@@ -295,7 +295,7 @@ export function renderTextPage(file: string, opts: { url: string; title: string;
 <h1 class="ax-t rv">${esc(opts.title)}</h1>
 <p class="lede rv">${esc(opts.description)}</p>
 </div></header>
-<div class="w ax-w ax-body rv">
+<div class="w ax-w ax-body">
 ${body}
 </div>
 </article>
@@ -316,7 +316,7 @@ export function renderMessagePage(opts: { url: string; title: string; lede: stri
 <h1 class="ax-t rv">${esc(opts.title)}</h1>
 <p class="lede rv">${esc(opts.lede)}</p>
 </div></header>
-<div class="w ax-w ax-body rv">
+<div class="w ax-w ax-body">
 ${opts.body ?? ""}
 </div>
 </article>
@@ -324,7 +324,8 @@ ${opts.body ?? ""}
   return renderPage("journal-article", { url: opts.url, title: `${opts.title} · Benjamin Brown®`, description: opts.lede, main, noindex: true });
 }
 
-/** A journal entry: its body comes from site/content/journal/<slug>.html. Returns null for an unknown slug. */
+/** A journal entry: its body comes from site/content/journal/<slug>.html. Returns null for an unknown slug.
+ *  The body has no "rv" reveal: it needs 5% of the element on screen, which a long article never reaches on a desktop screen. */
 export function renderJournalEntry(slug: string): string | null {
   const i = JOURNAL.findIndex((e) => e.slug === slug);
   if (i < 0) return null;
@@ -358,7 +359,7 @@ ${css}<article class="ax${e.articleClass ? ` ${e.articleClass}` : ""}" data-scre
 <p class="lede rv">${esc(e.excerpt)}</p>
 </div></header>
 <div class="w"><figure class="ax-cover art${e.grey ? " grey" : ""} rv">${e.heroSmall ? `<picture><source media="(max-width:700px)" srcset="${e.heroSmall}">` : ""}<img src="${e.hero ?? e.cover}" alt="${esc(e.hero ? e.heroAlt ?? e.coverAlt : e.coverAlt)}" decoding="async" fetchpriority="high">${e.heroSmall ? "</picture>" : ""}</figure>${e.credit ? `<p class="ax-credit">${esc(e.credit)}</p>` : ""}</div>${lead ? `\n${lead}` : ""}
-<div class="w ax-w ax-body rv">
+<div class="w ax-w ax-body">
 ${body}
 </div>
 <div class="w ax-w"><div class="ax-by rv"><img src="/site/v13/ben-byline.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"><div><b>Ben</b></div></div></div>
