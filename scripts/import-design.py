@@ -339,6 +339,37 @@ def home_record(html):
                     lambda m: m.group(1) + "".join(rows) + m.group(2), html, "home record rows")
 
 
+def home_consolidate(html):
+    """Home page, consolidated (Ben's homepage-update export, Benjamin (3).zip, 3 Dec 2026). "What I do" (harness) and
+    the closing statement section are gone; "What I build" lives on as chips in the method's Build step
+    (design-blocks/method-stack.html, clicks in v13/home-ask.js). The equation moves up under Latest and takes the
+    "What I do" eyebrow plus the "aim" line. "The record" band becomes "On scoping": the NO statement on the stair
+    photo, after Pricing. Styles: public/site/v13/home-consolidate.css."""
+    html = must_sub(r'<section class="cx-sec hx2" id="harness".*?</section>\s*', "", html, "home what I do (harness)")
+    eq = re.search(r'<section class="sec dark eqx" id="innovation".*?</section>\s*', html, re.S)
+    if not eq:
+        raise SystemExit("home equation section not found")
+    html = html.replace(eq.group(0), "", 1)
+    eqx = must_sub(r'<span class="eyebrow">The equation</span>', '<span class="eyebrow">What I do</span>', eq.group(0), "equation eyebrow")
+    eqx = must_sub(r'(<p class="lede eqx-note rv">.*?</p>)', lambda m: m.group(1) + '\n<p class="lede eqx-note eqx-aim rv">The aim isn\u2019t fewer people. It\u2019s freer people, making the right decisions with the data in front of them.</p>', eqx, "equation aim line")
+    html = must_sub(r'(?=<section class="cx-sec cx-work" id="work")', lambda m: eqx, html, "home equation before work")
+    st = re.search(r'<section class="sec" data-screen-label="13 Statement">\s*(<div class="w say sx rv">.*?</div>)\s*</section>\s*', html, re.S)
+    if not st:
+        raise SystemExit("home statement section not found")
+    html = html.replace(st.group(0), "", 1)
+    say = st.group(1).replace('<div class="w say sx rv">', '<div class="say sx sx-side rv">', 1)
+    band = re.search(r'<section class="band ledger-band lr-band".*?</section>\s*', html, re.S)
+    if not band:
+        raise SystemExit("home record band not found")
+    html = html.replace(band.group(0), "", 1)
+    scoping = band.group(0)
+    scoping = scoping.replace('data-screen-label="06 The record"', 'data-screen-label="06 On scoping"', 1)
+    scoping = must_sub(r'<div class="w"><div class="ledger rv">.*?</div></div>\s*(?=</section>)', lambda m: '<div class="w">' + say + '</div>\n', scoping, "on scoping panel")
+    html = must_sub(r'(?=<section class="sec grey" id="testimonials")', lambda m: scoping, html, "on scoping after pricing")
+    html = html.replace("</head>", '<link rel="stylesheet" href="/site/v13/home-consolidate.css">\n</head>', 1)
+    return html.replace("</body>", '<script src="/site/v13/home-ask.js" defer></script>\n</body>', 1)
+
+
 def home_method_stack(html):
     """Home page: "The method, assembled" (Ben, 18 Nov 2026). A scroll section above the Methods list: a 3D device
     (Blender renders) gains one layer per stage of the method. Markup in design-blocks/method-stack.html; its
@@ -418,8 +449,7 @@ def structural_edits(src_rel, html):
         html = home_what_changes(html)
         html = home_side_project(html)
         html = home_method_stack(html)
-        html = home_what_i_build(html)
-        html = home_record(html)
+        # 3 Dec 2026: What I build and The record left the home page (home_consolidate). Their functions are kept.
         html = home_hide_sections(html)
         html = home_hero_flick(html)
         pricing = open(os.path.join(BLOCKS, "pricing.html"), encoding="utf-8").read().strip()
@@ -436,6 +466,7 @@ def structural_edits(src_rel, html):
         latest = open(os.path.join(BLOCKS, "latest.html"), encoding="utf-8").read().strip()
         html = must_sub(r'<section class="lt".*?</section>', lambda m: latest, html, "home latest panels")
         html = html.replace("</head>", '<link rel="stylesheet" href="/site/v13/latest.css">\n</head>', 1)
+        html = home_consolidate(html)
     if src_rel == "journal-article.html":
         # Long-form how-to articles (steps, tables, prompt blocks, diagrams): Ben's v12/article.css, 18 Nov 2026,
         # kept by hand in public/site/v13/article.css because it arrived with an article, not with a design export.
