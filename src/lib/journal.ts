@@ -47,8 +47,25 @@ const HANDOVER_2 = "/media/journal/the-handover-2";
 const HANDOVER_3 = "/media/journal/the-handover-3";
 
 const MUSE = "/media/journal/meta-muse-uk";
+const RIEMANN = "/media/journal/ai-who-works-for-whom";
 
 export const JOURNAL: JournalEntry[] = [
+  {
+    slug: "ai-who-works-for-whom",
+    title: "AI may have cracked maths’ biggest puzzle. Now the real question.",
+    date: "2026-11-30", // Ben, 3 Dec: dated 30 Nov
+    category: "Journal",
+    level: "Beginner · No experience needed",
+    excerpt: "An AI helped prove a problem that has beaten mathematicians for 167 years. Here’s what happened in plain English, where people think it goes next, and why I think the real question is who’s in charge.",
+    minutes: 4,
+    cover: `${RIEMANN}/cover-2x1.jpg`, // Ben's export, Benjamin.zip, 3 Dec 2026
+    coverAlt: "A lone figure stands in a dark library before a wall-sized chalkboard of equations. A lamp lights a laptop on the desk beside him.",
+    heroSmall: `${RIEMANN}/thumb.jpg`,
+    thumb: `${RIEMANN}/thumb.jpg`,
+    panel: `${RIEMANN}/panel.jpg`,
+    panelPos: "50% 50%",
+    css: ["/site/v13/ai-who-works-for-whom.css"],
+  },
   {
     slug: "the-handover-3",
     title: "This week, AI had its first review",
