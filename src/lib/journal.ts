@@ -48,8 +48,24 @@ const HANDOVER_3 = "/media/journal/the-handover-3";
 
 const MUSE = "/media/journal/meta-muse-uk";
 const RIEMANN = "/media/journal/ai-who-works-for-whom";
+const VOICE = "/media/journal/the-1-percent-voice-first";
 
 export const JOURNAL: JournalEntry[] = [
+  {
+    slug: "the-1-percent-voice-first",
+    title: "The 1%: stop typing, start talking",
+    date: "2026-12-02", // Ben, 3 Dec: dated 2 Dec
+    category: "The 1%",
+    issue: "No. 3",
+    level: "Beginner · No experience needed",
+    excerpt: "Don’t rebuild your business with AI. Get 1% better at one thing you do every day. This week, that’s how you get your thoughts into the computer.",
+    minutes: 7,
+    cover: `${VOICE}/cover.jpg`, // Ben's export, Benjamin (1).zip, 3 Dec 2026
+    coverAlt: "A woman on a sofa in warm sunlight talks into her phone. A voice note beside her becomes a clean email draft, ready to read and send.",
+    heroSmall: `${VOICE}/thumb.jpg`,
+    thumb: `${VOICE}/thumb.jpg`,
+    css: ["/site/v13/the-1-percent-voice-first.css"],
+  },
   {
     slug: "ai-who-works-for-whom",
     title: "AI may have cracked maths’ biggest puzzle. Now the real question.",
