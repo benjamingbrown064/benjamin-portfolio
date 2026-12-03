@@ -33,6 +33,8 @@ export type JournalEntry = {
   /** Home "Latest journal entry" panel image (tall crop); falls back to cover. panelPos is its object-position. */
   panel?: string;
   panelPos?: string;
+  /** Alt text for the panel image when it shows something different from the cover. Falls back to coverAlt. */
+  panelAlt?: string;
   /** Never shown as the home page "Latest journal entry" panel (Ben's call per article). */
   noFeature?: boolean;
   /** Extra class on the article element, e.g. "sc" for Ben's showcase layout (The 1% No. 2). */
@@ -64,6 +66,9 @@ export const JOURNAL: JournalEntry[] = [
     coverAlt: "A woman on a sofa in warm sunlight talks into her phone. A voice note beside her becomes a clean email draft, ready to read and send.",
     heroSmall: `${VOICE}/thumb.jpg`,
     thumb: `${VOICE}/thumb.jpg`,
+    panel: `${VOICE}/panel.jpg`, // Ben's text-free panel image, Benjamin (2).zip
+    panelPos: "58% 50%",
+    panelAlt: "A woman sits cross-legged on a sofa in warm sunlight, talking into her phone.",
     css: ["/site/v13/the-1-percent-voice-first.css"],
   },
   {
