@@ -53,7 +53,7 @@ export const JOURNAL: JournalEntry[] = [
   {
     slug: "ai-who-works-for-whom",
     title: "AI may have cracked maths’ biggest puzzle. Now the real question.",
-    date: "2026-12-03",
+    date: "2026-11-30", // Ben, 3 Dec: dated 30 Nov
     category: "Journal",
     level: "Beginner · No experience needed",
     excerpt: "An AI helped prove a problem that has beaten mathematicians for 167 years. Here’s what happened in plain English, where people think it goes next, and why I think the real question is who’s in charge.",
