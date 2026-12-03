@@ -161,7 +161,7 @@ function journalIndex(): string {
 function homeLatestJournal(): string {
   const e = JOURNAL.find((x) => !x.noFeature) ?? JOURNAL[0];
   const img = e.panel ?? e.cover;
-  return `<a class="lx" href="/journal/${e.slug}"><span class="lx-m"><img src="${img}" alt="${esc(e.coverAlt)}" loading="lazy" decoding="async" style="object-position:${e.panelPos ?? "50% 40%"}"></span><span class="lx-tag"><i></i>Latest journal entry</span><span class="lx-b"><span class="lx-x"><span class="lx-k">${journalDate(e.date)} · ${e.minutes} min read</span><span class="lx-t">${esc(e.title)}</span><span class="lx-s">${esc(e.excerpt)}</span></span><span class="lx-go" aria-hidden="true">${ARROW}</span></span></a>`;
+  return `<a class="lx" href="/journal/${e.slug}"><span class="lx-m"><img src="${img}" alt="${esc(e.panel ? e.panelAlt ?? e.coverAlt : e.coverAlt)}" loading="lazy" decoding="async" style="object-position:${e.panelPos ?? "50% 40%"}"></span><span class="lx-tag"><i></i>Latest journal entry</span><span class="lx-b"><span class="lx-x"><span class="lx-k">${journalDate(e.date)} · ${e.minutes} min read</span><span class="lx-t">${esc(e.title)}</span><span class="lx-s">${esc(e.excerpt)}</span></span><span class="lx-go" aria-hidden="true">${ARROW}</span></span></a>`;
 }
 
 /** Home page: the three-card journal section. Shown once there are three entries to fill it. */
