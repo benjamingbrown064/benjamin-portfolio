@@ -47,12 +47,28 @@ export type JournalEntry = {
 const HANDOVER_1 = "/media/journal/the-handover-1";
 const HANDOVER_2 = "/media/journal/the-handover-2";
 const HANDOVER_3 = "/media/journal/the-handover-3";
+const HANDOVER_4 = "/media/journal/the-handover-4";
 
 const MUSE = "/media/journal/meta-muse-uk";
 const RIEMANN = "/media/journal/ai-who-works-for-whom";
 const VOICE = "/media/journal/the-1-percent-voice-first";
 
 export const JOURNAL: JournalEntry[] = [
+  {
+    slug: "the-handover-4",
+    title: "This week, AI stopped waiting to be asked",
+    date: "2026-12-04", // Ben, 7 Dec: dated 4 Dec
+    category: "The Handover",
+    issue: "No. 4",
+    excerpt: "Five things that changed in AI from 30 November to 4 December, in plain English. What each one looks like in a real business, and one thing to do about it this week.",
+    minutes: 7,
+    cover: `${HANDOVER_4}/cover.jpg`, // Ben's export, Benjamin_Blog_04dec.zip
+    coverAlt: "Ben Brown leaning back on a table in a dark studio, hands resting on its edge. Lettering reads: The Handover, weekly AI roundup, number 4, 4 December 2026.",
+    thumb: `${HANDOVER_4}/thumb.jpg`,
+    panel: `${HANDOVER_4}/panel.jpg`, // Ben's text-free home panel image (glow baked in)
+    panelPos: "50% 50%",
+    panelAlt: "Ben Brown leaning back on a table in a dark studio, hands resting on its edge.",
+  },
   {
     slug: "the-1-percent-voice-first",
     title: "The 1%: stop typing, start talking",
