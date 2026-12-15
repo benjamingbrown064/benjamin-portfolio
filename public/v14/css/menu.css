@@ -1,0 +1,116 @@
+/* The site menu (see v14/js/menu.js), from the design export's menu.css. Always the header's black, in the light and the
+   dark theme alike. Small labels are a step larger than the export for readability. */
+
+/* the header's button: three bars at rest, a cross while the menu is open */
+.bbn-toggle.is-open > *{display:none !important}
+.bbn-toggle.is-open::before,.bbn-toggle.is-open::after{content:'';grid-area:1/1;width:19px;height:4px;border-radius:1px;background:currentColor;transform:rotate(45deg)}
+.bbn-toggle.is-open::after{transform:rotate(-45deg)}
+/* the chat button steps aside while the menu is open */
+.bbn-on button[aria-label="Ask Harvey"]{visibility:hidden}
+
+.bbn{--bbn-top:68px;--bbn-x:12px;--fs:clamp(30px,min(11.4vw,6.3vh),72px);
+  position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none;color:#F5F5F7;
+  font-family:var(--bb-sans,'Geist',Helvetica,Arial,sans-serif);-webkit-font-smoothing:antialiased}
+@supports (height:1dvh){.bbn{--fs:clamp(30px,min(11.4vw,6.3dvh),72px)}}
+.bbn *{box-sizing:border-box}
+.bbn.is-open{visibility:visible;pointer-events:auto}
+.bbn-sheet{position:absolute;inset:0;background:#000000;clip-path:polygon(0 0,100% 0,100% 0,0 0)}
+.bbn.is-open .bbn-sheet{clip-path:none;animation:bbn-drop .56s cubic-bezier(.65,0,.2,1)}
+.bbn.is-closing .bbn-sheet{animation:bbn-drop .36s cubic-bezier(.65,0,.35,1) reverse forwards}
+/* the sheet's leading edge is the site's wedge: the left side lands first */
+@keyframes bbn-drop{0%{clip-path:polygon(0 0,100% 0,100% 0,0 0)}60%{clip-path:polygon(0 0,100% 0,100% 64%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.bbn-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:calc(var(--bbn-top) + clamp(10px,2vh,22px)) max(var(--bbn-x),env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(var(--bbn-x),env(safe-area-inset-left));
+  display:flex;flex-direction:column;gap:clamp(12px,2.2vh,24px)}
+.bbn :focus-visible{outline:2px solid #E04434;outline-offset:3px}
+
+.bbn-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#A1A1A6}
+.bbn-cap{display:flex;align-items:center;gap:9px}
+.bbn-cap i{width:7px;height:7px;border-radius:1px;background:#E04434}
+.bbn-home{color:#F5F5F7;text-decoration:none;padding:6px 0 6px 12px}
+
+.bbn-list{display:flex;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.16)}
+.bbn-row{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto 14px;column-gap:8px;align-items:center;
+  padding:clamp(5px,1.05vh,13px) 0;border-top:1px solid rgba(255,255,255,.16);color:#F5F5F7;text-decoration:none;transition:opacity .2s ease}
+.bbn-row b{align-self:start;padding-top:calc(var(--fs)*var(--fit,1)*.16);font-size:12px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:#E04434}
+.bbn-label{display:block;overflow:hidden;font-family:var(--bb-display,'Anton',Impact,sans-serif);font-size:calc(var(--fs)*var(--fit,1));line-height:1.08;letter-spacing:.005em;text-transform:uppercase;white-space:nowrap}
+.bbn-label > span{display:block;transform:translateY(108%)}
+.bbn-label i{display:inline-block;width:.19em;height:.19em;margin-left:.07em;border-radius:1px;background:#E04434;transform:scale(0);transform-origin:0 100%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.bbn-row em{display:none;font-style:normal;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#A1A1A6;text-align:right}
+.bbn-row svg{opacity:.35;transition:opacity .2s ease,transform .2s ease}
+.bbn-row.is-here .bbn-label i,.bbn-row:focus-visible .bbn-label i,.bbn-row:active .bbn-label i{transform:scale(1)}
+.bbn-row:active svg{opacity:1;transform:translateX(3px)}
+.bbn.is-open .bbn-label > span{transform:none;transition:transform .62s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms + 190ms)}
+.bbn-row b,.bbn-row em,.bbn-row svg,.bbn-top,.bbn-side,.bbn-word{opacity:0}
+.bbn.is-open .bbn-row b,.bbn.is-open .bbn-row em,.bbn.is-open .bbn-top{opacity:1;transition:opacity .4s ease;transition-delay:calc(var(--i,0)*45ms + 260ms)}
+.bbn.is-open .bbn-row svg{opacity:.35;transition:opacity .2s ease,transform .2s ease}
+.bbn.is-open .bbn-side{opacity:1;transform:none;transition:opacity .45s ease .5s,transform .55s cubic-bezier(.2,.8,.2,1) .5s}
+.bbn-side{transform:translateY(14px);display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
+
+.bbn-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bbn-act{display:flex;align-items:center;gap:10px;min-height:clamp(46px,6.6vh,58px);padding:0 14px;border:0;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
+  color:#F5F5F7;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:left;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.bbn-act-main{background:#F5F5F7;color:#000000;box-shadow:none}
+.bbn-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+.bbn-clock{display:flex;flex-direction:column;gap:5px}
+.bbn-clock span{font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#A1A1A6}
+.bbn-clock b{font-family:var(--bb-display,'Anton',Impact,sans-serif);font-size:clamp(24px,3.6vh,34px);line-height:1;font-weight:400;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.bbn-reach{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);font-size:15px}
+.bbn-reach a{color:#F5F5F7;text-decoration:none}
+.bbn-reach a + a{color:#A1A1A6}
+.bbn-word{display:none;margin-top:auto;color:#F5F5F7}
+.bbn-word svg{display:block;width:100%;height:auto}
+.bbn.is-open .bbn-word{opacity:.1;transition:opacity .6s ease .55s}
+
+/* the site's own link rule dims and darkens any link under the pointer: not in here */
+.bbn a:hover{opacity:1}
+.bbn-row:hover,.bbn-act:hover,.bbn-home:hover,.bbn-reach a:hover{color:#F5F5F7}
+.bbn-act-main:hover{color:#000000}
+.bbn-reach a + a:hover{color:#A1A1A6}
+@media (hover:hover){
+  .bbn-list:hover .bbn-row:not(:hover){opacity:.42}
+  .bbn-row:hover .bbn-label i{transform:scale(1)}
+  .bbn.is-open .bbn-row:hover svg{opacity:1;transform:translateX(4px)}
+  .bbn-act:hover{background:#F5F5F7;color:#000000;box-shadow:none}
+  .bbn-act-main:hover{background:#E04434}
+  .bbn-home:hover,.bbn-reach a:hover{color:#E04434}
+}
+/* from a large phone on its side up: each page gets its line of description */
+@media (min-width:600px){
+  .bbn-row{grid-template-columns:38px minmax(0,1fr) auto 16px;column-gap:14px}
+  .bbn-row em{display:block}
+  .bbn-acts{grid-template-columns:repeat(4,1fr)}
+}
+/* tablets on their side and narrow desktop windows: pages on the left, everything else in a column on the right */
+@media (min-width:900px){
+  .bbn{--fs:clamp(40px,min(6vw,9vh),100px)}
+  .bbn-scroll{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,32vw,360px);grid-template-rows:auto 1fr auto;column-gap:clamp(36px,6vw,110px);row-gap:clamp(14px,2.4vh,26px);align-content:start}
+  .bbn-top,.bbn-word{grid-column:1/-1}
+  .bbn-list{align-self:start}
+  .bbn-side{align-self:start}
+  .bbn-acts{grid-template-columns:1fr 1fr}
+  .bbn-act{min-height:64px}
+  .bbn-row{padding:clamp(6px,1.3vh,16px) 0}
+  .bbn-row em{display:none}
+}
+/* a phone on its side: little height, so the pages go two across and the wordmark stays away */
+@media (max-height:520px){
+  .bbn{--fs:clamp(22px,8.6vh,40px)}
+  .bbn-scroll{display:flex;gap:10px}
+  .bbn-list{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+  .bbn-row{padding:4px 0}
+  .bbn-row em{display:none}
+  .bbn-acts{grid-template-columns:repeat(4,1fr)}
+  .bbn-act{min-height:44px}
+  .bbn-meta{grid-template-columns:auto auto 1fr;align-items:end;gap:8px 22px}
+  .bbn-clock{flex-direction:row;align-items:baseline;gap:8px}
+  .bbn-clock b{font-size:22px}
+  .bbn-reach{grid-column:auto;padding-top:0;border-top:0;justify-content:flex-end}
+  .bbn-word{display:none}
+}
+@media (max-height:520px) and (max-width:599px){.bbn-acts{grid-template-columns:1fr 1fr}.bbn-meta{grid-template-columns:1fr 1fr}.bbn-reach{grid-column:1/-1;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){
+  .bbn *,.bbn-toggle::before,.bbn-toggle::after{animation:none !important;transition:none !important}
+  .bbn.is-open .bbn-sheet{clip-path:none}
+  .bbn.is-closing{visibility:hidden}
+}
