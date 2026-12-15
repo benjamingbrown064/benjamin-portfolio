@@ -105,7 +105,8 @@ test("years building is worked out, not typed", async () => {
 test("case studies show their text before any script runs", async () => {
   for (const p of ["/work/warrantyos", "/work/govscape", "/work/wilbolaw"]) {
     const html = await (await fetch(BASE + p)).text();
-    const main = html.match(/<main[^>]*data-prerendered[^>]*>([\s\S]*?)<\/main>/);
+    // v14 pages are served as plain HTML; the earlier design marks its prerendered copy with data-prerendered.
+    const main = html.match(/<main[^>]*(?:data-prerendered|id="main")[^>]*>([\s\S]*?)<\/main>/);
     assert.ok(main, `${p} has a prerendered main`);
     const words = main[1].replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     assert.ok(words > 300, `${p} prerendered words: ${words}`);
