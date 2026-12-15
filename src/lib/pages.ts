@@ -8,9 +8,9 @@ import { renderV14 } from "./v14";
 // v14: pages already on the new design are read as served (renderV14), the rest from site/pages.
 const PAGES: { file: string; path: string; name: string; v14?: boolean }[] = [
   { file: "home", path: "/", name: "Home page", v14: true },
-  { file: "work", path: "/work", name: "Work (all projects)" },
+  { file: "work", path: "/work", name: "Work (all projects)", v14: true },
   { file: "work-taskbox", path: "/work/taskbox", name: "Taskbox case study" },
-  { file: "work-warrantyos", path: "/work/warrantyos", name: "WarrantyOS case study" },
+  { file: "work-warrantyos", path: "/work/warrantyos", name: "WarrantyOS case study", v14: true },
   { file: "work-govscape", path: "/work/govscape", name: "Govscape case study" },
   { file: "work-wilbolaw", path: "/work/wilbolaw", name: "WilboLaw case study" },
   { file: "method", path: "/method", name: "The method", v14: true },
