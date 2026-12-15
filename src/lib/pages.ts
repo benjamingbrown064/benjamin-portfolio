@@ -3,9 +3,11 @@
 // Sections that have an id are marked, so Toto can point the visitor at one (see show_section).
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { renderV14 } from "./v14";
 
-const PAGES: { file: string; path: string; name: string }[] = [
-  { file: "home", path: "/", name: "Home page" },
+// v14: pages already on the new design are read as served (renderV14), the rest from site/pages.
+const PAGES: { file: string; path: string; name: string; v14?: boolean }[] = [
+  { file: "home", path: "/", name: "Home page", v14: true },
   { file: "work", path: "/work", name: "Work (all projects)" },
   { file: "work-taskbox", path: "/work/taskbox", name: "Taskbox case study" },
   { file: "work-warrantyos", path: "/work/warrantyos", name: "WarrantyOS case study" },
@@ -42,7 +44,7 @@ export function siteText(): string {
   const parts: string[] = [];
   for (const p of PAGES) {
     try {
-      const html = readFileSync(path.join(process.cwd(), "site", "pages", `${p.file}.html`), "utf8");
+      const html = p.v14 ? renderV14(p.file, { url: p.path }) : readFileSync(path.join(process.cwd(), "site", "pages", `${p.file}.html`), "utf8");
       parts.push(`=== PAGE ${p.path} (${p.name}) ===\n${pageText(html).slice(0, 18000)}`);
     } catch {
       // a missing page is left out

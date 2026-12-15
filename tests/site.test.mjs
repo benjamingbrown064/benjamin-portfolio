@@ -52,6 +52,23 @@ test("journal articles linked from /journal all render", async () => {
   for (const l of links) assert.equal((await fetch(BASE + l)).status, 200, l);
 });
 
+test("v14 home: every section's words are in the served HTML, with both currencies", async () => {
+  const html = await (await fetch(BASE + "/")).text();
+  for (const words of ["1% better.", "Four steps.", "Put your own", "The same team.", "Ten areas.", "Seventeen years.", "Built, shipped,", "What I build", "in week one", "Start small.", "What is 1% worth", "UK Studio"]) {
+    assert.ok(html.includes(words), `home has "${words}"`);
+  }
+  assert.match(html, /<span class="gbp">£5,000<\/span><span class="usd">\$6,600<\/span>/, "discovery price in pounds and dollars");
+  assert.match(html, /data-cur="usd"/, "dollars until the page says otherwise");
+  assert.doesNotMatch(html, /react(-dom)?\.production/, "no React runtime on the page");
+});
+
+test("v14 home: a visitor's country is passed to the page in the bb_cc cookie", async () => {
+  const res = await fetch(BASE + "/", { headers: { "x-vercel-ip-country": "GB" } });
+  assert.match(res.headers.get("set-cookie") ?? "", /bb_cc=GB/);
+  const again = await fetch(BASE + "/", { headers: { "x-vercel-ip-country": "GB", cookie: "bb_cc=GB" } });
+  assert.equal(again.headers.get("set-cookie"), null, "set once, not on every visit");
+});
+
 test("unknown page is a 404", async () => {
   assert.equal((await fetch(BASE + "/no-such-page-" + RUN)).status, 404);
 });
