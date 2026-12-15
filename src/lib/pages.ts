@@ -17,7 +17,8 @@ const PAGES: { file: string; path: string; name: string; v14?: boolean }[] = [
   { file: "one-percent", path: "/one-percent", name: "What 1% is worth (calculator)", v14: true },
   { file: "about", path: "/about", name: "About Ben", v14: true },
   { file: "founders", path: "/founders", name: "For founders", v14: true },
-  { file: "contact", path: "/contact", name: "Let's talk" },
+  { file: "first-read", path: "/first-read", name: "The first read (free questionnaire)", v14: true },
+  { file: "contact", path: "/contact", name: "Let's talk", v14: true },
 ];
 
 function clean(s: string): string {

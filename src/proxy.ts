@@ -15,5 +15,5 @@ export function proxy(request: NextRequest) {
 
 // Only the pages built on the v14 design. Add each new v14 page here (docs/v14.md).
 export const config = {
-  matcher: ["/", "/one-percent", "/method", "/about", "/founders"],
+  matcher: ["/", "/one-percent", "/method", "/about", "/founders", "/contact"],
 };
