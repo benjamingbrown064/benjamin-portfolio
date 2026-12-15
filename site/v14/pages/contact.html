@@ -1,0 +1,207 @@
+<!--page title="Let's talk · Benjamin Brown®" description="Start a project, book the discovery appraisal, send files for live work, report a bug, ask for support or request training and marketing materials. A reply within one working day." css="motion,contact" js="contact"-->
+<main id="main">
+
+<!-- 01 LET'S TALK: the details on the left, the form on the right (stacked on a phone) -->
+<section class="chero" id="start" aria-labelledby="c-h1">
+  <div class="wrap chero-in">
+    <div class="cinfo">
+      <div class="lbl"><span class="lbl-a"><b class="sig">01</b> / Let's talk</span><span class="lbl-b">One working day</span></div>
+      <h1 class="cinfo-h" id="c-h1"><span class="bbm-rise"><span>Start here<span class="stop">.</span></span></span></h1>
+      <p class="cinfo-p bbm-late">A new project, the discovery appraisal, files for live work, a bug, a support request or materials for your team. Pick one and I'll only ask what I need.</p>
+      <dl class="cmeta">
+        <div><dt>Reply</dt><dd>Within one working day</dd></div>
+        <div><dt>Studios</dt><dd>York, United Kingdom<br>Costa Mesa, California</dd></div>
+        <div><dt>Hours</dt><dd>Mon to Fri, 9 to 6 UK and Pacific time</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{facts.email}}">{{facts.email}}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+19498670232">+1 (949) 867-0232</a></dd></div>
+      </dl>
+      <div class="cinfo-go">
+        <button type="button" class="cinfo-a" data-bb-book>Rather talk it through? <u>Grab a coffee</u> →</button>
+        <a class="cinfo-a" href="/first-read">Not sure what you need? <u>Take the first read</u> →</a>
+      </div>
+    </div>
+
+    <div class="cform">
+      <form class="cpanel" data-bbc-panel data-kind="pick" data-route="" novalidate aria-labelledby="c-q-type" action="/api/requests" method="post">
+
+        <div class="cform-on">
+          <div class="ctop">
+            <span class="ctop-l"><i class="sq" aria-hidden="true"></i>
+              <span data-lbl="type">Start here</span><span data-lbl="project" hidden>The project</span><span data-lbl="discovery" hidden>Discovery</span><span data-lbl="details" hidden>The details</span><span data-lbl="files" hidden>Files</span><span data-lbl="you" hidden>You</span><span data-lbl="review" hidden>Review</span>
+            </span>
+            <span class="ctop-n" data-count hidden><span class="sr">Step </span><b data-n>02</b><span aria-hidden="true"> / </span><span class="sr"> of </span><span data-t>10</span></span>
+          </div>
+          <div class="cbars" aria-hidden="true" data-bars></div>
+
+          <!-- step: route -->
+          <fieldset class="cq" data-q="type">
+            <legend class="cq-h" id="c-q-type" tabindex="-1">How can I help?</legend>
+            <p class="cq-sub">Pick one.</p>
+            <div class="ctiles">
+              <button type="button" class="ctile" data-route-pick="project" aria-pressed="false"><span class="ctile-n">01</span><span class="ctile-t"><b>New project</b><span>Something you want built.</span></span><span class="cgo" aria-hidden="true">→</span></button>
+              <button type="button" class="ctile" data-route-pick="discovery" aria-pressed="false"><span class="ctile-n">02</span><span class="ctile-t"><b>Discovery</b><span>An appraisal of where the business is and where to go next. {{cur.discovery}}, fixed fee.</span></span><span class="cgo" aria-hidden="true">→</span></button>
+              <button type="button" class="ctile" data-route-pick="files" aria-pressed="false"><span class="ctile-n">03</span><span class="ctile-t"><b>Project files</b><span>Specs, documents or details for live work.</span></span><span class="cgo" aria-hidden="true">→</span></button>
+              <button type="button" class="ctile" data-route-pick="bug" aria-pressed="false"><span class="ctile-n">04</span><span class="ctile-t"><b>Report a bug</b><span>Something is broken or behaving oddly.</span></span><span class="cgo" aria-hidden="true">→</span></button>
+              <button type="button" class="ctile" data-route-pick="support" aria-pressed="false"><span class="ctile-n">05</span><span class="ctile-t"><b>Support request</b><span>Help, access or a small change.</span></span><span class="cgo" aria-hidden="true">→</span></button>
+              <button type="button" class="ctile" data-route-pick="assets" aria-pressed="false"><span class="ctile-n">06</span><span class="ctile-t"><b>Request assets</b><span>Training or marketing materials.</span></span><span class="cgo" aria-hidden="true">→</span></button>
+            </div>
+          </fieldset>
+
+          <!-- step: what are you building (project) / the business (discovery) -->
+          <div class="cq" data-q="build" hidden>
+            <h2 class="cq-h" tabindex="-1"><span class="not-disc">What are you trying to build?</span><span class="only-disc">What's the business, and what's on your mind?</span></h2>
+            <p class="cq-sub"><span class="not-disc">The problem, who it is for, and where you are up to. Rough is fine.</span><span class="only-disc">The discovery is a paid appraisal, {{cur.discovery}} fixed fee. Tell me what the business does and what you want to work out. Rough is fine.</span></p>
+            <label class="sr" for="c-build"><span class="not-disc">What are you trying to build?</span><span class="only-disc">What's the business, and what's on your mind?</span></label>
+            <textarea class="cfield" id="c-build" name="brief" rows="7" maxlength="6000" placeholder="Start anywhere."></textarea>
+            <span class="cnote">Bullet points are fine. So is a single line.</span>
+          </div>
+
+          <!-- step: the details (files, bug, support, assets) -->
+          <div class="cq" data-q="tell" hidden>
+            <h2 class="cq-h" tabindex="-1">Tell me what you need.</h2>
+            <p class="cq-sub">As much or as little as you like. I'll only ask what I need.</p>
+            <label class="sr" for="c-tell">Tell me what you need.</label>
+            <textarea class="cfield" id="c-tell" name="brief" rows="7" maxlength="6000" placeholder="Start anywhere."></textarea>
+            <span class="cnote">Bullet points are fine. So is a single line.</span>
+          </div>
+
+          <!-- step: stage -->
+          <fieldset class="cq" data-q="stage" hidden>
+            <legend class="cq-h" tabindex="-1">Where are you up to?</legend>
+            <div class="crows">
+              <button type="button" class="crow" data-opt="Just an idea"><span class="crow-l">A</span><span>Just an idea</span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt="Designs or a spec"><span class="crow-l">B</span><span>Designs or a spec</span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt="Live product"><span class="crow-l">C</span><span>Live product</span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt="Needs a rebuild"><span class="crow-l">D</span><span>Needs a rebuild</span>{{icon.check}}</button>
+            </div>
+          </fieldset>
+
+          <!-- step: budget (both currencies; the visitor's shows) -->
+          <fieldset class="cq" data-q="budget" hidden>
+            <legend class="cq-h" tabindex="-1">What is the budget?</legend>
+            <p class="cq-sub">A fixed-scope project starts at {{cur.project}}.</p>
+            <div class="crows">
+              <button type="button" class="crow" data-opt-gbp="Under £8k" data-opt-usd="Under $10k"><span class="crow-l">A</span><span><span class="gbp">Under £8k</span><span class="usd">Under $10k</span></span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt-gbp="£8k to £20k" data-opt-usd="$10k to $25k"><span class="crow-l">B</span><span><span class="gbp">£8k to £20k</span><span class="usd">$10k to $25k</span></span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt-gbp="£20k to £40k" data-opt-usd="$25k to $50k"><span class="crow-l">C</span><span><span class="gbp">£20k to £40k</span><span class="usd">$25k to $50k</span></span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt-gbp="£40k to £80k" data-opt-usd="$50k to $100k"><span class="crow-l">D</span><span><span class="gbp">£40k to £80k</span><span class="usd">$50k to $100k</span></span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt-gbp="£80k+" data-opt-usd="$100k+"><span class="crow-l">E</span><span><span class="gbp">£80k+</span><span class="usd">$100k+</span></span>{{icon.check}}</button>
+            </div>
+          </fieldset>
+
+          <!-- step: when -->
+          <fieldset class="cq" data-q="when" hidden>
+            <legend class="cq-h" tabindex="-1">When do you need it?</legend>
+            <div class="crows">
+              <button type="button" class="crow" data-opt="As soon as possible"><span class="crow-l">A</span><span>As soon as possible</span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt="In 1 to 3 months"><span class="crow-l">B</span><span>In 1 to 3 months</span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt="In 3 months or more"><span class="crow-l">C</span><span>In 3 months or more</span>{{icon.check}}</button>
+              <button type="button" class="crow" data-opt="Just exploring"><span class="crow-l">D</span><span>Just exploring</span>{{icon.check}}</button>
+            </div>
+          </fieldset>
+
+          <!-- step: files (sent straight to private storage after the request is saved) -->
+          <div class="cq" data-q="share" hidden>
+            <h2 class="cq-h" tabindex="-1">Anything useful to share?</h2>
+            <p class="cq-sub"><span class="not-files">Decks, specs, sketches. Optional.</span><span class="only-files">The specs, documents or screenshots for the work. Optional.</span></p>
+            <label class="cdrop" for="c-files" data-drop>
+              <input class="sr" type="file" id="c-files" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.log,.md,.png,.jpg,.jpeg,.gif,.webp,.heic,.svg,.mp4,.mov,.webm,.zip,.fig,.key,.pages,.numbers">
+              <span class="cdrop-ic" aria-hidden="true">{{icon.upload}}</span>
+              <span class="cdrop-t"><span class="cdrop-fine">Drop files here or browse</span><span class="cdrop-touch">Choose files</span></span>
+              <span class="cdrop-s">Up to 5 files, 25 MB each</span>
+            </label>
+            <ul class="cfiles" data-files></ul>
+            <p class="cfile-err" data-file-err="max" hidden role="alert">That's the five. Email anything else after I reply.</p>
+            <p class="cfile-err" data-file-err="size" hidden role="alert">One file is over 25 MB. Share a link to it in your message instead.</p>
+            <p class="cfile-err" data-file-err="type" hidden role="alert">One file is not a type that can be sent here. Share a link to it in your message instead.</p>
+            <template data-file-row><li><span class="cfile-n"></span><button type="button" class="cfile-x" aria-label="Remove this file">{{icon.close}}</button></li></template>
+          </div>
+
+          <!-- step: name -->
+          <div class="cq" data-q="name" hidden>
+            <h2 class="cq-h" tabindex="-1"><label for="c-name">What should I call you?</label></h2>
+            <input class="cfield cfield-1" id="c-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Your name" required>
+            <p class="cfield-err" data-need="name" hidden role="alert">A name, please, so I know who I'm replying to.</p>
+          </div>
+
+          <!-- step: email -->
+          <div class="cq" data-q="email" hidden>
+            <h2 class="cq-h" tabindex="-1"><label for="c-email">Where should I reply?</label></h2>
+            <input class="cfield cfield-1" id="c-email" name="email" type="email" maxlength="200" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+            <p class="cfield-err" data-need="email" hidden role="alert">That email doesn't look right. Check it and try again.</p>
+          </div>
+
+          <!-- step: company -->
+          <div class="cq" data-q="company" hidden>
+            <h2 class="cq-h" tabindex="-1"><label for="c-company">Which company or team?</label></h2>
+            <input class="cfield cfield-1" id="c-company" name="company" type="text" maxlength="160" autocomplete="organization" placeholder="Company or team">
+            <span class="cnote">Optional.</span>
+          </div>
+
+          <!-- step: review -->
+          <div class="cq" data-q="review" hidden>
+            <h2 class="cq-h" tabindex="-1">Read it back.</h2>
+            <p class="cq-sub">It lands with me at {{facts.email}}. A reply within one working day.</p>
+            <div class="crev">
+              <div class="crev-top"><span class="crev-k">Request</span>
+                <b class="crev-type"><span data-rt="project">New project</span><span data-rt="discovery">Discovery</span><span data-rt="files">Project files</span><span data-rt="bug">Report a bug</span><span data-rt="support">Support request</span><span data-rt="assets">Request assets</span></b>
+                <button type="button" class="cedit" data-edit="type">Change</button>
+              </div>
+              <div class="crev-r" data-rv="build"><span class="crev-q"><span class="not-disc">What are you trying to build?</span><span class="only-disc">What's the business?</span></span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="build">Edit</button></div>
+              <div class="crev-r" data-rv="tell"><span class="crev-q">Tell me what you need.</span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="tell">Edit</button></div>
+              <div class="crev-r" data-rv="stage"><span class="crev-q">Where are you up to?</span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="stage">Edit</button></div>
+              <div class="crev-r" data-rv="budget"><span class="crev-q">What is the budget?</span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="budget">Edit</button></div>
+              <div class="crev-r" data-rv="when"><span class="crev-q">When do you need it?</span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="when">Edit</button></div>
+              <div class="crev-r" data-rv="share"><span class="crev-q">Anything useful to share?</span><span class="crev-a" data-a></span><span class="crev-none">No files</span><button type="button" class="cedit" data-edit="share">Edit</button></div>
+              <div class="crev-r" data-rv="name"><span class="crev-q">What should I call you?</span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="name">Edit</button></div>
+              <div class="crev-r" data-rv="email"><span class="crev-q">Where should I reply?</span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="email">Edit</button></div>
+              <div class="crev-r" data-rv="company"><span class="crev-q">Which company or team?</span><span class="crev-a" data-a></span><span class="crev-none">Not given</span><button type="button" class="cedit" data-edit="company">Edit</button></div>
+            </div>
+            <div class="cerr" data-send-err hidden role="alert">
+              <p><b>That didn't send.</b> <span data-err-msg>Please try again in a moment.</span></p>
+              <p>Your answers are still here. Or email me at <a href="mailto:{{facts.email}}">{{facts.email}}</a>.</p>
+            </div>
+          </div>
+
+          <div class="cnav">
+            <button type="button" class="cbtn2" data-back hidden><span aria-hidden="true">← </span>Back</button>
+            <span class="chint" aria-hidden="true">
+              <span data-hint="pick">Press 1 to 6</span><span data-hint="choice4">Press A to D</span><span data-hint="choice5">Press A to E</span><span data-hint="text">Ctrl + Enter</span><span data-hint="input">Press Enter</span>
+            </span>
+            <button type="button" class="cbtn" data-next hidden>Continue <span aria-hidden="true">→</span></button>
+            <button type="submit" class="cbtn" data-send hidden><span class="csend-a">Send it <span aria-hidden="true">→</span></span><span class="csend-b">Sending…</span></button>
+          </div>
+        </div>
+
+        <!-- sent -->
+        <div class="cdone" data-done hidden tabindex="-1" aria-labelledby="c-done-h">
+          <span class="cdone-ic" aria-hidden="true">{{icon.check}}</span>
+          <span class="cdone-ref" data-ref-line hidden>Reference <b data-ref></b></span>
+          <h2 class="cdone-h" id="c-done-h">Thanks, <span data-done-name>there</span>. It's with me<span class="stop">.</span></h2>
+          <p class="cdone-p">A reply within one working day, from a person. A copy of the reference is on its way to your inbox.</p>
+          <p class="cdone-warn" data-up-fail hidden>Some files didn't upload: <span data-up-names></span>. Reply to my email with them attached.</p>
+          <button type="button" class="cbtn2" data-restart>Start a new one</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<div class="cut cut-down to-black c-cut-m" aria-hidden="true"></div>
+
+</main>
+<!--closing-->
+<section class="next" id="ask" aria-labelledby="next-h">
+  <div class="lbl inl"><span class="lbl-a"><b class="sig">02</b> / Benjamin Brown</span><span class="lbl-b">Since 2009</span></div>
+  <div class="next-in">
+    <h2 class="h2 next-h bbm-in" id="next-h">Or grab a coffee<span class="stop">.</span></h2>
+    <div class="next-say">
+      <p class="lede">Thirty minutes, virtual or in person. Bring the problem.</p>
+      <div class="btns">
+        <button type="button" class="btn on-dark" data-bb-book><span>Let's grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
+        <a class="btn sec on-dark" href="/first-read"><span>Take the first read</span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="next-ask" data-bb-chat>Not sure yet? <u>Ask Harvey</u>, my AI assistant →</button>
+    </div>
+  </div>
+</section>
+<!--/closing-->
