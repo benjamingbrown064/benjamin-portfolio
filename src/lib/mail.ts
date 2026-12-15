@@ -88,7 +88,7 @@ export function receiptContent(r: Receipt): { subject: string; lines: string[]; 
         hello,
         "Here is the sum you worked out on my calculator.",
         ...calcLines(r.result),
-        "It leaves things out: tax, the cost of making the change, and how long it takes. It is a starting point, not a forecast.",
+        "It is an illustration, not a forecast. A price rise assumes you sell the same amount, a cost saving is never free to make, and a multiple is an opinion until someone writes a cheque.",
         "If you want to find where your 1% is, reply to this email or book a coffee on the site.",
         ...sign,
       ],
