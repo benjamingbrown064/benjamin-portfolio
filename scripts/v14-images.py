@@ -37,6 +37,11 @@ IMAGES = {
     "ben-office.jpg": ("ben-office", [700, 1200], 70),
     "ben-studio-wide.jpg": ("ben-studio-wide", [800, 1400], 70),
     "ben-stair.jpg": ("ben-stair", [700, 1200], 70),
+    "ascra.jpg": ("ascra", [600, 1000], 70),
+    "ghost.jpg": ("ghost", [600, 1000], 70),
+    "wos-hero.jpg": ("wos-hero", [800, 1400, 2000], 70),
+    "wos-showroom.jpg": ("wos-showroom", [700, 1400], 70),
+    "wos-tech.jpg": ("wos-tech", [700, 1400], 70),
 }
 # name in the export -> (name on the site, height in pixels: twice the 28px the logo is shown at)
 LOGOS = {
