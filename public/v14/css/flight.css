@@ -1,0 +1,54 @@
+/* v14 · the York to Orange County flight on the about page (from the export's assets/css/flight.css).
+   One ten-second loop: the plane takes off from York, flies the route while the red trail draws behind it, lands at
+   Orange County (the pin pings), fades, and the trail clears for the next loop. about.js holds the loop at its start
+   until the map is on screen. With reduced motion nothing moves and the flight shows finished: trail drawn, plane landed. */
+.bbf-plane{offset-anchor:center;offset-rotate:auto;animation:bbf-fly 10s linear infinite}
+.bbf-alt{animation:bbf-alt 10s ease-in-out infinite}
+.bbf-trail{stroke-dasharray:1 1;animation:bbf-trail 10s linear infinite}
+.bbf-ring-out{animation:bbf-ping-out 10s ease-out infinite}
+.bbf-ring-in{animation:bbf-ping-in 10s ease-out infinite}
+.bbf-glow{animation:bbf-glow 10s ease-in-out infinite}
+/* waiting for the map to scroll into view (about.js) */
+.fl-wait .bbf-plane,.fl-wait .bbf-alt,.fl-wait .bbf-trail,.fl-wait .bbf-ring-out,.fl-wait .bbf-ring-in,.fl-wait .bbf-glow{animation-play-state:paused}
+@keyframes bbf-fly{
+  0%{offset-distance:0%;opacity:0}
+  6%{offset-distance:0%;opacity:1;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+  72%{offset-distance:100%;opacity:1}
+  80%{offset-distance:100%;opacity:0}
+  100%{offset-distance:100%;opacity:0}
+}
+@keyframes bbf-trail{
+  0%{stroke-dashoffset:1;opacity:1}
+  6%{stroke-dashoffset:1;opacity:1;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+  72%{stroke-dashoffset:0;opacity:1}
+  90%{stroke-dashoffset:0;opacity:1}
+  98%{stroke-dashoffset:0;opacity:0}
+  100%{stroke-dashoffset:1;opacity:0}
+}
+@keyframes bbf-alt{
+  0%,6%{transform:scale(.55)}
+  39%{transform:scale(1.05)}
+  72%,100%{transform:scale(.55)}
+}
+@keyframes bbf-ping-out{
+  0%{transform:scale(.6);opacity:0}
+  2%{opacity:.8}
+  18%,100%{transform:scale(3.4);opacity:0}
+}
+@keyframes bbf-ping-in{
+  0%,70%{transform:scale(.6);opacity:0}
+  72%{opacity:.9}
+  90%,100%{transform:scale(4);opacity:0}
+}
+@keyframes bbf-glow{
+  0%,70%{box-shadow:0 0 0 4px rgba(224,68,52,.18)}
+  74%{box-shadow:0 0 0 10px rgba(224,68,52,.35)}
+  90%,100%{box-shadow:0 0 0 4px rgba(224,68,52,.18)}
+}
+/* at rest (reduced motion): the flight has landed */
+.bbf-trail{stroke-dashoffset:0}
+.bbf-plane{offset-distance:100%}
+.bbf-alt{transform:scale(.55)}
+@media (prefers-reduced-motion:reduce){
+  .bbf-plane,.bbf-alt,.bbf-trail,.bbf-ring-out,.bbf-ring-in,.bbf-glow{animation:none}
+}
