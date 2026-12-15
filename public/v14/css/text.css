@@ -22,3 +22,4 @@
   .tx{padding-top:calc(var(--pad) + 72px)}
   .tx-body{margin-top:64px}
 }
+.tx-body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;color:var(--ink)}
