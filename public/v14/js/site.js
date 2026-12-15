@@ -79,11 +79,47 @@
     if (!get(KEY) && typeof window.gtag === 'function' && /(^|\.)benjaminbrown\.co$/.test(location.hostname)) setTimeout(show, 1200);
   })();
 
+  /* ---------- the Harvey button steps aside: on a phone it sits over the page's right edge, so whenever a control, a
+     section label or a heading is under it, it slides out of the way until the page moves on (Harvey stays in the menu) ---------- */
+  (function () {
+    var fab = document.querySelector('.fab');
+    if (!fab || !document.elementsFromPoint) return;
+    var SEL = 'a,button,input,select,textarea,label,summary,[role=tab],[role=button],[tabindex],.lbl,h1,h2,h3';
+    var queued = false;
+    function covered() {
+      var r = fab.getBoundingClientRect(), pad = 6, pts = [];
+      for (var gx = 0; gx < 4; gx++) for (var gy = 0; gy < 4; gy++) {
+        pts.push([r.left - pad + (r.width + pad * 2) * gx / 3, r.top - pad + (r.height + pad * 2) * gy / 3]);
+      }
+      for (var i = 0; i < pts.length; i++) {
+        var els = document.elementsFromPoint(Math.min(window.innerWidth - 1, Math.max(0, pts[i][0])), Math.min(window.innerHeight - 1, Math.max(0, pts[i][1])));
+        for (var k = 0; k < els.length; k++) {
+          var el = els[k];
+          if (el === fab || fab.contains(el) || el === document.body || el === document.documentElement) continue;
+          if (el.closest && el.closest('.bar,.bbh,.bbn,.bbk,.ck-bar')) break;
+          if (el.closest && el.closest(SEL)) return true;
+        }
+      }
+      return false;
+    }
+    function check() {
+      queued = false;
+      // Measured where the button rests, so a hidden button still knows when the way is clear.
+      fab.classList.toggle('fab-away', window.innerWidth < 821 && covered());
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    document.addEventListener('click', function () { setTimeout(queue, 350); });
+    window.addEventListener('load', queue);
+    queue();
+  })();
+
   /* ---------- analytics events: an action happened (a form sent, the chat opened), never what was written ---------- */
   (function () {
     function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
     window.BBTrack = track;
-    var FORMS = { '/api/requests': 'request', '/api/discovery': 'discovery', '/api/bookings': 'coffee', '/api/subscribe': 'newsletter' };
+    var FORMS = { '/api/requests': 'request', '/api/discovery': 'discovery', '/api/bookings': 'coffee', '/api/subscribe': 'newsletter', '/api/calc-email': 'calculator' };
     var realFetch = window.fetch;
     if (!realFetch) return;
     window.fetch = function (input, init) {
