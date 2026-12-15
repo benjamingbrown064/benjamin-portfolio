@@ -26,12 +26,12 @@
   // the times still free on a day, in the visitor's own time; asked once per day while the window is open
   function loadSlots(d) {
     var key = ymd(d);
-    if (s.slots[key]) return;
+    if (s.slots[key] && s.slots[key] !== 'failed') return;
     s.slots[key] = 'loading';
     fetch(BOOKING.availability + '?date=' + key + '&tz=' + encodeURIComponent(zone()))
-      .then(function (r) { return r.json(); })
-      .then(function (j) { s.slots[key] = (j && j.slots) || []; })
-      .catch(function () { s.slots[key] = []; })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.ok) throw new Error(String(r.status)); return j; }); })
+      .then(function (j) { s.slots[key] = j.slots || []; })
+      .catch(function () { s.slots[key] = 'failed'; })
       .then(function () { if (s.step === 'pick' && sameDay(s.day, d) && root.classList.contains('is-open')) draw(null, '.bbk-times'); });
   }
   function place() { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; return z.split('/').pop().replace(/_/g, ' '); } catch (e) { return ''; } }
@@ -70,6 +70,7 @@
       var free = s.slots[ymd(s.day)];
       times = '<h3>' + DAYS[s.day.getDay()].slice(0, 3) + ' ' + s.day.getDate() + ' ' + MONTHS[s.day.getMonth()].slice(0, 3) + '</h3>';
       if (!free || free === 'loading') times += '<p>Checking the calendar…</p>';
+      else if (free === 'failed') times += '<p>The times could not be loaded just now. Try again in a moment, or email <a href="mailto:' + BOOKING.email + '">' + BOOKING.email + '</a> and I will book it by hand.</p>';
       else if (!free.length) times += '<p>No times left that day. Try another day.</p>';
       else {
         times += '<div class="bbk-slots">';
