@@ -31,7 +31,12 @@ IMAGES = {
     "ui-gov-c.jpg": ("ui-gov", [600], 76),
     "ui-wl-c.jpg": ("ui-wl", [600], 76),
     "ben-studio.jpg": ("ben-studio", [700, 1100], 70),
-    "john.jpg": ("john", [120], 80),
+    "john.jpg": ("john", [120, 240], 80),
+    "ben-team-table.jpg": ("ben-team-table", [700, 1200], 70),
+    "ben-airport.jpg": ("ben-airport", [700, 1200], 70),
+    "ben-office.jpg": ("ben-office", [700, 1200], 70),
+    "ben-studio-wide.jpg": ("ben-studio-wide", [800, 1400], 70),
+    "ben-stair.jpg": ("ben-stair", [700, 1200], 70),
 }
 # name in the export -> (name on the site, height in pixels: twice the 28px the logo is shown at)
 LOGOS = {
