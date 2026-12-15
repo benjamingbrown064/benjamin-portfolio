@@ -15,6 +15,12 @@ const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, ""
 const PREVIEW_DB = "mhncyhrwjbgxmsnkpqxf";
 const WRITE = process.env.WRITE_TESTS === "1";
 const RUN = Date.now().toString(36);
+// Years since Ben started building (2009), as the pages spell it (src/lib/v14.ts numberWord), e.g. "Seventeen".
+const YEAR_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty"];
+const YN = new Date().getFullYear() - 2009;
+const YW = YN < 20 ? YEAR_WORDS[YN] : TENS[Math.floor(YN / 10)] + (YN % 10 ? "-" + YEAR_WORDS[YN % 10] : "");
+const YEARS = YW[0].toUpperCase() + YW.slice(1);
 const EMAIL = `site-test+${RUN}@example.com`;
 // A made-up address per run, so the per-hour limits never block a second run.
 const IP = `203.0.113.${Math.floor(Math.random() * 250) + 1}`;
@@ -30,7 +36,7 @@ const testHeader = () => ({ "x-site-test": process.env.SITE_TEST_TOKEN ?? "" });
 
 // ---------- Pages ----------
 
-const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/method", "/discovery",
+const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/method", "/one-percent", "/about", "/founders", "/first-read",
   "/contact", "/journal", "/privacy", "/terms", "/login"];
 
 for (const path of PAGES) {
@@ -54,7 +60,7 @@ test("journal articles linked from /journal all render", async () => {
 
 test("v14 home: every section's words are in the served HTML, with both currencies", async () => {
   const html = await (await fetch(BASE + "/")).text();
-  for (const words of ["1% better.", "Four steps.", "Put your own", "The same team.", "Ten areas.", "Seventeen years.", "Built, shipped,", "What I build", "in week one", "Start small.", "What is 1% worth", "UK Studio"]) {
+  for (const words of ["1% better.", "Four steps.", "Put your own", "The same team.", "Ten areas.", `${YEARS} years.`, "Built, shipped,", "What I build", "in week one", "Start small.", "What is 1% worth", "UK Studio"]) {
     assert.ok(html.includes(words), `home has "${words}"`);
   }
   assert.match(html, /<span class="gbp">£5,000<\/span><span class="usd">\$6,600<\/span>/, "discovery price in pounds and dollars");
@@ -69,8 +75,31 @@ test("v14 home: a visitor's country is passed to the page in the bb_cc cookie", 
   assert.equal(again.headers.get("set-cookie"), null, "set once, not on every visit");
 });
 
-test("unknown page is a 404", async () => {
-  assert.equal((await fetch(BASE + "/no-such-page-" + RUN)).status, 404);
+test("unknown page is a 404, on the v14 design", async () => {
+  const res = await fetch(BASE + "/no-such-page-" + RUN);
+  assert.equal(res.status, 404);
+  assert.match(await res.text(), /class="v14 page-text"/);
+});
+
+test("/discovery moved to /first-read for good", async () => {
+  const res = await fetch(BASE + "/discovery", { redirect: "manual" });
+  assert.equal(res.status, 308);
+  assert.match(res.headers.get("location") ?? "", /\/first-read$/);
+});
+
+test("privacy, terms and the newsletter pages use the v14 shell", async () => {
+  for (const p of ["/privacy", "/terms", "/subscribed", "/unsubscribed"]) {
+    const html = await (await fetch(BASE + p)).text();
+    assert.match(html, /<body class="v14 /, p);
+  }
+});
+
+test("years building is worked out, not typed", async () => {
+  for (const p of ["/", "/about"]) {
+    const html = await (await fetch(BASE + p)).text();
+    assert.ok(html.includes(`${YEARS} years`), `${p} says ${YEARS} years`);
+    assert.ok(html.includes(`<b>${YN}</b>`) || html.includes(`<b>${YN}<span`), `${p} shows ${YN}`);
+  }
 });
 
 test("case studies show their text before any script runs", async () => {

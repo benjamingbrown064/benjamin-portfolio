@@ -1,0 +1,24 @@
+/* Plain text pages in the v14 shell: privacy, terms, the newsletter message pages and the 404 (site/v14/pages/text.html,
+   built by renderTextPage / renderMessagePage in src/lib/site.ts). */
+.tx{padding-top:calc(var(--pad) + 56px);padding-bottom:var(--pad)}
+.tx-in{max-width:760px}
+.tx-k{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute)}
+.tx-h{margin-top:24px;font-family:var(--bb-display);font-weight:400;font-size:clamp(48px,40px + 3vw,96px);line-height:.98;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.tx .lede{max-width:640px}
+.tx-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.tx-go form{display:contents}
+.tx-body{margin-top:48px;padding-top:40px;border-top:1px solid var(--line);font-size:17px;line-height:1.6;color:var(--ink)}
+.tx-body h2{margin-top:40px;font-size:clamp(20px,19px + .3vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.tx-body h2:first-child{margin-top:0}
+.tx-body p,.tx-body ul{margin-top:14px}
+.tx-body p,.tx-body li{color:var(--mute)}
+.tx-body b,.tx-body strong{font-weight:600;color:var(--ink)}
+.tx-body ul{padding-left:0;list-style:none}
+.tx-body li{position:relative;padding-left:20px;margin-top:8px}
+.tx-body li::before{content:'';position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:1px;background:var(--bb-signal)}
+.tx-body a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--line)}
+.tx-body a:hover{text-decoration-color:var(--bb-signal)}
+@media (min-width:1024px){
+  .tx{padding-top:calc(var(--pad) + 72px)}
+  .tx-body{margin-top:64px}
+}
