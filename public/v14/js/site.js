@@ -80,11 +80,11 @@
   })();
 
   /* ---------- the Harvey button steps aside: on a phone it sits over the page's right edge, so whenever a control, a
-     section label or a heading is under it, it slides out of the way until the page moves on (Harvey stays in the menu) ---------- */
+     section label, a heading or anything marked data-fab-clear is under it, it slides out of the way until the page moves on (Harvey stays in the menu) ---------- */
   (function () {
     var fab = document.querySelector('.fab');
     if (!fab || !document.elementsFromPoint) return;
-    var SEL = 'a,button,input,select,textarea,label,summary,[role=tab],[role=button],[tabindex],.lbl,h1,h2,h3';
+    var SEL = 'a,button,input,select,textarea,label,summary,[role=tab],[role=button],[tabindex],.lbl,h1,h2,h3,[data-fab-clear]';
     var queued = false;
     function covered() {
       var r = fab.getBoundingClientRect(), pad = 6, pts = [];
