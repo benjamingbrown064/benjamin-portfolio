@@ -52,7 +52,7 @@ Ben looks at a business one area at a time, in the order each depends on the las
 - Customer: product development; marketing and brand; sales; customer support.
 - Build: technical development. Technology comes last; the nine answers before it decide what gets built.
 
-Seventy skills sit behind the ten areas. The full method is at /method. The free discovery questionnaire at /discovery walks through the same areas in about five minutes and gives a first read on where to start.
+Seventy skills sit behind the ten areas. The full method is at /method. The free questionnaire at /first-read (the first read) walks through the same areas in about five minutes and gives a first read on where to start.
 
 ## Ways to work together
 

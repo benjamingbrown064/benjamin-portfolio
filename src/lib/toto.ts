@@ -15,7 +15,7 @@ const PRICES: Record<string, { in: number; out: number; cacheWrite: number; cach
   "claude-opus-5-5": { in: 4, out: 20, cacheWrite: 5, cacheRead: 0.2 },
 };
 
-export const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/method", "/discovery", "/journal", "/contact"] as const;
+export const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/method", "/one-percent", "/about", "/founders", "/first-read", "/journal", "/contact"] as const;
 export const HOME_SECTIONS = ["work", "method", "pricing", "testimonials"] as const;
 export const REQUEST_TYPES = ["project", "discovery", "files", "bug", "support", "assets"] as const;
 
@@ -211,7 +211,10 @@ const PAGE_NAMES: Record<string, string> = {
   "/work/govscape": "the Govscape case study",
   "/work/wilbolaw": "the WilboLaw case study",
   "/method": "the method",
-  "/discovery": "the discovery questionnaire",
+  "/one-percent": "what 1% is worth",
+  "/about": "the About page",
+  "/founders": "the page for founders",
+  "/first-read": "the first read",
   "/journal": "Notes",
   "/contact": "the Let’s talk page",
 };

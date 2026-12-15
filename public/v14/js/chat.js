@@ -25,7 +25,7 @@
   var FAILED = { who: 'h', text: 'I couldn\'t get an answer just now. Try again in a moment, or leave Ben a note.', acts: [START, COFFEE] };
   // Names the assistant may use for parts of the home page, and the section each one is on this design.
   var SECTIONS = { pricing: 'pricing', testimonials: 'testimonials', work: 'work', method: 'method', 'method-stack': 'method', contact: 'ask', about: 'about', journal: 'ask' };
-  var PAGE_NAMES = { '/': 'the home page', '/work': 'the work', '/method': 'the method', '/contact': 'Start here', '/journal': 'Notes', '/discovery': 'Discovery' };
+  var PAGE_NAMES = { '/': 'the home page', '/work': 'the work', '/method': 'the method', '/contact': 'Start here', '/journal': 'Notes', '/first-read': 'the first read', '/one-percent': 'what 1% is worth', '/about': 'About', '/founders': 'For founders' };
   var SID = 'toto:sid', gate = null;
 
   function session() {

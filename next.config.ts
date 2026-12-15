@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       // Addresses from the previous site. Case studies that exist keep their address; the rest and the
       // old journal entries land on the nearest index page instead of a 404.
       { source: "/services", destination: "/method", permanent: true },
+      // v14: "Discovery" is now the paid appraisal (booked from /contact). The free questionnaire that lived at /discovery
+      // is the first read.
+      { source: "/discovery", destination: "/first-read", permanent: true },
       { source: "/work/:slug((?!warrantyos$|taskbox$|govscape$|wilbolaw$)[^/]+)", destination: "/work", permanent: false },
       // Real entries are left alone; every other /journal/... address (the old site's entries) goes to the index.
       { source: `/journal/:slug((?!(?:${JOURNAL.map((e) => e.slug).join("|") || "-"})$).*)`, destination: "/journal", permanent: false },

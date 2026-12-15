@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/one-percent", 0.9],
     ["/about", 0.7],
     ["/founders", 0.7],
-    ["/discovery", 0.8],
+    ["/first-read", 0.8],
     ["/journal", 0.6],
     ["/contact", 0.8],
     ["/privacy", 0.2],
