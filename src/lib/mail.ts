@@ -23,7 +23,9 @@ export type Receipt =
   | { kind: "booking"; to: string; name?: string | null; date?: string | null; time?: string | null; timeZone?: string | null; format?: string | null }
   | { kind: "code"; to: string; name?: string | null; code: string }
   | { kind: "confirm"; to: string; token: string }
-  | { kind: "calc"; to: string; result: CalcResult };
+  | { kind: "calc"; to: string; result: CalcResult }
+  /** The first read, built on the server from the visitor's checked picks (src/app/api/discovery/first-read.ts). */
+  | { kind: "first-read"; to: string; ref: string; journey: string; lead: string; areas: string[] };
 
 /** A first name is used only when it is plainly a name: letters, hyphens and apostrophes, up to 30 characters. */
 function firstName(name?: string | null): string | null {
@@ -93,6 +95,20 @@ export function receiptContent(r: Receipt): { subject: string; lines: string[]; 
         ...sign,
       ],
       link: { label: "Run the numbers again", url: `${facts.siteUrl}/one-percent` },
+    };
+  }
+  if (r.kind === "first-read") {
+    return {
+      subject: `Your first read · ${r.ref}`,
+      lines: [
+        hello,
+        `Here is the first read you did on my site, for ${r.journey.toLowerCase()}. ${r.lead}`,
+        ...r.areas,
+        "It is a first read, not a diagnosis. Ten answers show where to look. A conversation shows what is there.",
+        `If you want to talk it through, reply to this email and quote ${r.ref}, or book a coffee on the site.`,
+        ...sign,
+      ],
+      link: { label: "Do it again", url: `${facts.siteUrl}/first-read` },
     };
   }
   if (r.kind === "code") {
