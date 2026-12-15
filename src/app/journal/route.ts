@@ -1,7 +1,8 @@
-import { htmlResponse, renderPage } from "@/lib/site";
+import { htmlResponse } from "@/lib/site";
+import { renderJournalIndex } from "@/lib/v14-journal";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  return htmlResponse(renderPage("journal", { url: "/journal" }));
+  return htmlResponse(renderJournalIndex());
 }
