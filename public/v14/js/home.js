@@ -3,8 +3,7 @@
    1. The sum: three sliders drive the result card, in the visitor's currency. The sliders move by themselves once, the
       first time they are on screen, to show that they are live; taking hold of one stops that for good.
    2. Your people: the AI share of the bar counts up from 0 to 80% the first time it is properly on screen.
-   3. The scorecard: sort (method order or biggest gap first), pick an area (hover, focus or click on a desktop; on a
-      phone a tap opens it under its row, like an accordion), previous and next.
+   3. The scorecard lives in v14/js/scorecard.js (shared with /method).
    4. The work: one panel open at a time (hover or focus on a desktop, tap on a phone).
    5. What I build: each item asks Harvey about itself.
    With reduced motion nothing moves by itself: the bar shows 80 / 20 and the sliders stay where they are. */
@@ -99,91 +98,6 @@
       }, 200);
     }, { rootMargin: '0px 0px -18% 0px', threshold: 1 });
     io.observe(bar);
-  })();
-
-  /* ---------- 3. the scorecard ---------- */
-  (function () {
-    var sc = $('[data-sc]'); if (!sc) return;
-    var A = JSON.parse($('#sc-data').textContent), list = $('.sc-list', sc), detail = $('.sc-detail', sc);
-    var items = $$('.sc-item', sc), groups = {}, sel = 8, sort = 'order';
-    $$('.sc-g', sc).forEach(function (g) { groups[g.getAttribute('data-g')] = g; });
-    var SPAN = { Direction: '01–02', Foundations: '03–05', Customer: '06–09', Build: '10' };
-    var NOTE = { 'Behind': 'Work starts here', 'In step': 'Keep pace', 'Ahead': 'Hold steady' };
-    var made = {};
-    function head(label, span) {
-      var key = sort + ':' + label, g = made[key];
-      if (!g) { g = document.createElement('li'); g.className = 'sc-g'; made[key] = g; }
-      g.innerHTML = label + '<span>' + span + '</span>';
-      return g;
-    }
-    function order() {
-      var idx = A.map(function (a, i) { return i; });
-      if (sort === 'gap') {
-        idx = [];
-        ['Behind', 'In step', 'Ahead'].forEach(function (p) {
-          A.map(function (a, i) { return i; }).filter(function (i) { return A[i].pace === p; })
-            .sort(function (x, y) { return (A[y].target - A[y].today) - (A[x].target - A[x].today) || x - y; })
-            .forEach(function (i) { idx.push(i); });
-        });
-      }
-      return idx;
-    }
-    function gapWord(a) { var g = a.target - a.today; return g === 1 ? '1 point' : g + ' points'; }
-    function col(a) { return a.pace === 'Behind' ? 'sig' : a.pace === 'Ahead' ? 'ink' : 'mute'; }
-    function pace(a) { return a.pace === 'Behind' ? 'Behind pace, so it moves to the front of the queue.' : a.pace === 'Ahead' ? 'Ahead of the rest. Pushing it harder would strain the areas behind it.' : 'In step with the rest of the business.'; }
-    function fill() {
-      var a = A[sel]; if (!a) return;
-      function d(k, v) { var el = $('[data-d="' + k + '"]', detail); if (el) el.textContent = v; return el; }
-      d('n', a.n); d('group', a.group); d('name', a.name); d('metric', a.metric); d('today', a.today); d('target', a.target);
-      d('gap', gapWord(a)).className = col(a); d('gap2', gapWord(a)).className = col(a);
-      d('pace', pace(a)); d('mean', a.mean); d('move', a.move);
-      $$('.sc-d-blocks i', detail).forEach(function (b, k) { b.className = k < a.today ? 'b-ink' : k < a.target ? (a.pace === 'Behind' ? 'b-red' : 'b-grey') : ''; });
-    }
-    function paint() {
-      items.forEach(function (it) {
-        var on = Number(it.getAttribute('data-i')) === sel;
-        it.classList.toggle('is-on', on);
-        $('.sc-row', it).setAttribute('aria-expanded', on ? 'true' : 'false');
-      });
-      // a phone shows the detail under its row; a desktop keeps it beside the list
-      var open = items.filter(function (it) { return Number(it.getAttribute('data-i')) === sel; })[0];
-      if (wide.matches) { if (detail.parentNode !== sc) sc.insertBefore(detail, list.nextSibling); detail.hidden = false; }
-      else if (open) { open.appendChild(detail); detail.hidden = false; }
-      else detail.hidden = true;
-      fill();
-    }
-    function arrange() {
-      var nodes = [], last = null;
-      order().forEach(function (i) {
-        var a = A[i], g = sort === 'gap' ? a.pace : a.group;
-        if (g !== last) { nodes.push(sort === 'gap' ? head(g, NOTE[g]) : (groups[g] || head(g, SPAN[g]))); last = g; }
-        nodes.push(items[i]);
-      });
-      nodes.forEach(function (n) { list.appendChild(n); });
-      $$('.sc-g', list).forEach(function (g) { if (nodes.indexOf(g) < 0) g.remove(); });
-      $$('[data-sort]', sc.parentNode.parentNode).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sort') === sort ? 'true' : 'false'); });
-    }
-    function pick(i, toggle) {
-      if (toggle && !wide.matches && i === sel) sel = -1; else sel = i;
-      paint();
-    }
-    items.forEach(function (it) {
-      var i = Number(it.getAttribute('data-i')), row = $('.sc-row', it);
-      row.addEventListener('click', function () { pick(i, true); });
-      row.addEventListener('focus', function () { if (wide.matches && sel !== i) pick(i); });
-      row.addEventListener('mouseenter', function () { if (wide.matches && sel !== i) pick(i); });
-    });
-    $$('[data-sort]', sc.parentNode.parentNode).forEach(function (b) {
-      b.addEventListener('click', function () { sort = b.getAttribute('data-sort'); arrange(); paint(); });
-    });
-    $$('[data-step]', detail).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var o = order(), at = o.indexOf(sel), n = o.length;
-        pick(o[((at < 0 ? 0 : at) + Number(b.getAttribute('data-step')) + n) % n]);
-      });
-    });
-    if (wide.addEventListener) wide.addEventListener('change', function () { if (sel < 0) sel = 8; paint(); });
-    paint();
   })();
 
   /* ---------- 4. the work ---------- */
