@@ -248,3 +248,23 @@ after(async () => {
   if (!WRITE) return;
   for (const [table, filter] of made) await db(`${table}?${filter}`, { method: "DELETE" });
 });
+
+test("v14 stage 3: every article closes on what 1% is worth, and Notes filters by the entries' categories", async () => {
+  const html = await (await fetch(BASE + "/journal")).text();
+  for (const cat of ["The Handover", "The 1%"]) assert.ok(html.includes(cat), `filter ${cat}`);
+  const links = [...new Set([...html.matchAll(/href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]))];
+  for (const l of links) {
+    const a = await (await fetch(BASE + l)).text();
+    assert.match(a, /href="\/one-percent"[^>]*>[\s\S]{0,200}See what 1% is worth/, l);
+    assert.match(a, /<body class="v14 /, l);
+  }
+});
+
+test("v14 stage 3: the forms' words are in the served HTML", async () => {
+  const fr = await (await fetch(BASE + "/first-read")).text();
+  for (const area of ["Business management and strategy", "Financial", "Operations", "Data", "Compliance", "Product development", "Marketing", "Sales", "Customer support", "Technical development"])
+    assert.ok(fr.includes(area), `first read names ${area}`);
+  const c = await (await fetch(BASE + "/contact")).text();
+  assert.doesNotMatch(c, /BB-1206/, "no placeholder reference");
+  assert.match(c, /<span class="gbp">£5,000<\/span><span class="usd">\$6,600<\/span>/, "discovery fee in both currencies");
+});
