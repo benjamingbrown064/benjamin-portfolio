@@ -86,9 +86,9 @@ const MARK = `<svg viewBox="48 48 304 304" aria-hidden="true"><path fill="curren
 
 /* ---------- the index ---------- */
 
-function card(e: JournalEntry, i: number): string {
+function card(e: JournalEntry, i: number, eager = 3): string {
   return `<li class="jn-card" data-cat="${catKey(e.category)}"><a href="/journal/${e.slug}">
-<span class="jn-img"><img src="${e.thumb}" alt=""${wh(e.thumb)} loading="${i < 3 ? "eager" : "lazy"}" decoding="async"></span>
+<span class="jn-img"><img src="${e.thumb}" alt=""${wh(e.thumb)} loading="${i < eager ? "eager" : "lazy"}" decoding="async"></span>
 <span class="jn-meta"><span>${esc(kind(e))}</span><span>${journalDate(e.date)}</span></span>
 <span class="jn-t">${esc(e.title)}</span>
 <span class="jn-d">${esc(e.excerpt)}</span>
@@ -127,8 +127,14 @@ export function journalEntries(): string {
 <div class="jn-bar-a"><h2 class="jn-h" id="entries-h">All entries<span class="stop">.</span></h2><span class="jn-count" id="jn-count" aria-live="polite" data-one="1 entry" data-many="{n} entries">${n} ${n === 1 ? "entry" : "entries"}</span></div>
 <div class="jn-filters" role="group" aria-label="Filter entries">${filters}</div>
 </div>
-<ul class="jn-grid" id="jn-grid">${JOURNAL.map(card).join("")}</ul>
+<ul class="jn-grid" id="jn-grid">${JOURNAL.map((e, i) => card(e, i)).join("")}</ul>
 <p class="jn-empty" id="jn-empty" hidden>Nothing filed under that yet.</p>`;
+}
+
+/** The newest entries as Notes cards, for the home page's notes strip (pictures load lazily: it sits low on the page).
+ *  Built from JOURNAL, so a new article shows here as soon as it is added. */
+export function journalLatest(n = 3): string {
+  return `<ul class="jn-grid">${JOURNAL.slice(0, n).map((e, i) => card(e, i, 0)).join("")}</ul>`;
 }
 
 export function renderJournalIndex(): string {

@@ -1,7 +1,8 @@
 /* v14 case study (/work/warrantyos). Phone first: the base rules are the 390px design; 700px and 1024px add the wider
    layouts (the 1024px rules are the 1440px design, fluid down to 1024). From the design export's case-mobile and
    case-desktop templates. Sections: hero, in numbers, 01 the project, 02 how it works, 03 a day, 04 product,
-   05 under the hood, 06 brand, next case study, 07 the next step (in the closing panel).
+   05 under the hood, 06 the method applied (ten areas, 28 answers), 07 brand, next case study, 08 the next step (in
+   the closing panel).
    The product screens (.ui) keep WarrantyOS's own colours in both themes: they are pictures of its product. */
 
 /* ---------- hero ---------- */
@@ -253,7 +254,50 @@
   .trust b{font-size:19px}
 }
 
-/* ---------- 06 brand ---------- */
+/* ---------- 06 the method, applied: four stages, ten area cards, the 28 things built ----------
+   Desktop: each stage's cards share its row (data-n is the number of cards; four go two by two below 1280px). */
+.cs-mt-h{font-size:44px;line-height:1.02}
+.mt{margin-top:32px;display:flex;flex-direction:column;gap:32px}
+.mt-st-k{display:flex;align-items:baseline;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mute)}
+.mt-st-k b{font-size:18px;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+.mt-g{margin-top:12px;display:grid;gap:10px}
+.mt-ar{padding:22px;border-radius:var(--r-lg);background:var(--pnl);display:flex;flex-direction:column}
+.mt-ar-k{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:500;line-height:1.35;color:var(--mute)}
+.mt-ar-k span:last-child{font-variant-numeric:tabular-nums;color:var(--bb-signal)}
+.mt-ar-q{margin-top:10px;font-size:19px;line-height:1.25;letter-spacing:-.03em;font-weight:600;text-wrap:pretty}
+.mt-ar-l{margin-top:14px;display:flex;flex-direction:column}
+.mt-ar-l li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.mt-ar-l li span{min-width:22px;font-size:12.5px;line-height:1.6;color:var(--mute);font-variant-numeric:tabular-nums}
+.mt-res{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.mt-res dt{font-size:13px;line-height:1.35;color:var(--mute)}
+.mt-res dd{font-family:var(--bb-display);font-weight:400;font-size:40px;line-height:1;letter-spacing:.005em;white-space:nowrap}
+.mt-go{margin-top:32px;display:inline-block;font-size:15px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--bb-signal)}
+@media (min-width:700px){
+  .cs-mt-h{font-size:56px}
+  .mt{margin-top:48px;gap:40px}
+  .mt-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .mt-ar{padding:24px}
+}
+@media (min-width:1024px){
+  .cs-mt-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--gap);align-items:end}
+  .cs-mt-head .lede{margin-top:0}
+  .cs-mt-h{font-size:clamp(60px,30.5px + 2.885vw,72px);line-height:1}
+  .mt{margin-top:64px;gap:12px}
+  .mt-st{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gap);padding-top:20px;border-top:1px solid var(--line)}
+  .mt-st-k{flex-direction:column;gap:4px;padding:0;border:0}
+  .mt-st-k b{font-size:24px;letter-spacing:-.03em}
+  .mt-g{margin-top:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .mt-g[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt-ar{padding:clamp(22px,7.2px + 1.442vw,28px)}
+  .mt-ar-q{font-size:20px}
+  .mt-res dd{font-size:44px}
+  .mt-go{margin-top:40px}
+}
+@media (min-width:1280px){
+  .mt-g[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* ---------- 07 brand ---------- */
 .cs-brand-h{font-size:40px;line-height:1.02}
 .cs-brand-b{margin-top:28px}
 .sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

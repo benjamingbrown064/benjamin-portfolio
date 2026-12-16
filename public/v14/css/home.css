@@ -1,6 +1,7 @@
 /* v14 home page. Phone first (the 390px design), then tablet (700px) and desktop (1024px; the 1440px design).
    Sections in page order: hero, 01 what I do, 02 the sum, 03 your people, 04 the method, 05 proof, 06 the work,
-   07 what I build, 08 on scoping, 09 working together, 10 the next step (in the closing panel). */
+   07 what I build, 08 on scoping, 09 working together, 10 notes and the newsletter, 11 the next step (in the closing
+   panel). The quote cards in 05 are quotes.css; the Notes cards and the form in 10 are notes.css. */
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;background:#000;color:#F5F5F7}
@@ -273,18 +274,8 @@
 .logos-run{display:flex;width:max-content;align-items:center;gap:44px;padding-right:44px}
 .logos img{height:calc(var(--h) * .72);width:auto;flex:0 0 auto;opacity:.55}
 [data-theme="dark"] .logos img{filter:invert(1);opacity:.72}
-.quote{margin-top:56px;display:flex;flex-direction:column}
-.quote-a{display:flex;flex-direction:column}
-.quote-big{font-family:var(--bb-display);font-size:clamp(100px,30vw,120px);line-height:1;letter-spacing:.005em}
-.quote-k{margin-top:8px;font-size:20px;line-height:1.25;letter-spacing:-.03em;font-weight:600;color:var(--mute)}
-.quote blockquote{margin-top:20px;font-size:20px;line-height:1.35;letter-spacing:-.025em;font-weight:500}
-.quote figcaption{margin-top:20px;display:flex;align-items:center;gap:12px}
-.quote figcaption img{width:48px;height:48px;border-radius:var(--r);object-fit:cover}
-.quote figcaption b{display:block;font-size:15px;font-weight:600}
-.quote figcaption span span{display:block;font-size:14px;color:var(--mute)}
 @media (min-width:700px){
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .quote blockquote{font-size:26px}
 }
 @media (min-width:1024px){
   .proof{padding-bottom:184px}
@@ -297,13 +288,6 @@
   .logos{margin-top:72px;height:80px}
   .logos img{height:var(--h)}
   .logos-run{gap:72px;padding-right:72px}
-  .quote{margin-top:72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:end}
-  .quote-big{font-size:clamp(150px,26.9px + 12.019vw,200px);line-height:.9}
-  .quote-k{margin-top:12px;font-family:var(--bb-display);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.005em;text-transform:uppercase}
-  .quote blockquote{margin-top:0;font-size:clamp(26px,11.2px + 1.442vw,32px);line-height:1.25;letter-spacing:-.035em}
-  .quote figcaption{margin-top:24px;gap:14px}
-  .quote figcaption img{width:52px;height:52px}
-  .quote figcaption b{font-size:16px}
 }
 
 /* ---------- 06 the work: one panel open at a time ---------- */
@@ -459,4 +443,36 @@
   .next-h{margin-top:0;font-size:clamp(64px,4.9px + 5.769vw,88px)}
   .next-say{display:flex;flex-direction:column;gap:24px}
   .next-say .lede,.next-say .btns,.next-ask{margin-top:0}
+}
+
+/* ---------- 05 proof: the client quotes (cards from quotes.css) ---------- */
+.hq{margin-top:56px}
+.hq-p{margin-top:12px;font-size:16px;line-height:1.45;color:var(--mute)}
+.hq .ab-tm-grid{margin-top:24px}
+.proof .ab-q{background:var(--pnl)}
+@media (min-width:1024px){.proof .ab-q-ink{background:#1D1D1F}}
+@media (min-width:1024px){
+  .hq{margin-top:88px}
+  .hq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+  .hq-p{margin-top:0;font-size:17px;text-align:right}
+  .hq .ab-tm-grid{margin-top:32px}
+}
+
+/* ---------- 10 notes and the newsletter (cards and form from notes.css) ---------- */
+.hn{padding-bottom:0}
+.hn-say .lede{margin-top:16px}
+.hn-all{margin-top:14px;display:inline-block;font-size:15px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--bb-signal)}
+.hn .jn-grid{margin-top:28px}
+.hn-sub{padding-top:clamp(64px,52.1px + 3.048vw,96px)}
+@media (min-width:700px){
+  .hn .jn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .hn .jn-d{display:none}
+}
+@media (min-width:1024px){
+  .hn-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:end}
+  .hn-say .lede{margin-top:0}
+  .hn .jn-grid{margin-top:48px;gap:40px 24px}
+}
+@media (min-width:1180px){
+  .hn .jn-d{display:block}
 }

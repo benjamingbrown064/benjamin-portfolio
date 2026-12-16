@@ -268,3 +268,19 @@ test("v14 stage 3: the forms' words are in the served HTML", async () => {
   assert.doesNotMatch(c, /BB-1206/, "no placeholder reference");
   assert.match(c, /<span class="gbp">£5,000<\/span><span class="usd">\$6,600<\/span>/, "discovery fee in both currencies");
 });
+
+test("v14 restored from the earlier site: home notes strip, sign-up and quotes; WarrantyOS ten questions", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const j = await (await fetch(BASE + "/journal")).text();
+  // the strip is the newest three entries, in the same order as /journal lists them
+  const newest = [...j.matchAll(/<li class="jn-card"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].slice(0, 3).map((m) => m[1]);
+  const strip = home.match(/id="notes"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.deepEqual([...strip.matchAll(/<li class="jn-card"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]), newest, "home shows the newest three notes");
+  assert.ok(strip.includes('href="/journal"'), "Read all notes");
+  assert.match(home, /<form class="sub-form" data-sub novalidate>/, "the Handover sign-up form");
+  assert.ok(home.includes("Operators I've worked with") && home.includes("John Graeme") && home.includes("more than 38%"), "John Graeme's quote");
+  const wos = await (await fetch(BASE + "/work/warrantyos")).text();
+  assert.ok(wos.includes("Ten questions.") && wos.includes("28 answers"), "Ten questions. 28 answers.");
+  assert.equal((wos.match(/<li class="mt-ar /g) || []).length, 10, "ten areas");
+  for (const fig of ["£1.74m", "21k+", "162", "3.1k", "48h"]) assert.ok(wos.includes(`<dd>${fig}</dd>`), fig);
+});

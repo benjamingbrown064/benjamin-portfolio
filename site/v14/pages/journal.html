@@ -1,4 +1,4 @@
-<!--page title="Notes · Benjamin Brown®" description="Things I’ve shipped, lessons I learned the hard way, and the occasional opinion. From Ben Brown." css="motion,journal" js="journal"-->
+<!--page title="Notes · Benjamin Brown®" description="Things I’ve shipped, lessons I learned the hard way, and the occasional opinion. From Ben Brown." css="motion,notes,journal" js="journal"-->
 <main id="main">
 
 <!-- HERO -->
@@ -45,23 +45,7 @@
 
 <!-- SUBSCRIBE -->
 <section class="jn-sub pg" id="subscribe" aria-labelledby="sub-h">
-  <div class="wrap jn-sub-in">
-    <div class="jn-sub-a">
-      <div class="lbl inl"><span class="lbl-a"><i class="sq"></i>Subscribe</span><span class="lbl-b">Once a week</span></div>
-      <h2 class="h2 jn-sub-h bbm-in" id="sub-h">The Handover, in your inbox each week<span class="stop">.</span></h2>
-      <p class="lede">The AI news worth your time, in plain English, with one thing to do about each.</p>
-    </div>
-    <form class="sub-form" data-sub novalidate>
-      <label for="sub-mail">Email address</label>
-      <div class="sub-row">
-        <input id="sub-mail" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
-        <button type="submit" class="sub-btn" data-idle="Subscribe" data-busy="Sending…" data-done="Subscribed" data-again="Try again">Subscribe</button>
-      </div>
-      <p class="sub-note" data-sub-note>Hit reply any time. I read them. Unsubscribe in one click.</p>
-      <p class="sub-msg" data-sub-ok hidden>Nearly there. Check your inbox for the link to confirm.</p>
-      <p class="sub-msg sub-err" data-sub-err role="alert" hidden data-invalid="Please enter a valid email address." data-default="That did not go through. Please try again, or email me instead."></p>
-    </form>
-  </div>
+  {{partial.subscribe}}
 </section>
 <div class="cut cut-up to-black" aria-hidden="true"></div>
 

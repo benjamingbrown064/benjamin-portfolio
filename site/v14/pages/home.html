@@ -1,4 +1,4 @@
-<!--page title="Benjamin Brown® · 1% better, in every area of your business" description="I work out what 1% is worth to your business, build the AI tools that deliver it and teach your team to run them. For companies turning over £3m or more." css="motion,scorecard,device,home" js="scorecard,home,device,scenes"-->
+<!--page title="Benjamin Brown® · 1% better, in every area of your business" description="I work out what 1% is worth to your business, build the AI tools that deliver it and teach your team to run them. For companies turning over £3m or more." css="motion,scorecard,device,notes,quotes,home" js="scorecard,home,device,scenes,journal"-->
 <main id="main">
 
 <!-- 01 HERO -->
@@ -254,16 +254,17 @@
       <img src="/v14/img/logo-ghostmode.webp" width="130" height="25" alt="" loading="lazy" decoding="async" style="--h:25px">
     </div>
   </div>
-  <figure class="wrap quote bbm-in" id="testimonials">
-    <div class="quote-a">
-      <span class="quote-big">38%<span class="sig">+</span></span>
-      <span class="quote-k">Profit margins, up more than 38%.</span>
+  <!-- the client quotes: the same cards as /about (site/v14/partials/quote-*.html, quotes.css) -->
+  <div class="wrap hq" id="testimonials">
+    <div class="hq-head">
+      <h3 class="h3 hq-h bbm-in">Operators I've worked with<span class="stop">.</span></h3>
+      <p class="hq-p">A few recent collaborators. More references on request.</p>
     </div>
-    <div class="quote-b">
-      <blockquote>“Ben has worked with us for over eight years. The technology he has put in has changed the way we work, and our profit margins are up more than 38%.”</blockquote>
-      <figcaption><img src="/v14/img/john-120.webp" width="52" height="52" alt="John Graeme" loading="lazy" decoding="async"><span><b>John Graeme</b><span>MD, Redline Specialist Cars</span></span></figcaption>
+    <div class="ab-tm-grid q-two">
+      {{partial.quote-john}}
+      {{partial.quote-james}}
     </div>
-  </figure>
+  </div>
 </section>
 <div class="cut cut-down to-black" aria-hidden="true"><img class="cut-stamp" src="/v14/brand/stamp-shipped-red.svg" width="140" height="140" alt="Stamp: products shipped, twenty-six, twenty run without me" loading="lazy"></div>
 
@@ -389,13 +390,35 @@
     <a class="btn start-go" href="/first-read"><span>Take the first read</span><span class="arr" aria-hidden="true">→</span></a>
   </div>
 </section>
-<div class="cut cut-down to-black" aria-hidden="true"></div>
+<div class="cut cut-down to-pg" aria-hidden="true"></div>
+
+<!-- 11 NOTES: the newest three entries (built from the journal list, src/lib/v14-journal.ts journalLatest), then the
+     Handover sign-up (site/v14/partials/subscribe.html, the same form as /journal; journal.js sends it) -->
+<section class="sec pg hn" id="notes" aria-labelledby="notes-h">
+  <div class="wrap">
+    <div class="hn-head">
+      <div>
+        <div class="lbl inl"><span class="lbl-a"><i class="sq"></i><b>10</b> / Notes</span><span class="lbl-b">From the workshop</span></div>
+        <h2 class="h2 bbm-in" id="notes-h">Notes from the workshop<span class="stop">.</span></h2>
+      </div>
+      <div class="hn-say">
+        <p class="lede">Things shipped. Lessons learned the hard way. The occasional opinion.</p>
+        <a class="hn-all" href="/journal">Read all notes <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    {{content}}
+  </div>
+</section>
+<section class="jn-sub pg hn-sub" id="subscribe" aria-labelledby="sub-h">
+  {{partial.subscribe}}
+</section>
+<div class="cut cut-up to-black" aria-hidden="true"></div>
 
 </main>
 
 <!--closing-->
 <section class="next" id="ask" aria-labelledby="next-h">
-  <div class="lbl inl"><span class="lbl-a"><b class="sig">10</b> / The next step</span><span class="lbl-b">Five minutes</span></div>
+  <div class="lbl inl"><span class="lbl-a"><b class="sig">11</b> / The next step</span><span class="lbl-b">Five minutes</span></div>
   <div class="next-in">
     <h2 class="h2 next-h bbm-in" id="next-h">What is 1% worth<br class="br-d"> to your business<span class="stop">?</span></h2>
     <div class="next-say">
