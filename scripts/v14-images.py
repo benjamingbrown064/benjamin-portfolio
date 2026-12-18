@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Make the v14 site's pictures: WebP files at the widths the pages ask for, in public/v14/img/.
 
-    python3 scripts/v14-images.py <design export folder>
+    python3 scripts/v14-images.py <design export folder> [--only <start of a site name> ...]
 
 The design export (Ben's Claude Design zip, unpacked) holds the full-size originals in assets/img/. Each picture listed
 in IMAGES is resized with sips (macOS) and saved as WebP with cwebp (brew install webp), once per width, as
 public/v14/img/<name>-<width>.webp. A picture is never made wider than its original. The pages refer to these files by
 name (see docs/v14.md), so add a picture here first, run this, then use it in a page with srcset.
 Logos keep their transparency and are sized by height instead (LOGOS).
+Case-study pictures (assets/img/case/<project>/) are listed per project in CASES and saved as
+public/v14/img/case/<project>/<name>-<width>.webp. To add a case study, add its project to CASES.
+--only makes just the pictures whose site name starts with one of the values given, so the rest are left as they are:
+
+    python3 scripts/v14-images.py <export> --only case/taskbox logo-taskbox-on-dark
 """
 import os
 import re
@@ -51,6 +56,54 @@ LOGOS = {
     "logo-wilbolaw.png": ("logo-wilbolaw", 56),
     "logo-ascra.png": ("logo-ascra", 56),
     "logo-ghostmode.png": ("logo-ghostmode", 56),
+    # the official colour lockups, drawn for black (case studies show them 30px high)
+    "logo-warrantyos-on-dark.png": ("logo-warrantyos-on-dark", 60),
+    "logo-taskbox-on-dark.png": ("logo-taskbox-on-dark", 60),
+    "logo-govscape-on-dark.png": ("logo-govscape-on-dark", 60),
+    "logo-wilbolaw-on-dark.png": ("logo-wilbolaw-on-dark", 60),
+    "logo-ascra-on-dark.png": ("logo-ascra-on-dark", 60),
+    "logo-ghostmode-on-dark.png": ("logo-ghostmode-on-dark", 60),
+}
+
+# Case studies. The widths for each kind of picture (about once and twice the width it is shown at):
+HERO = ([800, 1400, 2000], 70)  # the banner, also the "next case study" card of the page before
+PHOTO = ([700, 1400], 70)  # the photograph beside 01 The project
+WIDE_PHOTO = ([800, 1400, 2000], 70)  # a full-width photograph
+WIDE = ([800, 1400, 2000], 78)  # a full-width screen or board
+HALF = ([700, 1280], 78)  # half the page: the three moments, the stack diagram
+POSTER = ([800, 1400], 70)  # a film's poster frame
+# pictures in a sideways strip are 440px high on a desktop; the widths follow each picture's shape
+TALL = ([400, 600], 78)
+STORY = ([360, 520], 78)
+CARD = ([460, 660], 78)
+PANEL = ([480, 700], 78)
+SQUARE = ([600, 880], 78)
+LAND = ([700, 1400], 78)
+
+
+def spread(kind, *names):
+    return {n: kind for n in names}
+
+
+# project folder in the export -> {picture name without .jpg: (widths, quality)}
+CASES = {
+    "taskbox": {
+        "v00": HERO, "v02": PHOTO, **spread(HALF, "v03", "v04", "v05", "v11"), "v06": WIDE, "v12": WIDE,
+        **spread(TALL, "v07", "v08", "v09", "v10"), "v13": WIDE_PHOTO, "v14": POSTER,
+        **spread(STORY, "v16", "v17", "v18"), **spread(SQUARE, "v19", "v20"), **spread(CARD, "v21", "v22", "v23"),
+        "v24": LAND,
+    },
+    "govscape": {
+        "v00": HERO, "v02": PHOTO, **spread(HALF, "v03", "v04", "v05", "v17"), "v18": WIDE, "v19": WIDE_PHOTO,
+        "v20": WIDE, **spread(CARD, "v21", "v22", "v24"), "v23": LAND, "v25": SQUARE,
+    },
+    "wilbolaw": {
+        "v00": HERO, "v02": PHOTO, **spread(HALF, "v03", "v04", "v05", "v14"), "v06": WIDE, "v15": WIDE,
+        "v16": WIDE_PHOTO, "v17": WIDE, **spread(PANEL, "v07", "v08", "v09", "v10", "v11", "v12", "v13"),
+        "v18": LAND, **spread(PANEL, "v19", "v20", "v21"),
+    },
+    # only the banner so far (WilboLaw's "next case study" card); the rest comes with the Thundernote page
+    "thundernote": {"t00": HERO},
 }
 
 
@@ -63,26 +116,44 @@ def width_of(path):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    only = []
+    if "--only" in args:
+        at = args.index("--only")
+        only = args[at + 1:]
+        args = args[:at]
+    if len(args) != 1 or (not only and "--only" in sys.argv):
         sys.exit(__doc__)
-    src_dir = os.path.join(sys.argv[1], "assets", "img")
+    src_dir = os.path.join(args[0], "assets", "img")
+
+    def wanted(name):
+        return not only or any(name.startswith(o) for o in only)
+
+    images = dict(IMAGES)
+    for project, pictures in CASES.items():
+        for pic, (widths, q) in pictures.items():
+            images[f"case/{project}/{pic}.jpg"] = (f"case/{project}/{pic}", widths, q)
     if not shutil.which("cwebp"):
         sys.exit("cwebp is needed: brew install webp")
     os.makedirs(OUT, exist_ok=True)
     tmp = tempfile.mkdtemp()
     total = 0
-    for src_name, (name, widths, q) in IMAGES.items():
+    for src_name, (name, widths, q) in images.items():
+        if not wanted(name):
+            continue
         src = os.path.join(src_dir, src_name)
         full = width_of(src)
-        for w in widths:
-            w = min(w, full)
-            resized = os.path.join(tmp, f"{name}-{w}.png")
+        os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
+        for w in sorted({min(w, full) for w in widths}):
+            resized = os.path.join(tmp, f"{name.replace('/', '-')}-{w}.png")
             run(["sips", "-s", "format", "png", "--resampleWidth", str(w), src, "--out", resized])
             out = os.path.join(OUT, f"{name}-{w}.webp")
             run(["cwebp", "-quiet", "-q", str(q), "-m", "6", "-sharp_yuv", resized, "-o", out])
             total += os.path.getsize(out)
             print(f"{out[len(ROOT) + 1:]}  {os.path.getsize(out) // 1024} KB")
     for src_name, (name, h) in LOGOS.items():
+        if not wanted(name):
+            continue
         src = os.path.join(src_dir, src_name)
         resized = os.path.join(tmp, f"{name}.png")
         run(["sips", "--resampleHeight", str(h), src, "--out", resized])
