@@ -103,7 +103,7 @@ test("years building is worked out, not typed", async () => {
 });
 
 test("case studies show their text before any script runs", async () => {
-  for (const p of ["/work/warrantyos", "/work/govscape", "/work/wilbolaw"]) {
+  for (const p of ["/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw"]) {
     const html = await (await fetch(BASE + p)).text();
     // v14 pages are served as plain HTML; the earlier design marks its prerendered copy with data-prerendered.
     const main = html.match(/<main[^>]*(?:data-prerendered|id="main")[^>]*>([\s\S]*?)<\/main>/);
@@ -114,9 +114,16 @@ test("case studies show their text before any script runs", async () => {
   }
 });
 
-test("films are not fetched before the page has loaded", async () => {
+test("the Taskbox film is hosted with the site and is not fetched before the visitor plays it", async () => {
   const html = await (await fetch(BASE + "/work/taskbox")).text();
-  assert.doesNotMatch(html, /<iframe[^>]*\ssrc="\/site\/assets\/web\/taskbox-(voice|form)-video\.html"/);
+  const video = html.match(/<video[^>]*>[\s\S]*?<\/video>/)?.[0] ?? "";
+  assert.match(video, /<video controls playsinline preload="none" poster="\/v14\/img\/case\/taskbox\/v14-1400\.webp"/, "controls, inline, nothing fetched early, a poster");
+  assert.doesNotMatch(video, /autoplay/, "never plays by itself");
+  assert.match(video, /<source src="\/v14\/media\/taskbox-teamwork-1080\.mp4" type="video\/mp4">/, "the film is on this site");
+  assert.doesNotMatch(html, /taskbox-media\.vercel\.app/, "nothing is loaded from the film's old address");
+  const film = await fetch(BASE + "/v14/media/taskbox-teamwork-1080.mp4", { method: "HEAD" });
+  assert.equal(film.status, 200);
+  assert.match(film.headers.get("content-type") ?? "", /^video\/mp4/);
 });
 
 // ---------- Forms: what the site must refuse ----------
@@ -283,4 +290,50 @@ test("v14 restored from the earlier site: home notes strip, sign-up and quotes; 
   assert.ok(wos.includes("Ten questions.") && wos.includes("28 answers"), "Ten questions. 28 answers.");
   assert.equal((wos.match(/<li class="mt-ar /g) || []).length, 10, "ten areas");
   for (const fig of ["£1.74m", "21k+", "162", "3.1k", "48h"]) assert.ok(wos.includes(`<dd>${fig}</dd>`), fig);
+});
+
+
+// ---------- v14 stage 4: the case studies on the shared nine-section layout ----------
+
+const CASES = {
+  "/work/taskbox": {
+    labels: ["The project", "How it works", "A day with Taskbox", "The office", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
+    next: "/work/govscape", logo: "logo-taskbox-on-dark", visit: "https://taskbox.io", answers: "Ten questions. 26 answers",
+  },
+  "/work/govscape": {
+    labels: ["The project", "How it works", "Live customer validation", "The portal", "Under the hood", "Brand", "Strategy", "The method, applied", "The next step"],
+    next: "/work/wilbolaw", logo: "logo-govscape-on-dark", visit: null, answers: "Ten questions. 30 answers",
+  },
+  "/work/wilbolaw": {
+    labels: ["The project", "How it works", "A day with WilboLaw", "The caseload", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
+    next: "/work/thundernote", logo: "logo-wilbolaw-on-dark", visit: null, answers: "Ten questions. 28 answers",
+  },
+};
+
+for (const [path, c] of Object.entries(CASES)) {
+  test(`v14 stage 4: ${path} is in the v14 shell, with its nine sections and its next case study`, async () => {
+    const html = await (await fetch(BASE + path)).text();
+    assert.match(html, /<body class="v14 /, "the v14 shell");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
+    assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
+    c.labels.forEach((name, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      assert.ok(html.includes(`<b>${n}</b> / ${name}<`) || html.includes(`<b class="sig">${n}</b> / ${name}<`), `section label ${n} / ${name}`);
+    });
+    assert.equal((html.match(/<div class="lbl[ "]/g) || []).length, 9, "nine section labels");
+    assert.ok(html.includes(c.answers), c.answers);
+    assert.equal((html.match(/<li class="ma[ "]/g) || []).length, 10, "ten areas of the method");
+    assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], c.next, "next case study");
+    assert.ok(html.includes(`/v14/img/${c.logo}.webp`), "the official colour logo");
+    const visit = html.match(/<a class="btn sec on-dark" href="([^"]+)" target="_blank" rel="noopener">/);
+    assert.equal(visit ? visit[1] : null, c.visit, "Visit button");
+    for (const img of html.match(/<img\b[^>]*>/g) || []) assert.match(img, /\swidth="\d+" height="\d+"/, `width and height on ${img.slice(0, 80)}`);
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /\u2014/, "no em dashes");
+  });
+}
+
+test("v14 stage 4: WarrantyOS shows its official logo and leads to Taskbox", async () => {
+  const html = await (await fetch(BASE + "/work/warrantyos")).text();
+  assert.ok(html.includes('<img src="/v14/img/logo-warrantyos-on-dark.webp" width="407" height="60" alt="WarrantyOS"'), "the official colour logo");
+  assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], "/work/taskbox", "next case study");
 });
