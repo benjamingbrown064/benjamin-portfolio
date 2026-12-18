@@ -9,10 +9,10 @@ import { renderV14 } from "./v14";
 const PAGES: { file: string; path: string; name: string; v14?: boolean }[] = [
   { file: "home", path: "/", name: "Home page", v14: true },
   { file: "work", path: "/work", name: "Work (all projects)", v14: true },
-  { file: "work-taskbox", path: "/work/taskbox", name: "Taskbox case study" },
+  { file: "work-taskbox", path: "/work/taskbox", name: "Taskbox case study", v14: true },
   { file: "work-warrantyos", path: "/work/warrantyos", name: "WarrantyOS case study", v14: true },
-  { file: "work-govscape", path: "/work/govscape", name: "Govscape case study" },
-  { file: "work-wilbolaw", path: "/work/wilbolaw", name: "WilboLaw case study" },
+  { file: "work-govscape", path: "/work/govscape", name: "Govscape case study", v14: true },
+  { file: "work-wilbolaw", path: "/work/wilbolaw", name: "WilboLaw case study", v14: true },
   { file: "method", path: "/method", name: "The method", v14: true },
   { file: "one-percent", path: "/one-percent", name: "What 1% is worth (calculator)", v14: true },
   { file: "about", path: "/about", name: "About Ben", v14: true },
