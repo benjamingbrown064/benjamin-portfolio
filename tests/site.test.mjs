@@ -488,3 +488,65 @@ test("v14 stage 5: the sitemap lists the three new pages", async () => {
   const xml = await (await fetch(BASE + "/sitemap.xml")).text();
   for (const p of ["/work/thundernote", "/work/ascra", "/work/ghost-mode"]) assert.ok(xml.includes(`${p}</loc>`), p);
 });
+
+// ---------- v14 stage 7: Ben's answers of 18 December ----------
+
+test("v14 stage 7: the home page has the big John Graeme quote, and James Briers has his photo", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const quote = home.match(/<figure class="wrap quote bbm-in" id="testimonials">[\s\S]*?<\/figure>/)?.[0] ?? "";
+  assert.ok(quote.includes('<span class="quote-big">38%') && quote.includes("John Graeme"), "the big quote");
+  assert.equal((home.match(/Ben has worked with us for over eight years/g) || []).length, 1, "John's words once on the home page");
+  for (const path of ["/", "/about", "/work"]) {
+    const html = await (await fetch(BASE + path)).text();
+    assert.ok(html.includes('src="/v14/img/james-120.webp"') && html.includes('alt="James Briers"'), `${path}: James's photo`);
+    assert.doesNotMatch(html, />JB</, `${path}: no JB initials`);
+  }
+  for (const w of [120, 240]) assert.equal((await fetch(`${BASE}/v14/img/james-${w}.webp`, { method: "HEAD" })).status, 200);
+});
+
+test("v14 stage 7: WarrantyOS figures say they are for the last 24 months; the claim adds up", async () => {
+  const wos = await (await fetch(BASE + "/work/warrantyos")).text();
+  for (const s of ["Claims handled, last 24 months", "Revenue, last 24 months", "Gross profit, last 24 months", "every person on the team, over the last 24 months"]) assert.ok(wos.includes(s), s);
+  assert.ok(!wos.includes("excess taken off"), "no excess line in the claim");
+  const estimate = 1240, cut = Number(wos.match(/reduced by £(\d+)/)[1]), approve = Number(wos.match(/Approve £([\d,]+)/)[1].replace(",", ""));
+  assert.equal(estimate - cut, approve, "estimate less the labour cut is the approved sum");
+  for (const path of ["/", "/work", "/founders", "/work/ghost-mode"]) {
+    const html = await (await fetch(BASE + path)).text();
+    assert.ok(!/£4\.12m revenue\. /.test(html), `${path}: £4.12m has its period`);
+    assert.ok(html.includes("£4.12m revenue in the last 24 months"), `${path}: £4.12m in the last 24 months`);
+  }
+});
+
+test("v14 stage 7: /method shows no prices, /about says millions", async () => {
+  const method = await (await fetch(BASE + "/method")).text();
+  const cost = method.match(/<div class="m-cost">[\s\S]*?<\/ol>/)?.[0] ?? "";
+  assert.ok(cost.includes("What it costs") && cost.includes("<b>Fixed fee</b>"), "the block stays");
+  assert.doesNotMatch(cost, /[£$]\s?\d/, "no prices in What it costs");
+  const about = await (await fetch(BASE + "/about")).text();
+  assert.ok(about.includes("ones turning over millions.") && !/billions/.test(about));
+});
+
+test("v14 stage 7: The Handover No. 4 shows the OpenAI picture with its credit", async () => {
+  const html = await (await fetch(BASE + "/journal/the-handover-4")).text();
+  assert.match(html, /<img src="\/media\/journal\/the-handover-4\/dots-openai\.jpg"[^>]*>\s*<figcaption>Image: OpenAI<\/figcaption>/);
+  assert.equal((await fetch(BASE + "/media/journal/the-handover-4/dots-openai.jpg", { method: "HEAD" })).status, 200);
+});
+
+test("requests refuses a budget that is not one of the page's bands", async () => {
+  const res = await post("/api/requests", { type: "discovery", name: "Test", email: EMAIL, budget: "a million", currency: "GBP" }, testHeader());
+  if (res.status === 503 || res.status === 403) return;
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error, /budget options/);
+});
+
+test("a discovery request keeps its budget", writeOpts, async () => {
+  const mail = `site-test+disc-${RUN}@example.com`;
+  const res = await post("/api/requests", { type: "discovery", typeLabel: "Discovery", name: "Site test", email: mail, brief: "Automated test " + RUN, budget: "£8k to £20k", currency: "GBP" }, testHeader());
+  assert.equal(res.status, 200, await res.clone().text());
+  made.push(["requests", `email=eq.${encodeURIComponent(mail)}`]);
+  const rows = await db(`requests?email=eq.${encodeURIComponent(mail)}&select=type,data`);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].type, "discovery");
+  assert.equal(rows[0].data.budget, "£8k to £20k");
+  assert.equal(rows[0].data.currency, "GBP");
+});
