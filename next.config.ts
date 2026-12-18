@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       // v14: "Discovery" is now the paid appraisal (booked from /contact). The free questionnaire that lived at /discovery
       // is the first read.
       { source: "/discovery", destination: "/first-read", permanent: true },
-      { source: "/work/:slug((?!warrantyos$|taskbox$|govscape$|wilbolaw$)[^/]+)", destination: "/work", permanent: false },
+      { source: "/work/:slug((?!warrantyos$|taskbox$|govscape$|wilbolaw$|thundernote$|ascra$|ghost-mode$)[^/]+)", destination: "/work", permanent: false },
       // Real entries are left alone; every other /journal/... address (the old site's entries) goes to the index.
       { source: `/journal/:slug((?!(?:${JOURNAL.map((e) => e.slug).join("|") || "-"})$).*)`, destination: "/journal", permanent: false },
       // The journal has never lived at /blog, but people type it and old links use it.

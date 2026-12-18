@@ -10,7 +10,7 @@
 
 /* ---------- hero ---------- */
 .cs-hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;background:#000;color:#F5F5F7}
-.cs-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,62% 50%)}
+.cs-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op-m,var(--op,62% 50%))}
 .cs-hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.78) 40%,rgba(0,0,0,0) 70%),linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%)}
 .cs-hero-in{position:absolute;left:var(--gut);right:var(--gut);bottom:48px;display:flex;flex-direction:column;align-items:flex-start}
 .cs-hero-k{font-size:13px;font-weight:500;line-height:1.35;color:#A1A1A6}
@@ -20,6 +20,7 @@
 .cs-hero-go{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
 @media (min-width:700px){
   .cs-d{display:inline}
+  .cs-hero-img{object-position:var(--op,62% 50%)}
   .cs-hero-h{font-size:clamp(60px,30px + 5vw,96px)}
   .cs-hero-p{font-size:18px}
 }
@@ -329,7 +330,7 @@
 /* ---------- next case study ---------- */
 .cs-nextcase{padding:24px 0 96px}
 .nc{position:relative;display:block;height:300px;border-radius:var(--r-lg);overflow:hidden;background:#1D1D1F;color:#F5F5F7;text-decoration:none}
-.nc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;transition:transform .8s var(--bb-ease)}
+.nc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--nc-m,46% 50%);transition:transform .8s var(--bb-ease)}
 .nc-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.2) 70%)}
 .nc-in{position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px}
 .nc-k{font-size:13px;font-weight:500;color:#C7C7CC}
@@ -343,7 +344,7 @@
 @media (min-width:1024px){
   .cs-nextcase{padding:0 0 var(--pad)}
   .nc{height:420px}
-  .nc img{object-position:50% 40%}
+  .nc img{object-position:var(--nc-d,50% 40%)}
   .nc-shade{background:linear-gradient(to right,rgba(0,0,0,.88) 0%,rgba(0,0,0,.2) 60%)}
   .nc-in{left:48px;bottom:48px;gap:10px}
   .nc-k{font-size:14px}
@@ -608,4 +609,24 @@
   .cs-nextcase.own{padding:var(--pad) 0}
   .own .nc-in{max-width:760px}
   .own .nc-h{font-size:clamp(44px,24.3px + 1.923vw,52px)}
+}
+
+/* A holding page (Ascra, Ghost Mode): a shorter banner, one section saying where the product is, then the next case study.
+   --op-m on a banner picture is its position on a phone, when the phone has a picture of its own (<picture>). */
+.cs-hero.short{height:720px;min-height:0;max-height:100svh}
+/* a long headline (class long): 48px on a phone, as the design has it for these pages */
+.cs-hero.long .cs-hero-h{font-size:min(48px,12.3vw)}
+@media (min-width:700px){.cs-hero.long .cs-hero-h{font-size:clamp(60px,30px + 5vw,88px)}}
+.cs-hold{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cs-hold b{font-family:var(--bb-display);font-weight:400;font-size:22px;line-height:1;letter-spacing:.005em;text-transform:uppercase}
+.cs-hold a{font-size:16px;font-weight:500;color:var(--ink);text-decoration:none}
+@media (hover:hover){.cs-hold a:hover{text-decoration:underline;text-underline-offset:4px}}
+@media (min-width:1024px){
+  /* a long headline keeps the design's 88px and its 760px column, so each sentence stays on its line */
+  .cs-hero.long .cs-hero-in{width:min(760px,calc(100% - 2 * var(--gut)))}
+  .cs-hero.long .cs-hero-h{font-size:88px}
+  .cs-hero.short{height:760px}
+  .cs-h.hold{max-width:900px}
+  .cs-hold{margin-top:56px;padding-top:28px}
+  .cs-hold b{font-size:28px}
 }
