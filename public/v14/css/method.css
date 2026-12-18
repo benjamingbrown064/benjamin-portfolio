@@ -233,10 +233,6 @@
 .m-cost{margin-top:56px}
 .m-cost-h{font-family:var(--bb-display);font-weight:400;font-size:30px;line-height:1.04;letter-spacing:.005em;text-transform:uppercase}
 .m-cost-head p{margin-top:10px;font-size:15px;line-height:1.45;color:#A1A1A6}
-.m-cost-head .seg{margin-top:16px}
-.m-plan .seg{background:rgba(255,255,255,.1)}
-.m-plan .seg button{color:#F5F5F7}
-.m-plan .seg button[aria-pressed="true"]{background:#F5F5F7;color:#000}
 .m-offers{margin-top:20px;display:flex;flex-direction:column;gap:10px}
 .m-offers li{padding:22px 20px;border-radius:var(--r-lg);background:rgba(255,255,255,.07);display:flex;flex-direction:column;gap:6px}
 .m-of-k{font-size:13px;font-weight:600;color:#A1A1A6}
@@ -263,10 +259,9 @@
   .m-worth-big{font-family:var(--bb-display);font-weight:400;font-size:clamp(38px,15.4px + 2.308vw,48px);line-height:1.08;letter-spacing:.005em;text-transform:uppercase}
   .m-worth-note{margin-top:0;font-size:17px}
   .m-cost{margin-top:80px}
-  .m-cost-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:end}
+  .m-cost-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:end}
   .m-cost-h{font-size:42px}
   .m-cost-head p{margin-top:0;font-size:17px}
-  .m-cost-head .seg{margin-top:0}
   .m-offers{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 }
 
