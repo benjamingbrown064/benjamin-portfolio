@@ -14,8 +14,9 @@ His proposition: make a team superhuman by pairing the people a business already
 - Taskbox: an AI-native operating system for small teams; crews answer on WhatsApp, a link or a simple app and every job becomes a record. Beta. Case study at /work/taskbox.
 - Govscape: governance, risk and compliance for consultancies and their clients. Live. Case study at /work/govscape.
 - WilboLaw: QME report review for California workers' comp defence: reads the whole file, flags issues with the page, drafts the letter; a lawyer approves everything. Live. Case study at /work/wilbolaw.
-- Ascra: agentic work management; set the goal and bring your own agents. Beta. No case study page yet.
-- Ghost Mode: goal tracking for people who would rather not broadcast it. In build. No case study page yet.
+- Thundernote: a personal project: an agentic notes app for iPhone, iPad and Mac. It gets a note down fast, by voice or typing, and turns it into a professional document in a couple of clicks. Early access. Case study at /work/thundernote; its own site is thundernote.app.
+- Ascra: agentic work management; set the goal and bring your own agents. In beta, with early teams. Its page is /work/ascra; the full case study will follow.
+- Ghost Mode: goal tracking for people who would rather not broadcast it. In build; it has not shipped yet. Its page is /work/ghost-mode; the full case study will follow when it ships.
 
 ## How Ben thinks about a business (from Ben's own training notes, 26 Nov 2026)
 

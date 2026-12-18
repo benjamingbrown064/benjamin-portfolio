@@ -36,7 +36,8 @@ const testHeader = () => ({ "x-site-test": process.env.SITE_TEST_TOKEN ?? "" });
 
 // ---------- Pages ----------
 
-const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/method", "/one-percent", "/about", "/founders", "/first-read",
+const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/work/thundernote", "/work/ascra", "/work/ghost-mode", "/method", "/one-percent", "/about",
+  "/founders", "/first-read",
   "/contact", "/journal", "/privacy", "/terms", "/login"];
 
 for (const path of PAGES) {
@@ -308,6 +309,10 @@ const CASES = {
     labels: ["The project", "How it works", "A day with WilboLaw", "The caseload", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
     next: "/work/thundernote", logo: "logo-wilbolaw-on-dark", visit: null, answers: "Ten questions. 28 answers",
   },
+  "/work/thundernote": {
+    labels: ["The project", "How it works", "What’s inside", "The details", "Export", "Brand", "Website", "The method, applied", "The next step"],
+    next: "/work/ascra", logo: "logo-thundernote", visit: "https://thundernote.app", answers: "Ten questions. 21 answers",
+  },
 };
 
 for (const [path, c] of Object.entries(CASES)) {
@@ -336,4 +341,110 @@ test("v14 stage 4: WarrantyOS shows its official logo and leads to Taskbox", asy
   const html = await (await fetch(BASE + "/work/warrantyos")).text();
   assert.ok(html.includes('<img src="/v14/img/logo-warrantyos-on-dark.webp" width="407" height="60" alt="WarrantyOS"'), "the official colour logo");
   assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], "/work/taskbox", "next case study");
+});
+
+
+// ---------- v14 stage 5: Thundernote, the two holding pages, the loop and the seven-card work page ----------
+
+const LOOP = ["/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/work/thundernote", "/work/ascra", "/work/ghost-mode"];
+
+test("v14 stage 5: Thundernote is built as designed (Early access, the areas still to add, the phone banner)", async () => {
+  const html = await (await fetch(BASE + "/work/thundernote")).text();
+  assert.ok(html.includes("/ Thundernote · Early access<"), "Early access in the banner");
+  assert.equal((html.match(/<span>To add<\/span>/g) || []).length, 6, "six areas marked To add");
+  assert.match(html, /<a class="btn sec on-dark" href="https:\/\/thundernote\.app" target="_blank" rel="noopener"><span>Visit Thundernote<\/span>.*?<span class="sr"> \(opens in a new tab\)<\/span><\/a>/, "Visit button");
+  assert.match(html, /<source media="\(max-width:699px\)" srcset="\/v14\/img\/case\/thundernote\/t29-600\.webp 600w/, "the upright banner for phones");
+  const imgs = html.match(/<main[\s\S]*<\/main>/)[0].match(/<img\b[^>]*>/g);
+  assert.equal(imgs.filter((i) => !/loading="lazy"/.test(i)).length, 1, "only the banner loads at once");
+  for (const i of imgs) assert.match(i, / src="\/v14\/img\/[a-z0-9\/-]+\.webp"/, `a WebP picture: ${i.slice(0, 80)}`);
+});
+
+for (const [path, c] of Object.entries({
+  "/work/ascra": { kick: "/ Ascra · Beta<", head: "In beta, with early teams", say: "Ascra is in beta with early teams. The full case study will follow.", next: "/work/ghost-mode" },
+  "/work/ghost-mode": { kick: "/ Ghost Mode · In build<", head: "In build. Coming next", say: "Ghost Mode has not shipped yet. The full case study will follow when it does.", next: "/work/warrantyos" },
+})) {
+  test(`v14 stage 5: ${path} is a holding page in the v14 shell with its status line`, async () => {
+    const res = await fetch(BASE + path, { redirect: "manual" });
+    assert.equal(res.status, 200, "served, not redirected to /work");
+    const html = await res.text();
+    assert.match(html, /<body class="v14 /, "the v14 shell");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
+    assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
+    for (const t of [c.kick, c.head, c.say, "<b>01</b> / Where it is<", '<b class="sig">02</b> / The next step<']) assert.ok(html.includes(t), t);
+    assert.ok(html.includes('<a href="/work">All the work '), "All the work");
+    assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], c.next, "next case study");
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /\u2014/, "no em dashes");
+  });
+}
+
+test("v14 stage 5: the next-case loop goes round all seven pages with no dead link", async () => {
+  let at = LOOP[0];
+  const seen = [];
+  for (let i = 0; i < LOOP.length; i++) {
+    seen.push(at);
+    const res = await fetch(BASE + at, { redirect: "manual" });
+    assert.equal(res.status, 200, `${at} is served`);
+    const html = await res.text();
+    assert.match(html, /<body class="v14 /, `${at} is in the v14 shell`);
+    const cards = [...html.matchAll(/<a class="nc" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(cards.length, 1, `${at} has one next-case card`);
+    at = cards[0];
+  }
+  assert.deepEqual(seen, LOOP, "the order of the loop");
+  assert.equal(at, LOOP[0], "Ghost Mode leads back to WarrantyOS");
+});
+
+test("v14 stage 5: every case study has a share picture of its own that exists", async () => {
+  for (const p of LOOP) {
+    const html = await (await fetch(BASE + p)).text();
+    const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || "";
+    assert.match(og, new RegExp(`/og/work-${p.slice(6)}-logo\\.jpg$`), `${p} share picture: ${og}`);
+    const res = await fetch(BASE + new URL(og, BASE).pathname);
+    assert.equal(res.status, 200, og);
+    assert.equal(res.headers.get("content-type"), "image/jpeg", og);
+  }
+});
+
+test("v14 stage 5: /work has seven cards in the design's order, each linking to a served page", async () => {
+  const html = await (await fetch(BASE + "/work")).text();
+  const cards = html.match(/<article class="wk[ "][\s\S]*?<\/article>/g) || [];
+  assert.equal(cards.length, 7, "seven cards");
+  const logos = ["warrantyos-on-dark", "taskbox-on-dark", "govscape-on-dark", "wilbolaw-on-dark", "thundernote", "ascra-on-dark", "ghostmode-on-dark"];
+  for (const [i, card] of cards.entries()) {
+    const n = String(i + 1).padStart(2, "0");
+    assert.ok(card.includes(`${n} / 07<`) && card.includes(`<b class="sig">${n}</b> / 07<`), `card ${n} is numbered out of 07`);
+    const links = [...card.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(links, [LOOP[i]], `card ${n} links to ${LOOP[i]}`);
+    assert.ok(card.includes(">Read the case study<"), `card ${n} says Read the case study`);
+    assert.ok(card.includes(`src="/v14/img/logo-${logos[i]}.webp"`), `card ${n} shows the official colour logo`);
+    assert.equal(/<picture class="wk-ui"/.test(card), i < 5, `card ${n} ${i < 5 ? "has" : "has no"} app screen`);
+    const res = await fetch(BASE + LOOP[i], { redirect: "manual" });
+    assert.equal(res.status, 200, `${LOOP[i]} is served`);
+    assert.match(await res.text(), /<body class="v14 /, `${LOOP[i]} is in the v14 shell`);
+  }
+  assert.doesNotMatch(html, /\/ 06</, "nothing still numbered out of 06");
+  const css = await (await fetch(BASE + "/v14/css/work.css")).text();
+  assert.doesNotMatch(css, /invert\(/, "the colour logos are not inverted");
+});
+
+test("v14 stage 5: /founders shows the six official colour logos, not inverted", async () => {
+  const html = await (await fetch(BASE + "/founders")).text();
+  const logos = [...html.matchAll(/<li class="prod[^"]*">\s*<img src="\/v14\/img\/(logo-[a-z]+-on-dark)\.webp"/g)].map((m) => m[1]);
+  assert.deepEqual(logos, ["warrantyos", "taskbox", "govscape", "wilbolaw", "ascra", "ghostmode"].map((n) => `logo-${n}-on-dark`));
+  const css = await (await fetch(BASE + "/v14/css/founders.css")).text();
+  assert.doesNotMatch(css, /invert\(/, "no invert filter");
+});
+
+test("v14 stage 5: the menu and the bar mark The work on every case study", async () => {
+  const menu = await (await fetch(BASE + "/v14/js/menu.js")).text();
+  assert.ok(menu.includes("page.indexOf(p.href + '/') === 0"), "the menu marks a page's parent");
+  const site = await (await fetch(BASE + "/v14/js/site.js")).text();
+  assert.ok(site.includes("here.indexOf(p + '/') === 0"), "the bar marks a page's parent");
+  const html = await (await fetch(BASE + "/work/thundernote")).text();
+  assert.match(html, /<nav class="bar-links" aria-label="Main">[\s\S]*?<a href="\/work"/, "the bar links to /work");
+});
+
+test("v14 stage 5: the sitemap lists the three new pages", async () => {
+  const xml = await (await fetch(BASE + "/sitemap.xml")).text();
+  for (const p of ["/work/thundernote", "/work/ascra", "/work/ghost-mode"]) assert.ok(xml.includes(`${p}</loc>`), p);
 });
