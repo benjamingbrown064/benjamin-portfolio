@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const g = await guard(request, { table: "discovery_submissions", perHour: 4, perDay: 200, maxBytes: 120_000, bot: true });
   if (!g.ok) return g.response;
   const b = g.body;
-  if (b.form === "first-read") return firstRead(request, b, g.ip);
+  if (b.form === "first-read") return firstRead(b, g.ip);
   const c = obj(b.contact);
   const email = str(c.email, 200);
   if (!email || !EMAIL_RE.test(email)) return fail(400, "A valid email is needed.");
@@ -46,7 +46,8 @@ export async function POST(request: Request) {
 // read is worked out again here, so the visitor's email holds only the questions' own words and grades, never text from
 // the page; their own words (the last step) go to Ben only. Saved in discovery_submissions in the earlier
 // questionnaire's shape (answers by question id, a signal per step), with the picks kept as they came in `notes`.
-async function firstRead(request: Request, b: Record<string, unknown>, ip: string) {
+// Only the email address is kept about the visitor: no name and no browser details (see site/content/privacy.html).
+async function firstRead(b: Record<string, unknown>, ip: string) {
   const email = str(b.email, 200);
   if (!email || !EMAIL_RE.test(email)) return fail(400, "That email address does not look right.");
   const read = readFirstRead(b, str(b.note, 4000));
@@ -63,7 +64,7 @@ async function firstRead(request: Request, b: Record<string, unknown>, ip: strin
       email,
       company: null,
       answers,
-      notes: { form: "first-read", picks: read.picks, page: str(b.page, 300), user_agent: (request.headers.get("user-agent") ?? "").slice(0, 300) },
+      notes: { form: "first-read", picks: read.picks, page: str(b.page, 300) }, // no browser details: the privacy page lists what is kept
       signals,
       summary,
       ip_hash: ip,

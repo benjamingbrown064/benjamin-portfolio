@@ -25,7 +25,8 @@
     if (S.screen === 'q') return $('.fr-q[data-j="' + S.j + '"][data-i="' + S.i + '"]');
     return $('.fr-scr[data-s="' + S.screen + '"]');
   }
-  function grade(n) { var k = S.picks[n]; if (k === null) return 'o'; var b = $('.fr-q[data-j="' + S.j + '"][data-i="' + n + '"] .fr-opt[data-k="' + k + '"]'); return b ? b.getAttribute('data-g') : 'o'; }
+  // s solid, p partly, o open; n a skipped area: not answered, left out of the read (never counted as open)
+  function grade(n) { var k = S.picks[n]; if (k === null) return 'n'; var b = $('.fr-q[data-j="' + S.j + '"][data-i="' + n + '"] .fr-opt[data-k="' + k + '"]'); return b ? b.getAttribute('data-g') : 'o'; }
   function draw(focus) {
     var cur = screenEl();
     if (!cur) { S = fresh(); cur = screenEl(); }
@@ -67,17 +68,16 @@
   }
 
   function result(el) {
-    var open = 0, partly = 0, skipped = false;
+    var open = 0, partly = 0, skipped = 0;
     $$('.fr-res li', el).forEach(function (li, n) {
       var g = grade(n);
       li.setAttribute('data-g', g);
-      if (g === 'o') open++; else if (g === 'p') partly++;
-      if (S.picks[n] === null) skipped = true;
+      if (g === 'o') open++; else if (g === 'p') partly++; else if (g === 'n') skipped++;
     });
-    var which = open === 1 ? 'one' : open > 1 ? 'many' : partly ? 'partly' : 'solid';
+    var which = skipped === 10 ? 'none' : open === 1 ? 'one' : open > 1 ? 'many' : partly ? 'partly' : 'solid';
     $$('[data-lead]', el).forEach(function (s) { s.hidden = s.getAttribute('data-lead') !== which; });
     $('[data-fr-open]', el).textContent = String(open);
-    $('.fr-skipped', el).hidden = !skipped;
+    $('.fr-skipped', el).hidden = !skipped || skipped === 10;
     var said = S.note.trim();
     $('.fr-said', el).hidden = !said;
     $('[data-fr-said]', el).textContent = said;

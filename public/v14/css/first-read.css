@@ -96,7 +96,10 @@
 .fr-res li[data-g="p"] .fr-rbar i{width:55%;background:var(--mute)}
 .fr-res li[data-g="s"] .fr-rword{color:var(--ink)}
 .fr-res li[data-g="p"] .fr-rword{color:var(--mute)}
-.fr-res li[data-g="s"] .g-s,.fr-res li[data-g="p"] .g-p,.fr-res li[data-g="o"] .g-o{display:inline}
+.fr-res li[data-g="s"] .g-s,.fr-res li[data-g="p"] .g-p,.fr-res li[data-g="o"] .g-o,.fr-res li[data-g="n"] .g-n{display:inline}
+/* a skipped area: not answered, so no bar; the words take its place */
+.fr-res li[data-g="n"] .fr-rbar{display:none}
+.fr-res li[data-g="n"] .fr-rword{grid-column:3/5;color:var(--mute);font-weight:500}
 .fr-skipped{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .fr-next{margin-top:16px;flex-direction:column;align-items:flex-start}
 .fr-small{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}

@@ -4,9 +4,10 @@
 // earlier discovery questionnaire (public/site/v12/discovery-data.js: journey + step + "-" + question), so a first read
 // is saved in discovery_submissions in the same shape as before.
 
-export type Grade = "s" | "p" | "o";
+/** Solid, partly, open; "n" is a skipped area: not answered, so it is left out of the read and never counted as open. */
+export type Grade = "s" | "p" | "o" | "n";
 export type Journey = "A" | "B";
-type Question = { id: string; q: string; o: [string, Grade][] };
+type Question = { id: string; q: string; o: [string, Exclude<Grade, "n">][] };
 
 /** The ten areas, as on /method. */
 export const AREAS = ["Business management and strategy", "Financial", "Operations", "Data", "Compliance and governance", "Product development", "Marketing and brand", "Sales", "Customer support", "Technical development"];
@@ -16,8 +17,8 @@ export const LAST: Record<Journey, { id: string; q: string }> = {
   A: { id: "A11-1", q: "Anything else I should know?" },
   B: { id: "B11-0", q: "If one thing changed in the next ninety days, what should it be?" },
 };
-const WORD: Record<Grade, string> = { s: "Solid", p: "Partly", o: "Open" };
-const OLD: Record<Grade, string> = { s: "solid", p: "partly", o: "open" };
+const WORD: Record<Grade, string> = { s: "Solid", p: "Partly", o: "Open", n: "Not answered" };
+const OLD: Record<Grade, string> = { s: "solid", p: "partly", o: "open", n: "skipped" };
 
 export const QUESTIONS: Record<Journey, Question[]> = {
   A: [
@@ -66,25 +67,27 @@ export function readFirstRead(b: Record<string, unknown>, note: string | null): 
     else if (Number.isInteger(v) && (v as number) >= 0 && (v as number) < qs[i].o.length) picks.push(v as number);
     else return null;
   }
-  // A skipped area counts as open, as on the page.
-  const grades = picks.map((k, i) => (k === null ? "o" : qs[i].o[k][1]));
+  // A skipped area is not answered (as on the page): left out of the read, not counted as open.
+  const grades: Grade[] = picks.map((k, i) => (k === null ? "n" : qs[i].o[k][1]));
   return { journey, picks, note, grades };
 }
 
-/** The lead line, as on the page. */
+/** The lead line, as on the page. Only the answered areas count. */
 export function lead(r: FirstRead): string {
+  if (r.grades.every((g) => g === "n")) return "No areas were answered, so there is nothing to read yet.";
   const open = r.grades.filter((g) => g === "o").length;
   if (open === 1) return "One area is open. That is where I would start.";
   if (open > 1) return `${open} areas are open. That is where I would start.`;
   return r.grades.includes("p") ? "Nothing is broken. Here's where the gains are." : "Every answer came back solid. A conversation finds the next gain.";
 }
 
-/** One line per area, for the email: "01 Business management and strategy: Open (I haven't pictured it yet)". */
+/** One line per area, for the email: "01 Business management and strategy: Open (I haven't pictured it yet)", or
+ *  "02 Financial: Not answered" for a skipped area. */
 export function areaLines(r: FirstRead): string[] {
   const qs = QUESTIONS[r.journey];
   return AREAS.map((a, i) => {
     const k = r.picks[i];
-    return `${String(i + 1).padStart(2, "0")} ${a}: ${WORD[r.grades[i]]} (${k === null ? "skipped" : qs[i].o[k][0]})`;
+    return `${String(i + 1).padStart(2, "0")} ${a}: ${WORD[r.grades[i]]}${k === null ? "" : ` (${qs[i].o[k][0]})`}`;
   });
 }
 
@@ -109,7 +112,7 @@ export function summaryText(r: FirstRead, email: string, ref: string): string {
   const L = [`First read · ${JOURNEY_NAME[r.journey]}`, `Reference: ${ref}`, `Email: ${email}`, "", lead(r), ""];
   qs.forEach((q, i) => {
     const k = r.picks[i];
-    L.push(`${String(i + 1).padStart(2, "0")} · ${AREAS[i]} [${OLD[r.grades[i]]}]`, `  ${q.q}`, `  → ${k === null ? "skipped" : q.o[k][0]}`, "");
+    L.push(`${String(i + 1).padStart(2, "0")} · ${AREAS[i]} [${OLD[r.grades[i]]}]`, `  ${q.q}`, `  → ${k === null ? "not answered" : q.o[k][0]}`, "");
   });
   L.push(`11 · Where to start`, `  ${LAST[r.journey].q}`, `  → ${r.note ?? "(left empty)"}`);
   return L.join("\n");
