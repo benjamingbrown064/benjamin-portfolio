@@ -7,7 +7,8 @@ The design export (Ben's Claude Design zip, unpacked) holds the full-size origin
 in IMAGES is resized with sips (macOS) and saved as WebP with cwebp (brew install webp), once per width, as
 public/v14/img/<name>-<width>.webp. A picture is never made wider than its original. The pages refer to these files by
 name (see docs/v14.md), so add a picture here first, run this, then use it in a page with srcset.
-Logos keep their transparency and are sized by height instead (LOGOS).
+Logos keep their transparency and are sized by height instead (LOGOS). The work page's app screens keep theirs too
+(SCREENS).
 Case-study pictures (assets/img/case/<project>/) are listed per project in CASES and saved as
 public/v14/img/case/<project>/<name>-<width>.webp. To add a case study, add its project to CASES.
 --only makes just the pictures whose site name starts with one of the values given, so the rest are left as they are:
@@ -42,8 +43,9 @@ IMAGES = {
     "ben-office.jpg": ("ben-office", [700, 1200], 70),
     "ben-studio-wide.jpg": ("ben-studio-wide", [800, 1400], 70),
     "ben-stair.jpg": ("ben-stair", [700, 1200], 70),
-    "ascra.jpg": ("ascra", [600, 1000], 70),
-    "ghost.jpg": ("ghost", [600, 1000], 70),
+    # also the banners of the Ascra and Ghost Mode pages and the "next case study" cards that lead to them
+    "ascra.jpg": ("ascra", [600, 1000, 1400], 70),
+    "ghost.jpg": ("ghost", [600, 1000, 1200], 70),
     "wos-hero.jpg": ("wos-hero", [800, 1400, 2000], 70),
     "wos-showroom.jpg": ("wos-showroom", [700, 1400], 70),
     "wos-tech.jpg": ("wos-tech", [700, 1400], 70),
@@ -63,6 +65,22 @@ LOGOS = {
     "logo-wilbolaw-on-dark.png": ("logo-wilbolaw-on-dark", 60),
     "logo-ascra-on-dark.png": ("logo-ascra-on-dark", 60),
     "logo-ghostmode-on-dark.png": ("logo-ghostmode-on-dark", 60),
+    "logo-thundernote.png": ("logo-thundernote", 60),  # the export has one Thundernote lockup, drawn for black
+}
+
+# The app screens on the work page's cards (cut-outs, so they keep their transparency). ui-<name>-d is the desktop
+# picture, ui-<name>-m the phone's (a different crop). name in the export -> (name on the site, widths)
+SCREENS = {
+    "ui-wos-d.png": ("ui-wos-d", [490, 980]),
+    "ui-taskbox-d.png": ("ui-taskbox-d", [300, 600]),
+    "ui-gov-d.png": ("ui-gov-d", [480, 960]),
+    "ui-wl-d.png": ("ui-wl-d", [520, 1040]),
+    "ui-thundernote-d.png": ("ui-thundernote-d", [310, 620]),
+    "ui-wos-m.png": ("ui-wos-m", [500]),
+    "ui-taskbox-m.png": ("ui-taskbox-m", [500]),
+    "ui-gov-m.png": ("ui-gov-m", [520]),
+    "ui-wl-m.png": ("ui-wl-m", [600]),
+    "ui-thundernote-m.png": ("ui-thundernote-m", [440]),
 }
 
 # Case studies. The widths for each kind of picture (about once and twice the width it is shown at):
@@ -79,6 +97,8 @@ CARD = ([460, 660], 78)
 PANEL = ([480, 700], 78)
 SQUARE = ([600, 880], 78)
 LAND = ([700, 1400], 78)
+BOARD = ([800, 1460], 78)  # a full-width board that is nearly square
+PHONE_HERO = ([600, 900, 1170], 70)  # a banner drawn upright for phones
 
 
 def spread(kind, *names):
@@ -102,8 +122,12 @@ CASES = {
         "v16": WIDE_PHOTO, "v17": WIDE, **spread(PANEL, "v07", "v08", "v09", "v10", "v11", "v12", "v13"),
         "v18": LAND, **spread(PANEL, "v19", "v20", "v21"),
     },
-    # only the banner so far (WilboLaw's "next case study" card); the rest comes with the Thundernote page
-    "thundernote": {"t00": HERO},
+    "thundernote": {
+        "t00": HERO, "t29": PHONE_HERO, "t01": PHOTO, **spread(HALF, "t02", "t03", "t04", "t17"),
+        **spread(SQUARE, "t05", "t06", "t07", "t08", "t13", "t14", "t15", "t16", "t22", "t25"),
+        **spread(WIDE, "t09", "t20", "t27"), **spread(LAND, "t10", "t11", "t12", "t21", "t23", "t24", "t26"),
+        "t18": BOARD, "t19": WIDE_PHOTO,
+    },
 }
 
 
@@ -161,6 +185,18 @@ def main():
         run(["cwebp", "-quiet", "-q", "82", "-alpha_q", "90", resized, "-o", out])
         total += os.path.getsize(out)
         print(f"{out[len(ROOT) + 1:]}  {os.path.getsize(out) // 1024} KB")
+    for src_name, (name, widths) in SCREENS.items():
+        if not wanted(name):
+            continue
+        src = os.path.join(src_dir, src_name)
+        full = width_of(src)
+        for w in sorted({min(w, full) for w in widths}):
+            resized = os.path.join(tmp, f"{name}-{w}.png")
+            run(["sips", "--resampleWidth", str(w), src, "--out", resized])
+            out = os.path.join(OUT, f"{name}-{w}.webp")
+            run(["cwebp", "-quiet", "-q", "82", "-alpha_q", "90", "-m", "6", resized, "-o", out])
+            total += os.path.getsize(out)
+            print(f"{out[len(ROOT) + 1:]}  {os.path.getsize(out) // 1024} KB")
     shutil.rmtree(tmp)
     print(f"total {total // 1024} KB")
 
