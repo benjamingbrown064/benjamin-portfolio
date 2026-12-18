@@ -303,11 +303,11 @@ const CASES = {
   },
   "/work/govscape": {
     labels: ["The project", "How it works", "Live customer validation", "The portal", "Under the hood", "Brand", "Strategy", "The method, applied", "The next step"],
-    next: "/work/wilbolaw", logo: "logo-govscape-on-dark", visit: null, answers: "Ten questions. 30 answers",
+    next: "/work/wilbolaw", logo: "logo-govscape-on-dark", visit: "https://govscape.app", answers: "Ten questions. 30 answers",
   },
   "/work/wilbolaw": {
     labels: ["The project", "How it works", "A day with WilboLaw", "The caseload", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
-    next: "/work/thundernote", logo: "logo-wilbolaw-on-dark", visit: null, answers: "Ten questions. 28 answers",
+    next: "/work/thundernote", logo: "logo-wilbolaw-on-dark", visit: "https://wilbolaw.com", answers: "Ten questions. 28 answers",
   },
   "/work/thundernote": {
     labels: ["The project", "How it works", "What’s inside", "The details", "Export", "Brand", "Website", "The method, applied", "The next step"],
@@ -423,8 +423,48 @@ test("v14 stage 5: /work has seven cards in the design's order, each linking to 
     assert.match(await res.text(), /<body class="v14 /, `${LOOP[i]} is in the v14 shell`);
   }
   assert.doesNotMatch(html, /\/ 06</, "nothing still numbered out of 06");
-  const css = await (await fetch(BASE + "/v14/css/work.css")).text();
-  assert.doesNotMatch(css, /invert\(/, "the colour logos are not inverted");
+  for (const sheet of ["work.css", "work-cards.css"]) {
+    const css = await (await fetch(BASE + "/v14/css/" + sheet)).text();
+    assert.doesNotMatch(css, /invert\(/, `the colour logos are not inverted (${sheet})`);
+  }
+});
+
+// ---------- v14 stage 6: the home page's work section shows the same seven cards as /work ----------
+
+test("v14 stage 6: the home page's work section has the seven cards of /work and links to every case study", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const work = await (await fetch(BASE + "/work")).text();
+  const sec = home.match(/<section class="sec dark work" id="work">[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(sec.includes('<b class="sig">06</b> / The work<') && sec.includes("Built, shipped,"), "the section keeps its own label and heading");
+  assert.ok(sec.includes('href="/work"') && sec.includes("All case studies"), "the section links to /work");
+  const cards = (html) => html.match(/<article class="wk[ "][\s\S]*?<\/article>/g) || [];
+  assert.equal(cards(sec).length, 7, "seven cards on the home page");
+  assert.deepEqual(cards(sec), cards(work), "the same cards, from one partial, on both pages");
+  const links = [...new Set([...sec.matchAll(/href="(\/work\/[a-z-]+)"/g)].map((m) => m[1]))];
+  assert.deepEqual(links, LOOP, "the seven case studies, in the design's order");
+  for (const html of [home, work]) assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/work-cards\.css\?v=[0-9a-f]+">/, "the shared card stylesheet");
+  for (const img of sec.match(/<img\b[^>]*>/g) || []) {
+    assert.match(img, /\swidth="\d+" height="\d+"/, `width and height on ${img.slice(0, 80)}`);
+    assert.match(img, /loading="lazy" decoding="async"/, `lazy: ${img.slice(0, 80)}`);
+    assert.match(img, /src="[^"]+\.webp"/, `WebP: ${img.slice(0, 80)}`);
+  }
+  for (const src of new Set([...sec.matchAll(/(?:src|srcset)="([^"]+)"/g)].flatMap((m) => m[1].split(",").map((u) => u.trim().split(" ")[0])))) {
+    assert.equal((await fetch(BASE + src, { method: "HEAD" })).status, 200, src);
+  }
+  assert.doesNotMatch(home, /class="wp[ "]|data-panels|ui-(wos|taskbox|gov|wl)-600/, "nothing left of the four earlier panels");
+  for (const old of ["ui-wos-600", "ui-taskbox-600", "ui-gov-600", "ui-wl-600"]) {
+    assert.equal((await fetch(BASE + `/v14/img/${old}.webp`, { redirect: "manual" })).status, 404, `${old}.webp is no longer shipped`);
+  }
+});
+
+test("v14 stage 6: Govscape and WilboLaw have a Visit button that opens their site in a new tab", async () => {
+  for (const [path, name, url] of [["/work/govscape", "Govscape", "https://govscape.app"], ["/work/wilbolaw", "WilboLaw", "https://wilbolaw.com"]]) {
+    const html = await (await fetch(BASE + path)).text();
+    const hero = html.match(/<section class="cs-hero[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.ok(hero.includes(`<a class="btn sec on-dark" href="${url}" target="_blank" rel="noopener"><span>Visit ${name}</span><span class="arr" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`), `${path} banner has Visit ${name}`);
+  }
+  const wos = await (await fetch(BASE + "/work/warrantyos")).text();
+  assert.ok(wos.includes('<a class="btn sec on-dark" href="https://warrantyos.app" target="_blank" rel="noopener"><span>Visit WarrantyOS</span>'), "WarrantyOS keeps its Visit button");
 });
 
 test("v14 stage 5: /founders shows the six official colour logos, not inverted", async () => {
