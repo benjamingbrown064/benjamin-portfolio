@@ -1,0 +1,81 @@
+/* v14 the work cards: the seven products, one card each (site/v14/partials/work-cards.html). Used by /work and by the
+   home page's "06 / The work" section; the page's own stylesheet sets only the space around the list. Phone first: the
+   base rules are the 390px design; 700px and 1024px add the wider layouts (the 1024px rules are the 1440px design,
+   fluid down to 1024). From the design export's work-mobile and work-desktop templates. */
+.wks{display:flex;flex-direction:column;gap:16px}
+.wk{position:relative;border-radius:var(--r-lg);background:#1D1D1F;overflow:hidden}
+.wk-media{position:relative}
+.wk-photo{position:relative;height:280px;overflow:hidden}
+.wk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pm,50% 50%)}
+.wk-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 40%);pointer-events:none}
+.wk-top{position:absolute;z-index:1;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wk-n-m{font-size:12px;font-weight:600;color:#F5F5F7}
+.wk-n-d{display:none}
+/* the app screens: a cut-out picture over the photograph's lower edge. --uwm is its width in the phone design, --uw in
+   the desktop design (numbers, no unit); each card has its own. */
+.wk-ui{position:absolute;z-index:1;right:14px;bottom:-46px;width:calc(var(--uwm) * 1px);max-width:calc(100% - 28px);filter:drop-shadow(0 16px 26px rgba(0,0,0,.6))}
+.wk-ui img{display:block;width:100%;height:auto}
+.wk-body{padding:66px 20px 22px;display:flex;flex-direction:column;color:#F5F5F7}
+.wk-solo .wk-body{padding-top:22px}
+.wk-logo{display:block;align-self:flex-start;width:auto;max-width:100%;height:calc(var(--lh) * .71)}
+.wk-h{margin-top:16px;font-family:var(--bb-display);font-weight:400;font-size:28px;line-height:1.04;letter-spacing:.005em;text-transform:uppercase}
+.wk-p{margin-top:10px;font-size:15px;line-height:1.45;color:#A1A1A6;text-wrap:pretty}
+.wk-foot{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.wk-fig{display:flex;flex-direction:column;gap:2px}
+.wk-fig b{font-size:26px;line-height:1.1;letter-spacing:-.045em;font-weight:600;white-space:nowrap}
+.wk-fig span{font-size:13px;color:#A1A1A6}
+.wk-go-d{display:none}
+.wk-go{font-size:15px;font-weight:500;color:#F5F5F7;text-decoration:none;white-space:nowrap}
+/* the whole card opens the case study */
+.wk-go::after{content:'';position:absolute;inset:0;z-index:2}
+.wk-go:hover,.wk-go:focus-visible{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bb-signal)}
+.wk:has(.wk-go:focus-visible){outline:2px solid var(--bb-focus);outline-offset:3px}
+.wk-go:focus-visible{outline:none}
+@media (hover:hover){
+  .wk:has(.wk-go) .wk-photo img{transition:transform .8s var(--bb-ease)}
+  .wk:has(.wk-go:hover) .wk-photo img{transform:scale(1.03)}
+}
+@media (min-width:700px){
+  .wks{gap:24px}
+  .wk-photo{height:420px}
+  .wk-ui{right:24px;bottom:-60px;width:calc(var(--uwm) * 1.3px)}
+  .wk-body{padding:84px 32px 32px}
+  .wk-solo .wk-body{padding-top:32px}
+  .wk-logo{height:var(--lh)}
+  .wk-h{margin-top:20px;font-size:40px}
+  .wk-p{font-size:17px}
+  .wk-foot{margin-top:28px;padding-top:20px}
+  .wk-fig b{font-family:var(--bb-display);font-weight:400;font-size:36px;letter-spacing:.005em;line-height:1;text-transform:uppercase}
+  .wk-fig span{font-size:14px}
+  .wk-go{font-size:16px}
+  .wk-go-d{display:inline}
+  .wk-go-m{display:none}
+}
+@media (min-width:1024px){
+  .wks{gap:clamp(112px,-6.2px + 11.538vw,160px)}
+  .wk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;border-radius:0;background:none;overflow:visible}
+  .wk-flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .wk-flip .wk-media{order:2}
+  .wk-photo{height:clamp(440px,144.6px + 28.846vw,560px);border-radius:var(--r-lg)}
+  .wk-photo img{object-position:var(--pd,50% 50%)}
+  .wk-photo::after{display:none}
+  .wk-top{top:24px;left:24px;right:24px}
+  .wk-n-m{display:none}
+  /* 80% of the design's size at 1024px, full size from 1440px */
+  .wk-ui{right:clamp(-56px,-3.889vw,-40px);bottom:clamp(-84px,-5.833vw,-60px);width:calc(var(--uw) * clamp(.8px,.308px + .0481vw,1px));max-width:none;filter:drop-shadow(0 30px 44px rgba(0,0,0,.6))}
+  .wk-flip .wk-ui{right:auto;left:clamp(-56px,-3.889vw,-40px)}
+  .wk-body,.wk-solo .wk-body{padding:0 0 0 40px}
+  .wk-flip .wk-body{padding:0 40px 0 0}
+  .wk-n-d{display:block;font-size:14px;font-weight:600;color:#A1A1A6}
+  .wk-n-d b{font-weight:600}
+  .wk-logo{margin-top:28px}
+  .wk-h{margin-top:24px;font-size:clamp(40px,10.5px + 2.885vw,52px);line-height:1.02}
+  .wk-p{margin-top:18px;font-size:18px;line-height:1.47}
+  .wk-foot{margin-top:32px;padding-top:24px}
+  .wk-fig{gap:4px}
+  .wk-fig b{font-size:clamp(36px,16.3px + 1.923vw,44px)}
+  /* on the desktop only the link opens the case study, as in the design */
+  .wk-go::after{display:none}
+  .wk:has(.wk-go:focus-visible){outline:none}
+  .wk-go:focus-visible{outline:2px solid var(--bb-focus);outline-offset:3px}
+}
