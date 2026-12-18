@@ -407,17 +407,33 @@
   .next-say .lede,.next-say .btns,.next-ask{margin-top:0}
 }
 
-/* ---------- 05 proof: the client quotes (cards from quotes.css) ---------- */
-.hq{margin-top:56px}
-.hq-p{margin-top:12px;font-size:16px;line-height:1.45;color:var(--mute)}
-.hq .ab-tm-grid{margin-top:24px}
+/* ---------- 05 proof: the big quote (John Graeme, as the design drew it), then James's card from quotes.css ---------- */
+.quote{margin-top:56px;display:flex;flex-direction:column}
+.quote-a{display:flex;flex-direction:column}
+.quote-big{font-family:var(--bb-display);font-size:clamp(100px,30vw,120px);line-height:1;letter-spacing:.005em}
+.quote-k{margin-top:8px;font-size:20px;line-height:1.25;letter-spacing:-.03em;font-weight:600;color:var(--mute)}
+.quote blockquote{margin-top:20px;font-size:20px;line-height:1.35;letter-spacing:-.025em;font-weight:500;text-wrap:pretty}
+.quote figcaption{margin-top:20px;display:flex;align-items:center;gap:12px}
+.quote figcaption img{width:48px;height:48px;border-radius:var(--r);object-fit:cover}
+.quote figcaption b{display:block;font-size:15px;font-weight:600}
+.quote figcaption span span{display:block;font-size:14px;color:var(--mute)}
+.hq{margin-top:48px;display:flex;flex-direction:column;gap:14px}
+.hq-p{font-size:15px;line-height:1.45;color:var(--mute)}
 .proof .ab-q{background:var(--pnl)}
-@media (min-width:1024px){.proof .ab-q-ink{background:#1D1D1F}}
+@media (min-width:700px){
+  .quote blockquote{font-size:26px}
+}
 @media (min-width:1024px){
-  .hq{margin-top:88px}
-  .hq-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
-  .hq-p{margin-top:0;font-size:17px;text-align:right}
-  .hq .ab-tm-grid{margin-top:32px}
+  .quote{margin-top:72px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:end}
+  .quote-big{font-size:clamp(150px,26.9px + 12.019vw,200px);line-height:.9}
+  .quote-k{margin-top:12px;font-family:var(--bb-display);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.005em;text-transform:uppercase}
+  .quote blockquote{margin-top:0;font-size:clamp(26px,11.2px + 1.442vw,32px);line-height:1.25;letter-spacing:-.035em}
+  .quote figcaption{margin-top:24px;gap:14px}
+  .quote figcaption img{width:52px;height:52px}
+  .quote figcaption b{font-size:16px}
+  .hq{margin-top:64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:end}
+  .hq-p{font-size:16px}
+  .proof .ab-q-ink{background:#1D1D1F}
 }
 
 /* ---------- 10 notes and the newsletter (cards and form from notes.css) ---------- */

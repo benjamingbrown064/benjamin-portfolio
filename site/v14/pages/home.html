@@ -254,16 +254,21 @@
       <img src="/v14/img/logo-ghostmode.webp" width="130" height="25" alt="" loading="lazy" decoding="async" style="--h:25px">
     </div>
   </div>
-  <!-- the client quotes: the same cards as /about (site/v14/partials/quote-*.html, quotes.css) -->
-  <div class="wrap hq" id="testimonials">
-    <div class="hq-head">
-      <h3 class="h3 hq-h bbm-in">Operators I've worked with<span class="stop">.</span></h3>
-      <p class="hq-p">A few recent collaborators. More references on request.</p>
+  <!-- the big quote, as the design drew it (John Graeme). /about shows his card with the others' (partials/quote-*.html) -->
+  <figure class="wrap quote bbm-in" id="testimonials">
+    <div class="quote-a">
+      <span class="quote-big">38%<span class="sig">+</span></span>
+      <span class="quote-k">Profit margins, up more than 38%.</span>
     </div>
-    <div class="ab-tm-grid q-two">
-      {{partial.quote-john}}
-      {{partial.quote-james}}
+    <div class="quote-b">
+      <blockquote>“Ben has worked with us for over eight years. The technology he has put in has changed the way we work, and our profit margins are up more than 38%.”</blockquote>
+      <figcaption><img src="/v14/img/john-120.webp" srcset="/v14/img/john-120.webp 1x, /v14/img/john-240.webp 2x" width="52" height="52" alt="John Graeme" loading="lazy" decoding="async"><span><b>John Graeme</b><span>MD, Redline Specialist Cars</span></span></figcaption>
     </div>
+  </figure>
+  <!-- one more operator: James's card from /about (site/v14/partials/quote-james.html, quotes.css) -->
+  <div class="wrap hq">
+    <p class="hq-p bbm-in">Operators I've worked with. More references on request.</p>
+    {{partial.quote-james}}
   </div>
 </section>
 <div class="cut cut-down to-black" aria-hidden="true"><img class="cut-stamp" src="/v14/brand/stamp-shipped-red.svg" width="140" height="140" alt="Stamp: products shipped, twenty-six, twenty run without me" loading="lazy"></div>

@@ -64,6 +64,13 @@ LOGOS = {
     "logo-thundernote.png": ("logo-thundernote", 60),  # the export has one Thundernote lockup, drawn for black
 }
 
+# Client photos sent apart from the export, cut square for the quote cards (shown 44px, so 120 and 240 wide, like John's).
+# site name -> (path from the folder that holds the export, (left, top, side) of the square in the original, widths,
+# quality). James Briers: inbox/benjamin_site_2026-12-18/james-briers/, 1200x628, face centre-right on black.
+PORTRAITS = {
+    "james": ("../james-briers/james-briers-original.jpg", (402, 88, 440), [120, 240], 80),
+}
+
 # The app screens on the work page's cards (cut-outs, so they keep their transparency). ui-<name>-d is the desktop
 # picture, ui-<name>-m the phone's (a different crop). name in the export -> (name on the site, widths)
 SCREENS = {
@@ -167,6 +174,20 @@ def main():
         for w in sorted({min(w, full) for w in widths}):
             resized = os.path.join(tmp, f"{name.replace('/', '-')}-{w}.png")
             run(["sips", "-s", "format", "png", "--resampleWidth", str(w), src, "--out", resized])
+            out = os.path.join(OUT, f"{name}-{w}.webp")
+            run(["cwebp", "-quiet", "-q", str(q), "-m", "6", "-sharp_yuv", resized, "-o", out])
+            total += os.path.getsize(out)
+            print(f"{out[len(ROOT) + 1:]}  {os.path.getsize(out) // 1024} KB")
+    for name, (rel, (left, top, side), widths, q) in PORTRAITS.items():
+        if not wanted(name):
+            continue
+        src = os.path.normpath(os.path.join(args[0], rel))
+        square = os.path.join(tmp, f"{name}-square.png")
+        run(["sips", "-s", "format", "png", "-c", str(side), str(side), "--cropOffset", str(top), str(left), src,
+             "--out", square])
+        for w in sorted({min(w, side) for w in widths}):
+            resized = os.path.join(tmp, f"{name}-{w}.png")
+            run(["sips", "--resampleWidth", str(w), square, "--out", resized])
             out = os.path.join(OUT, f"{name}-{w}.webp")
             run(["cwebp", "-quiet", "-q", str(q), "-m", "6", "-sharp_yuv", resized, "-o", out])
             total += os.path.getsize(out)

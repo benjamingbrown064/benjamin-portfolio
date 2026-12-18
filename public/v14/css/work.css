@@ -49,8 +49,7 @@
 .wq blockquote{font-size:19px;line-height:1.38;letter-spacing:-.025em;font-weight:500;text-wrap:pretty}
 .wq-a blockquote{margin-top:18px}
 .wq figcaption{margin-top:18px;display:flex;align-items:center;gap:12px}
-.wq figcaption img,.wq-ini{width:44px;height:44px;border-radius:var(--r);object-fit:cover;flex:none}
-.wq-ini{display:grid;place-items:center;background:var(--ink);color:var(--pg);font-size:15px;font-weight:600}
+.wq figcaption img{width:44px;height:44px;border-radius:var(--r);object-fit:cover;flex:none}
 .wq figcaption b{display:block;font-size:15px;font-weight:600}
 .wq figcaption span span{display:block;font-size:13px;color:var(--mute)}
 @media (min-width:700px){
@@ -71,8 +70,7 @@
   .wq-b{justify-content:space-between;gap:24px;background:#1D1D1F!important;color:#F5F5F7}
   .wq-b blockquote{font-size:clamp(20px,15.1px + 0.481vw,22px);line-height:1.35;letter-spacing:-.03em}
   .wq-b figcaption span span{color:#A1A1A6}
-  .wq-b .wq-ini{background:#F5F5F7;color:#1D1D1F}
-  .wq figcaption img,.wq-ini{width:48px;height:48px}
+  .wq figcaption img{width:48px;height:48px}
   .wq figcaption b{font-size:16px}
   .wq figcaption span span{font-size:14px}
 }

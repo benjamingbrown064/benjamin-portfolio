@@ -1,6 +1,6 @@
-/* v14 · client quotes (site/v14/partials/quote-*.html), used on /about (all three) and the home page (two).
-   Phone first; 700px two columns; 1024px the 1440px design: John's card large on the left, the others stacked right.
-   A grid of two (class q-two) puts the second card beside John's from 1024px and under it before that. */
+/* v14 · client quotes (site/v14/partials/quote-*.html): /about shows all three; the home page shows James's card under
+   its own big John Graeme quote (home.css).
+   Phone first; 700px two columns; 1024px the 1440px design: John's card large on the left, the others stacked right. */
 .ab-tm-grid{margin-top:28px;display:flex;flex-direction:column;gap:10px}
 .ab-q{padding:24px;border-radius:var(--r-lg);background:var(--card);display:flex;flex-direction:column}
 .ab-q blockquote{text-wrap:pretty;font-size:19px;line-height:1.4;letter-spacing:-.03em;font-weight:500}
@@ -17,7 +17,6 @@
   .ab-q{justify-content:space-between}
   .ab-q-john{grid-column:1/-1}
   .ab-q-john blockquote{font-size:24px;line-height:1.3}
-  .q-two .ab-q{grid-column:1/-1}
 }
 @media (min-width:1024px){
   .ab-tm-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto}
@@ -30,7 +29,4 @@
   .ab-q-ink{background:#1D1D1F;color:#F5F5F7}
   .ab-q-ink .ab-q-av{background:#F5F5F7;color:#1D1D1F}
   .ab-q-ink figcaption span span{color:#A1A1A6}
-  .q-two{grid-template-rows:auto}
-  .q-two .ab-q{grid-column:auto;grid-row:auto}
-  .q-two .ab-q:not(.ab-q-john){align-self:end}
 }
