@@ -15,7 +15,7 @@
 
   var FLOWS = {
     project: ['type', 'build', 'stage', 'budget', 'when', 'share', 'name', 'email', 'company', 'review'],
-    discovery: ['type', 'build', 'stage', 'when', 'share', 'name', 'email', 'company', 'review'],
+    discovery: ['type', 'build', 'stage', 'budget', 'when', 'share', 'name', 'email', 'company', 'review'],
     other: ['type', 'tell', 'share', 'name', 'email', 'company', 'review']
   };
   var ROUTES = ['project', 'discovery', 'files', 'bug', 'support', 'assets'];
