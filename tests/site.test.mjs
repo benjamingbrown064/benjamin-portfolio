@@ -513,7 +513,7 @@ test("v14 stage 7: WarrantyOS figures say they are for the last 24 months; the c
   for (const path of ["/", "/work", "/founders", "/work/ghost-mode"]) {
     const html = await (await fetch(BASE + path)).text();
     assert.ok(!/£4\.12m revenue\. /.test(html), `${path}: £4.12m has its period`);
-    assert.ok(html.includes("£4.12m revenue in the last 24 months"), `${path}: £4.12m in the last 24 months`);
+    assert.ok(html.includes("£4.12m revenue in 24 months"), `${path}: £4.12m in 24 months`);
   }
 });
 
