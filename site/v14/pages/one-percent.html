@@ -1,0 +1,162 @@
+<!--page title="What is 1% worth to your business? · Benjamin Brown®" description="Put in your turnover, margin and multiple. See what a 1% gain adds to your profit and to the value of the business." css="motion,one-percent" js="one-percent"-->
+<main id="main">
+
+<!-- 01 THE SUM -->
+<section class="dark op-hero" id="top">
+  <div class="wrap op-hero-in">
+    <div class="lbl inl op-hero-lbl"><span class="lbl-a"><b class="sig">01</b> / The sum</span><span class="lbl-b">Three numbers in</span></div>
+    <div class="op-one-wrap" aria-hidden="true"><div class="op-one">1<span class="stop">%</span></div></div>
+    <h1 class="op-h1 bbm-late">What is 1% worth to your business<span class="stop">?</span></h1>
+    <p class="lede op-hero-p bbm-later">Put in three numbers. See what a 1% gain adds to your profit, and to the value of the business. A 1% gain here means 1% of your revenue, added to profit. Nothing is saved unless you ask for it.</p>
+  </div>
+</section>
+<div class="cut cut-up to-pg" aria-hidden="true"></div>
+
+<!-- 02 YOUR NUMBERS: three sliders in, the sum out -->
+<section class="pg op-calc" id="sum" data-mode="one">
+  <div class="wrap op-calc-in">
+    <div class="op-calc-a">
+      <div class="lbl inl"><span class="lbl-a"><i class="sq"></i><b>02</b> / Your numbers</span><span class="lbl-b">Move the sliders</span></div>
+      <h2 class="h2 op-h2">Put your own numbers in<span class="stop">.</span></h2>
+      <p class="op-tenth">Most businesses keep about a tenth of their revenue as profit. So 1% of revenue added to the bottom line grows profit by about 10%.</p>
+      <div class="op-segs">
+        <div class="seg" role="group" aria-label="Currency">
+          <button type="button" data-cur-set="gbp" aria-pressed="false">£ GBP</button>
+          <button type="button" data-cur-set="usd" aria-pressed="true">$ USD</button>
+        </div>
+        <div class="seg" role="group" aria-label="How many 1% gains">
+          <button type="button" data-mode-set="one" aria-pressed="true">One 1% gain</button>
+          <button type="button" data-mode-set="year" aria-pressed="false">1% every month for a year</button>
+        </div>
+      </div>
+      <div class="op-rngs">
+        <div class="op-rng">
+          <div class="op-rng-top">
+            <label for="one-t"><span class="op-rng-k">Revenue a year</span><span class="op-rng-h">Sales for the last full year.</span></label>
+            <output class="num op-rng-v" for="one-t" data-o="turnover"><i class="gbp">£</i><i class="usd">$</i><span>10m</span></output>
+          </div>
+          <input id="one-t" class="bbm-range" type="range" min="1" max="100" step="1" value="10">
+        </div>
+        <div class="op-rng">
+          <div class="op-rng-top">
+            <label for="one-m"><span class="op-rng-k">Profit margin</span><span class="op-rng-h">Profit before interest, tax and write-downs (EBITDA) as a share of revenue.</span></label>
+            <output class="num op-rng-v" for="one-m" data-o="margin"><span>10%</span></output>
+          </div>
+          <input id="one-m" class="bbm-range" type="range" min="2" max="30" step="1" value="10">
+        </div>
+        <div class="op-rng">
+          <div class="op-rng-top">
+            <label for="one-x"><span class="op-rng-k">Multiple</span><span class="op-rng-h">What a buyer would pay, as a multiple of yearly profit. If you don't know, leave it at 5.</span></label>
+            <output class="num op-rng-v" for="one-x" data-o="multiple"><span>5×</span></output>
+          </div>
+          <input id="one-x" class="bbm-range" type="range" min="2" max="15" step="0.5" value="5">
+        </div>
+      </div>
+      <p class="note op-note-d">An illustration, not a forecast. It shows the size of the prize before any work is priced.</p>
+    </div>
+
+    <div class="op-calc-b">
+      <div class="dark op-res" aria-live="polite">
+        <div class="op-res-two">
+          <div><span class="k">Profit today</span><span class="num v" data-o="ebitda"><i class="gbp">£</i><i class="usd">$</i><span>1m</span></span></div>
+          <div><span class="k">Value today</span><span class="num v" data-o="valuation"><i class="gbp">£</i><i class="usd">$</i><span>5m</span></span></div>
+        </div>
+        <hr>
+        <span class="k"><span class="m1">1% of revenue, added to profit</span><span class="m12">1% of revenue added to profit, every month for a year</span></span>
+        <span class="num op-res-big" data-o="added"><i class="gbp">£</i><i class="usd">$</i><span>100,000</span></span>
+        <span class="op-res-sub"><span class="m1">added profit, every year</span><span class="m12">added profit a year, once all twelve are in</span></span>
+        <hr class="op-hr2">
+        <dl class="op-res-rows">
+          <div><dt>Profit up by</dt><dd class="num sig" data-o="up"><span>+10%</span></dd></div>
+          <div><dt>Added to the value of the business</dt><dd class="num" data-o="value"><i class="gbp">£</i><i class="usd">$</i><span>500,000</span></dd></div>
+          <div><dt>New value</dt><dd class="num" data-o="newValue"><i class="gbp">£</i><i class="usd">$</i><span>5.5m</span></dd></div>
+        </dl>
+        <p class="op-ceiling m12">Few businesses manage twelve in a row. Treat this as the ceiling, not the plan.</p>
+      </div>
+
+      <span class="op-two-k">Two ways to find it</span>
+      <div class="op-two">
+        <div class="op-way">
+          <span class="op-way-t"><span class="m1">Costs down 1%</span><span class="m12">Costs down 1% a month</span></span>
+          <span class="num op-way-v" data-o="costAdd"><i class="gbp">£</i><i class="usd">$</i><span>90,000</span></span>
+          <span class="op-way-s">added profit a year</span>
+          <div class="op-way-r"><span>Profit up by</span><b class="num" data-o="costUp"><span>+9%</span></b></div>
+          <div class="op-way-r"><span>Added to the value</span><b class="num" data-o="costValue"><i class="gbp">£</i><i class="usd">$</i><span>450k</span></b></div>
+        </div>
+        <div class="op-way">
+          <span class="op-way-t"><span class="m1">Prices up 1%</span><span class="m12">Prices up 1% a month</span></span>
+          <span class="num op-way-v" data-o="priceAdd"><i class="gbp">£</i><i class="usd">$</i><span>100,000</span></span>
+          <span class="op-way-s">added profit a year</span>
+          <div class="op-way-r"><span>Profit up by</span><b class="num" data-o="priceUp"><span>+10%</span></b></div>
+          <div class="op-way-r"><span>Added to the value</span><b class="num" data-o="priceValue"><i class="gbp">£</i><i class="usd">$</i><span>500k</span></b></div>
+        </div>
+      </div>
+      <p class="op-why"><span class="m1">Prices up 1% adds <b data-o="priceAdd"><i class="gbp">£</i><i class="usd">$</i><span>100,000</span></b>. Costs down 1% adds <b data-o="costAdd"><i class="gbp">£</i><i class="usd">$</i><span>90,000</span></b>. Costs are only <b data-o="costShare"><span>90%</span></b> of revenue, so 1% of them is less.</span><span class="m12">Twelve price rises of 1% add a little more than 12% of revenue, because each rise lands on the last. Twelve cost cuts of 1% add a little less than 12% of costs, because each cut comes off a smaller bill. Costs are only <b data-o="costShare"><span>90%</span></b> of revenue, so that side adds less.</span></p>
+      <p class="note op-note-m">An illustration, not a forecast. It shows the size of the prize before any work is priced.</p>
+    </div>
+  </div>
+</section>
+<div class="cut cut-down to-sec2" aria-hidden="true"></div>
+
+<!-- 03 WHAT IT LEAVES OUT -->
+<section class="sec sec2 op-print" id="small-print">
+  <div class="wrap op-print-in">
+    <div class="op-print-a">
+      <div class="lbl inl"><span class="lbl-a"><i class="sq"></i><b>03</b> / Read the small print</span><span class="lbl-b">Three caveats</span></div>
+      <h2 class="h2 op-h2b bbm-in">What it leaves out<span class="stop">.</span></h2>
+    </div>
+    <ol class="op-print-list">
+      <li class="bbm-in"><span class="op-print-n">01</span><span>A price rise assumes you sell the same amount.</span></li>
+      <li class="bbm-in"><span class="op-print-n">02</span><span>A cost saving assumes it costs nothing to make. It never does, which is why the work is priced before it starts.</span></li>
+      <li class="bbm-in"><span class="op-print-n">03</span><span>A multiple is an opinion until someone writes a cheque.</span></li>
+    </ol>
+  </div>
+</section>
+<div class="cut cut-up to-pg" aria-hidden="true"></div>
+
+<!-- 04 KEEP THE NUMBERS: one email with the sum as set -->
+<section class="sec pg op-keep" id="keep">
+  <div class="wrap op-keep-in">
+    <div class="op-keep-a">
+      <div class="lbl inl"><span class="lbl-a"><i class="sq"></i><b>04</b> / Keep the numbers</span><span class="lbl-b">One email</span></div>
+      <h2 class="h2 op-h2b bbm-in">Want these in your inbox<span class="stop">?</span></h2>
+      <p class="op-keep-p">I'll send the sum as you set it. Nothing else.</p>
+      <button type="button" class="op-keep-ask" data-bb-chat>Or talk it through with <u>Harvey, my AI assistant</u> →</button>
+    </div>
+    <div class="op-keep-b">
+      <button type="button" class="btn op-mail-open" aria-expanded="false" aria-controls="op-mail"><span>Email me this</span><span class="arr" aria-hidden="true">→</span></button>
+      <form class="op-mail" id="op-mail" data-state="idle" hidden novalidate>
+        <label for="one-mail">Email address</label>
+        <div class="op-mail-row">
+          <input id="one-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+          <button type="submit" class="op-mail-go">Send</button>
+        </div>
+        <p class="op-mail-st" role="status" aria-live="polite">
+          <span class="st-bad">Please put in a full email address.</span>
+          <span class="st-busy">Sending.</span>
+          <span class="st-ok">Sent. Check your inbox.</span>
+          <span class="st-err"><span data-err>That did not send. Please try again, or email me.</span> <a href="mailto:{{facts.email}}">{{facts.email}}</a></span>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+<div class="cut cut-down to-black" aria-hidden="true"></div>
+
+</main>
+
+<!--closing-->
+<section class="next op-next" id="ask" aria-labelledby="next-h">
+  <div class="lbl inl"><span class="lbl-a"><b class="sig">05</b> / Next step</span><span class="lbl-b">Find where it is</span></div>
+  <div class="op-next-in">
+    <h2 class="h2 op-next-h bbm-in" id="next-h">That's the size of it.<br class="br-d"> Now find where it is<span class="stop">.</span></h2>
+    <div class="op-next-say">
+      <p class="lede">The first read takes five minutes and shows which of the ten areas is furthest behind. Discovery puts a price on each one.</p>
+      <div class="btns">
+        <a class="btn on-dark" href="/first-read"><span>Take the first read</span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn sec on-dark" href="/contact?route=discovery"><span>Book discovery</span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<!--/closing-->

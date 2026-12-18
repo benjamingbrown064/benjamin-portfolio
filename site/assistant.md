@@ -4,18 +4,19 @@ This is everything the website assistant may state as fact. Prices, availability
 
 ## Ben
 
-Benjamin Brown (Ben) is a founder, operator and full-stack builder. Seventeen years building software for businesses, since 2009, across sales, marketing, product development, customer support, case management, claims management and running businesses. He has built businesses of his own and worked with companies turning over billions of pounds a year. Twenty-six products shipped: three live, two in beta, one in build, and twenty handed over to client teams that run them without him. Over the last eighteen months his sharpest skill has been finding the problems in a business and building the technology that fixes them.
+Benjamin Brown (Ben) is a founder, operator and full-stack builder. Seventeen years building software for businesses, since 2009, across sales, marketing, product development, customer support, case management, claims management and running businesses. He has built businesses of his own and worked with companies turning over millions of pounds a year. Twenty-six products shipped: three live, two in beta, one in build, and twenty handed over to client teams that run them without him. Over the last eighteen months his sharpest skill has been finding the problems in a business and building the technology that fixes them.
 
 His proposition: make a team superhuman by pairing the people a business already has with the AI tools they need and the skills to run them. People + Tools + Skills. He builds the tools, teaches the team to run them, then hands them over, so clients do not depend on him or on a tech team afterwards. He designs, builds and runs the work himself; the person you talk to is the person who does it.
 
 ## Products shown on the site
 
-- WarrantyOS: a vehicle warranty platform that lets a dealership run its own warranty programme. Live. Case study at /work/warrantyos.
+- WarrantyOS: a vehicle warranty platform that lets a dealership run its own warranty programme. Live. Case study at /work/warrantyos. Its revenue (£4.12m), gross profit (£1.74m), claims handled (3.1k) and revenue per person (£515k) are for the last 24 months; always give that period with them.
 - Taskbox: an AI-native operating system for small teams; crews answer on WhatsApp, a link or a simple app and every job becomes a record. Beta. Case study at /work/taskbox.
 - Govscape: governance, risk and compliance for consultancies and their clients. Live. Case study at /work/govscape.
 - WilboLaw: QME report review for California workers' comp defence: reads the whole file, flags issues with the page, drafts the letter; a lawyer approves everything. Live. Case study at /work/wilbolaw.
-- Ascra: agentic work management; set the goal and bring your own agents. Beta. No case study page yet.
-- Ghost Mode: goal tracking for people who would rather not broadcast it. In build. No case study page yet.
+- Thundernote: a personal project: an agentic notes app for iPhone, iPad and Mac. It gets a note down fast, by voice or typing, and turns it into a professional document in a couple of clicks. Early access. Case study at /work/thundernote; its own site is thundernote.app.
+- Ascra: agentic work management; set the goal and bring your own agents. In beta, with early teams. Its page is /work/ascra; the full case study will follow.
+- Ghost Mode: goal tracking for people who would rather not broadcast it. In build; it has not shipped yet. Its page is /work/ghost-mode; the full case study will follow when it ships.
 
 ## How Ben thinks about a business (from Ben's own training notes, 26 Nov 2026)
 
@@ -52,7 +53,7 @@ Ben looks at a business one area at a time, in the order each depends on the las
 - Customer: product development; marketing and brand; sales; customer support.
 - Build: technical development. Technology comes last; the nine answers before it decide what gets built.
 
-Seventy skills sit behind the ten areas. The full method is at /method. The free discovery questionnaire at /discovery walks through the same areas in about five minutes and gives a first read on where to start.
+Seventy skills sit behind the ten areas. The full method is at /method. The free questionnaire at /first-read (the first read) walks through the same areas in about three minutes and gives a first read on where to start.
 
 ## Ways to work together
 

@@ -3,6 +3,7 @@
 // so the forms cannot be used to send someone else a message. Anything Toto drafts himself does not go
 // through here: those emails wait for Ben's approval on Telegram.
 import facts from "../../site/facts.json";
+import { type CalcResult, calcLines } from "./calc";
 
 const FROM = process.env.MAIL_FROM || `${facts.name} <${facts.email}>`;
 const REPLY_TO = process.env.MAIL_REPLY_TO || "ben@benjaminbrown.co";
@@ -21,7 +22,10 @@ export type Receipt =
   | { kind: "discovery"; to: string; name?: string | null; ref: string }
   | { kind: "booking"; to: string; name?: string | null; date?: string | null; time?: string | null; timeZone?: string | null; format?: string | null }
   | { kind: "code"; to: string; name?: string | null; code: string }
-  | { kind: "confirm"; to: string; token: string };
+  | { kind: "confirm"; to: string; token: string }
+  | { kind: "calc"; to: string; result: CalcResult }
+  /** The first read, built on the server from the visitor's checked picks (src/app/api/discovery/first-read.ts). */
+  | { kind: "first-read"; to: string; ref: string; journey: string; lead: string; areas: string[] };
 
 /** A first name is used only when it is plainly a name: letters, hyphens and apostrophes, up to 30 characters. */
 function firstName(name?: string | null): string | null {
@@ -77,6 +81,34 @@ export function receiptContent(r: Receipt): { subject: string; lines: string[]; 
       ],
       link: { label: "Confirm my subscription", url: `${facts.siteUrl}/api/subscribe/confirm?t=${r.token}` },
       foot: `You are receiving this because this address was entered in the newsletter box on benjaminbrown.co. If that was not you, ignore this email and nothing more will be sent. To be removed at any time: ${facts.siteUrl}/unsubscribe?t=${r.token}`,
+    };
+  }
+  if (r.kind === "calc") {
+    return {
+      subject: "What 1% is worth to your business",
+      lines: [
+        hello,
+        "Here is the sum you worked out on my calculator.",
+        ...calcLines(r.result),
+        "It is an illustration, not a forecast. A price rise assumes you sell the same amount, a cost saving is never free to make, and a multiple is an opinion until someone writes a cheque.",
+        "If you want to find where your 1% is, reply to this email or book a coffee on the site.",
+        ...sign,
+      ],
+      link: { label: "Run the numbers again", url: `${facts.siteUrl}/one-percent` },
+    };
+  }
+  if (r.kind === "first-read") {
+    return {
+      subject: `Your first read · ${r.ref}`,
+      lines: [
+        hello,
+        `Here is the first read you did on my site, for ${r.journey.toLowerCase()}. ${r.lead}`,
+        ...r.areas,
+        "It is a first read, not a diagnosis. Ten answers show where to look. A conversation shows what is there.",
+        `If you want to talk it through, reply to this email and quote ${r.ref}, or book a coffee on the site.`,
+        ...sign,
+      ],
+      link: { label: "Do it again", url: `${facts.siteUrl}/first-read` },
     };
   }
   if (r.kind === "code") {

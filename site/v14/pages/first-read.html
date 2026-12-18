@@ -1,0 +1,365 @@
+<!--page title="The first read · Benjamin Brown" description="Ten questions, one on each area of your business, and one in your own words. About three minutes, free. See which areas are strongest, which are weakest and where I'd start." css="first-read" js="first-read"-->
+<main id="main" class="fr" data-screen="intro">
+  <!-- The first read runs full screen with its own bar (the shell's bar, footer and Harvey button are hidden by first-read.css).
+       Every word is here; first-read.js shows one screen at a time and fills in numbers. Time estimate: 11 taps at about
+       10 seconds each (the fork and ten questions) plus about a minute for the last step in your own words: about 3 minutes. -->
+  <header class="bar fr-bar">
+    <div class="fr-bar-l">
+      <a class="fr-exit" href="/" data-fr-exit><span aria-hidden="true">← </span><span class="fr-wide">Back to the site</span><span class="fr-narrow">Site</span></a>
+      <button type="button" class="fr-back" data-fr-back hidden><span aria-hidden="true">← </span>Back</button>
+    </div>
+    <a class="bar-home" href="/" aria-label="Benjamin Brown, home">{{partial.framed}}</a>
+    <div class="fr-bar-r">
+      <span class="fr-count" aria-live="polite"><span data-c="intro">Before we start</span><span data-c="fork" hidden>Before we start</span><span data-c="q" hidden><b data-fr-num>1</b> of 10</span><span data-c="last" hidden>Last step</span><span data-c="done" hidden>Your first read</span></span>
+      <button type="button" class="bar-btn fr-theme" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="bar-btn fr-close" href="/" data-fr-exit aria-label="Close the first read and go back to the site" title="Back to the site">{{icon.close}}</a>
+    </div>
+  </header>
+
+  <div class="fr-grid">
+    <aside class="fr-route" aria-label="The route">
+      <span class="fr-k">The route</span>
+      <ol class="fr-sts">
+      <li class="fr-st" data-st="0"><span class="fr-st-h"><i aria-hidden="true"></i><span class="fr-st-n">01</span>Direction</span>
+        <ol class="fr-areas">
+          <li data-a="0"><span>01</span>Business management and strategy</li>
+          <li data-a="1"><span>02</span>Financial</li>
+        </ol>
+      </li>
+      <li class="fr-st" data-st="1"><span class="fr-st-h"><i aria-hidden="true"></i><span class="fr-st-n">02</span>Foundations</span>
+        <ol class="fr-areas">
+          <li data-a="2"><span>03</span>Operations</li>
+          <li data-a="3"><span>04</span>Data</li>
+          <li data-a="4"><span>05</span>Compliance and governance</li>
+        </ol>
+      </li>
+      <li class="fr-st" data-st="2"><span class="fr-st-h"><i aria-hidden="true"></i><span class="fr-st-n">03</span>Customer</span>
+        <ol class="fr-areas">
+          <li data-a="5"><span>06</span>Product development</li>
+          <li data-a="6"><span>07</span>Marketing and brand</li>
+          <li data-a="7"><span>08</span>Sales</li>
+          <li data-a="8"><span>09</span>Customer support</li>
+        </ol>
+      </li>
+      <li class="fr-st" data-st="3"><span class="fr-st-h"><i aria-hidden="true"></i><span class="fr-st-n">04</span>Build</span>
+        <ol class="fr-areas">
+          <li data-a="9"><span>10</span>Technical development</li>
+        </ol>
+      </li>
+      <li class="fr-st" data-st="4"><span class="fr-st-h"><i aria-hidden="true"></i><span class="fr-st-n">→</span>Where to start</span></li>
+      </ol>
+      <div class="fr-tip">
+        <b>Type or talk.</b>
+        <span>The last step is in your own words. Type it<span class="fr-if-voice" hidden>, or press the mic and say it</span>.</span>
+      </div>
+    </aside>
+
+    <div class="fr-col">
+      <div class="fr-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <noscript><p class="fr-nojs">The first read needs JavaScript to run. You can email me instead at <a href="mailto:{{facts.email}}">{{facts.email}}</a>.</p></noscript>
+
+      <section class="fr-scr fr-intro" data-s="intro" aria-labelledby="fr-intro-h">
+        <span class="fr-eye fr-eye-intro"><b>The first read</b> · Eleven steps · About three minutes</span>
+        <h1 class="fr-h1" id="fr-intro-h" tabindex="-1">Ten areas. A few minutes. No wrong answers<span class="stop">.</span></h1>
+        <p class="fr-lede">One question on each area of the business, then one in your own words. At the end you'll see which areas are strongest, which are weakest and where I'd start. It's free.</p>
+        <div class="fr-go"><button type="button" class="btn" data-fr-start><span>Start</span><span class="arr" aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section class="fr-scr fr-fork" data-s="fork" aria-labelledby="fr-fork-h" hidden>
+        <span class="fr-eye"><b>00</b> · Before we start</span>
+        <h2 class="fr-h" id="fr-fork-h" tabindex="-1">What are we looking at<span class="stop">?</span></h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-fork-h">
+          <button type="button" class="fr-opt fr-opt-2" data-j="A" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span class="fr-ot"><b>Something new</b><span>An idea, a new product or a new arm of a business.</span></span></button>
+          <button type="button" class="fr-opt fr-opt-2" data-j="B" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span class="fr-ot"><b>A business that's already running</b><span>Something with customers, people and systems today.</span></span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A or B, or pick one</span><span class="fr-touch">Pick one to carry on</span></span></div>
+      </section>
+
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="0" aria-labelledby="fr-A0" hidden>
+        <span class="fr-eye"><b>01</b> · Direction · Business management and strategy</span>
+        <h2 class="fr-h" id="fr-A0" tabindex="-1">What does success look like in twelve months?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A0">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Paying for itself</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Proven with its first customers</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="s" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Ready to raise investment</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="s" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>A new arm of a business I already run</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>I haven&#x27;t pictured it yet</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="1" aria-labelledby="fr-A1" hidden>
+        <span class="fr-eye"><b>02</b> · Direction · Financial</span>
+        <h2 class="fr-h" id="fr-A1" tabindex="-1">Do you know what it needs to earn to pay for itself?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A1">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Yes, to the number</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Roughly</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="o" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Not yet</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to C, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="2" aria-labelledby="fr-A2" hidden>
+        <span class="fr-eye"><b>03</b> · Foundations · Operations</span>
+        <h2 class="fr-h" id="fr-A2" tabindex="-1">Who runs it day to day once it&#x27;s live?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A2">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Me</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>A team that already exists</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>A team I still need to find</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>Not decided</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="3" aria-labelledby="fr-A3" hidden>
+        <span class="fr-eye"><b>04</b> · Foundations · Data</span>
+        <h2 class="fr-h" id="fr-A3" tabindex="-1">What does it need to know to do its job?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A3">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>It will collect its own data as it goes</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Data I already hold, in good shape</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Data I already hold, but it needs work</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="p" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>Data from somewhere else</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>Not sure</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="4" aria-labelledby="fr-A4" hidden>
+        <span class="fr-eye"><b>05</b> · Foundations · Compliance and governance</span>
+        <h2 class="fr-h" id="fr-A4" tabindex="-1">Are there rules it has to follow from day one?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A4">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>No, nothing beyond the basics</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Yes, and I know what they are</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>It handles personal data</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="p" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>It&#x27;s in a regulated industry</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>Not sure</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="5" aria-labelledby="fr-A5" hidden>
+        <span class="fr-eye"><b>06</b> · Customer · Product development</span>
+        <h2 class="fr-h" id="fr-A5" tabindex="-1">How do you know people want it?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A5">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>They already pay for something like it</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>They&#x27;ve told me they&#x27;d pay</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>I&#x27;ve seen the problem first-hand</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>It&#x27;s a hunch</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="6" aria-labelledby="fr-A6" hidden>
+        <span class="fr-eye"><b>07</b> · Customer · Marketing and brand</span>
+        <h2 class="fr-h" id="fr-A6" tabindex="-1">How will the first customers hear about it?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A6">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>I already have the audience</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Through a business I already run</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>I&#x27;ll go out and find them</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="p" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>Ads and content</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>I don&#x27;t know yet</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="7" aria-labelledby="fr-A7" hidden>
+        <span class="fr-eye"><b>08</b> · Customer · Sales</span>
+        <h2 class="fr-h" id="fr-A7" tabindex="-1">How will it make money?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A7">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>A subscription</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>A one-off purchase</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="s" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>A fee per use, or a commission</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="s" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>Sold as a service</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>Not decided</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="8" aria-labelledby="fr-A8" hidden>
+        <span class="fr-eye"><b>09</b> · Customer · Customer support</span>
+        <h2 class="fr-h" id="fr-A8" tabindex="-1">When a customer gets stuck, who helps them?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A8">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Me</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>A team</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>AI first, with a person behind it</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="p" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>It needs to explain itself</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>I haven&#x27;t thought about it</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="A" data-i="9" aria-labelledby="fr-A9" hidden>
+        <span class="fr-eye"><b>10</b> · Build · Technical development</span>
+        <h2 class="fr-h" id="fr-A9" tabindex="-1">What exists today?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-A9">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Something built that needs finishing or rebuilding</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Designs or a prototype</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Notes and sketches</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>An idea</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="0" aria-labelledby="fr-B0" hidden>
+        <span class="fr-eye"><b>01</b> · Direction · Business management and strategy</span>
+        <h2 class="fr-h" id="fr-B0" tabindex="-1">Where do you want the business to be in twelve months?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B0">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>More revenue</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Better margins</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="s" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>The same output in fewer hours</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="s" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>Ready to sell, or to raise investment</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>I&#x27;m not sure</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="1" aria-labelledby="fr-B1" hidden>
+        <span class="fr-eye"><b>02</b> · Direction · Financial</span>
+        <h2 class="fr-h" id="fr-B1" tabindex="-1">How quickly can you see how the business is doing?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B1">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Live, whenever I want</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Every week</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>At month end</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>When the accountant tells me</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>I&#x27;m not sure the numbers are right</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="2" aria-labelledby="fr-B2" hidden>
+        <span class="fr-eye"><b>03</b> · Foundations · Operations</span>
+        <h2 class="fr-h" id="fr-B2" tabindex="-1">If a key person left tomorrow, how much would leave with them?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B2">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Very little. It&#x27;s written down.</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Some of it</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="o" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Most of it</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>Everything</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="3" aria-labelledby="fr-B3" hidden>
+        <span class="fr-eye"><b>04</b> · Foundations · Data</span>
+        <h2 class="fr-h" id="fr-B3" tabindex="-1">Do you trust your data?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B3">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Yes. One clean source.</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Mostly. It needs a tidy.</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="o" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>It&#x27;s spread across systems and spreadsheets</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>No</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="4" aria-labelledby="fr-B4" hidden>
+        <span class="fr-eye"><b>05</b> · Foundations · Compliance and governance</span>
+        <h2 class="fr-h" id="fr-B4" tabindex="-1">Is there a standard you need to meet?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B4">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>None applies to us</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>We already hold what we need</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>We&#x27;re working towards one</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>A customer or regulator is asking for one</span></button>
+          <button type="button" class="fr-opt" data-k="4" data-g="o" aria-pressed="false" aria-keyshortcuts="E"><span class="fr-key" aria-hidden="true">E</span><span>Not sure what applies</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to E, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="5" aria-labelledby="fr-B5" hidden>
+        <span class="fr-eye"><b>06</b> · Customer · Product development</span>
+        <h2 class="fr-h" id="fr-B5" tabindex="-1">Is what you sell still what customers want?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B5">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Yes. Demand is strong.</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Mostly, but it needs refreshing</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="o" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Customers ask for things we don&#x27;t offer</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>We&#x27;re not sure</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="6" aria-labelledby="fr-B6" hidden>
+        <span class="fr-eye"><b>07</b> · Customer · Marketing and brand</span>
+        <h2 class="fr-h" id="fr-B6" tabindex="-1">Do the right people know you exist?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B6">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Yes. More enquiries than we can handle.</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Some, mostly by word of mouth</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="o" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Not enough of them</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>We don&#x27;t know where customers come from</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="7" aria-labelledby="fr-B7" hidden>
+        <span class="fr-eye"><b>08</b> · Customer · Sales</span>
+        <h2 class="fr-h" id="fr-B7" tabindex="-1">Could you forecast next quarter&#x27;s revenue with confidence?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B7">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Yes, closely</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Roughly</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="o" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>It&#x27;s a guess</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>No</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="8" aria-labelledby="fr-B8" hidden>
+        <span class="fr-eye"><b>09</b> · Customer · Customer support</span>
+        <h2 class="fr-h" id="fr-B8" tabindex="-1">If your customers doubled next month, what would happen to support?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B8">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>We&#x27;d cope</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="p" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>We&#x27;d stretch</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="o" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>We&#x27;d need to hire first</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>We&#x27;d break</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+      <section class="fr-scr fr-q" data-s="q" data-j="B" data-i="9" aria-labelledby="fr-B9" hidden>
+        <span class="fr-eye"><b>10</b> · Build · Technical development</span>
+        <h2 class="fr-h" id="fr-B9" tabindex="-1">What does the business run on?</h2>
+        <div class="fr-opts" role="group" aria-labelledby="fr-B9">
+          <button type="button" class="fr-opt" data-k="0" data-g="s" aria-pressed="false" aria-keyshortcuts="A"><span class="fr-key" aria-hidden="true">A</span><span>Systems built for us, that fit</span></button>
+          <button type="button" class="fr-opt" data-k="1" data-g="s" aria-pressed="false" aria-keyshortcuts="B"><span class="fr-key" aria-hidden="true">B</span><span>Off-the-shelf tools that work</span></button>
+          <button type="button" class="fr-opt" data-k="2" data-g="p" aria-pressed="false" aria-keyshortcuts="C"><span class="fr-key" aria-hidden="true">C</span><span>Off-the-shelf tools we&#x27;ve outgrown</span></button>
+          <button type="button" class="fr-opt" data-k="3" data-g="o" aria-pressed="false" aria-keyshortcuts="D"><span class="fr-key" aria-hidden="true">D</span><span>Spreadsheets and email</span></button>
+        </div>
+        <div class="fr-foot"><span class="fr-hint"><span class="fr-kb">Press A to D, or pick one</span><span class="fr-touch">Pick one to carry on</span></span><button type="button" class="fr-skip" data-fr-skip>Not sure, skip</button></div>
+      </section>
+
+      <section class="fr-scr fr-last" data-s="last" aria-labelledby="fr-last-h" hidden>
+        <span class="fr-eye"><b>11</b> · Where to start</span>
+        <h2 class="fr-h" id="fr-last-h" tabindex="-1"><span data-j-only="A">Anything else I should know?</span><span data-j-only="B">If one thing changed in the next ninety days, what should it be?</span></h2>
+        <textarea id="fr-note" class="fr-note" rows="5" maxlength="4000" aria-labelledby="fr-last-h" aria-describedby="fr-note-hint" placeholder="Type it here. Or leave it empty." data-ph-voice="Type it here, or press the mic and say it."></textarea>
+        <p class="fr-note-hint" id="fr-note-hint">Optional. A sentence or two is plenty.</p>
+        <div class="fr-talk-row">
+          <button type="button" class="fr-talk" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span class="t-off">Talk instead</span><span class="t-on">Listening. Press to stop</span></button>
+          <p class="fr-voice" role="status" aria-live="polite" data-m=""><span data-m="denied">The microphone is blocked for this page. Allow it in your browser, or type your answer.</span><span data-m="silent">I didn't hear anything. Press the mic and try again.</span><span data-m="failed">Voice isn't working here. Type your answer instead.</span><span data-m="start">Voice couldn't start. Type your answer instead.</span></p>
+        </div>
+        <div class="fr-go"><button type="button" class="btn" data-fr-finish><span>See my first read</span><span class="arr" aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section class="fr-scr fr-done" data-s="done" aria-labelledby="fr-done-h" hidden>
+        <span class="fr-eye"><b>→</b> · Your first read · <span data-j-only="A">Something new</span><span data-j-only="B">A running business</span></span>
+        <h2 class="fr-h" id="fr-done-h" tabindex="-1">Here's where I'd look first<span class="stop">.</span></h2>
+        <p class="fr-lead"><span data-lead="one">One area is open. That is where I would start.</span><span data-lead="many"><b data-fr-open>3</b> areas are open. That is where I would start.</span><span data-lead="partly">Nothing is broken. Here's where the gains are.</span><span data-lead="solid">Every answer came back solid. A conversation finds the next gain.</span><span data-lead="none">No areas were answered, so there is nothing to read yet. Go back and pick an answer, or tell me in a conversation.</span></p>
+        <p class="fr-said" hidden>In your words: <span data-fr-said></span></p>
+        <ol class="fr-res" aria-label="All ten areas">
+          <li data-a="0" data-g="o"><span class="fr-rn">01</span><span class="fr-rname">Business management and strategy</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="1" data-g="o"><span class="fr-rn">02</span><span class="fr-rname">Financial</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="2" data-g="o"><span class="fr-rn">03</span><span class="fr-rname">Operations</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="3" data-g="o"><span class="fr-rn">04</span><span class="fr-rname">Data</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="4" data-g="o"><span class="fr-rn">05</span><span class="fr-rname">Compliance and governance</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="5" data-g="o"><span class="fr-rn">06</span><span class="fr-rname">Product development</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="6" data-g="o"><span class="fr-rn">07</span><span class="fr-rname">Marketing and brand</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="7" data-g="o"><span class="fr-rn">08</span><span class="fr-rname">Sales</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="8" data-g="o"><span class="fr-rn">09</span><span class="fr-rname">Customer support</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+          <li data-a="9" data-g="o"><span class="fr-rn">10</span><span class="fr-rname">Technical development</span><span class="fr-rbar" aria-hidden="true"><i></i></span><span class="fr-rword"><span class="g-s">Solid</span><span class="g-p">Partly</span><span class="g-o">Open</span><span class="g-n">Not answered</span></span></li>
+        </ol>
+        <p class="fr-skipped" hidden>Areas you skipped show as not answered. They are left out of the read, not counted as open.</p>
+        <div class="btns fr-next">
+          <a class="btn" href="/one-percent"><span>See what 1% is worth</span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn sec" href="/contact"><span>Book discovery</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="fr-keep">
+          <button type="button" class="fr-mail-open" aria-expanded="false" aria-controls="fr-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email me this</button>
+          <form class="fr-mail" id="fr-mail" data-state="idle" hidden novalidate>
+            <label for="fr-mail-to">Email address</label>
+            <div class="fr-mail-row">
+              <input id="fr-mail-to" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+              <button type="submit" class="fr-mail-go">Send</button>
+            </div>
+            <p class="fr-mail-small">I'll send you this read. A copy comes to me and is kept, with anything you wrote, so I can reply if you want me to. Nothing else, and no name needed.</p>
+            <p class="fr-mail-st" role="status" aria-live="polite">
+              <span class="st-bad">Please put in a full email address.</span>
+              <span class="st-busy">Sending.</span>
+              <span class="st-ok">Sent. Check your inbox.</span>
+              <span class="st-err"><span data-err>That did not send. Please try again, or email me.</span> <a href="mailto:{{facts.email}}">{{facts.email}}</a></span>
+            </p>
+          </form>
+        </div>
+        <p class="fr-small">This is a first read, not a diagnosis. A conversation shows what's there. <button type="button" class="fr-restart" data-fr-restart>Start again</button></p>
+      </section>
+    </div>
+  </div>
+</main>

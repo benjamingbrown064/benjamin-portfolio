@@ -1,0 +1,115 @@
+/* v14 /founders (For founders). Phone first: the base rules are the 390px design; 700px and 1024px add the wider
+   layouts (the 1024px rules are the 1440px design, fluid down to 1024). From the design export's founders-mobile and
+   founders-desktop templates. */
+
+/* ---------- hero ---------- */
+.fhero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1200px;overflow:hidden;background:#000;color:#F5F5F7}
+.fhero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 30%}
+.fhero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.8) 36%,rgba(0,0,0,0) 64%),linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%)}
+.fhero-in{position:absolute;left:var(--gut);right:var(--gut);bottom:48px;display:flex;flex-direction:column;align-items:flex-start}
+.fhero-k{font-size:13px;font-weight:500;line-height:1.35;color:#A1A1A6}
+.fhero-h{margin-top:16px;font-family:var(--bb-display);font-weight:400;font-size:min(52px,13.4vw);line-height:1;letter-spacing:.005em;text-transform:uppercase}
+.fhero-p{margin-top:18px;max-width:360px;font-size:16px;line-height:1.47;letter-spacing:-.012em;color:#C7C7CC}
+.fhero-go{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:13px;color:#A1A1A6}
+@media (min-width:700px){
+  .fhero-h{font-size:clamp(52px,35.7px + 4.19vw,96px)}
+  .fhero-p{max-width:520px;font-size:18px}
+  .fhero-go{flex-direction:row;align-items:center;gap:16px;font-size:14px}
+}
+@media (min-width:1024px){
+  .fhero{min-height:700px}
+  .fhero-img{object-position:50% 26%}
+  .fhero-shade{background:linear-gradient(to right,rgba(0,0,0,.94) 0%,rgba(0,0,0,.8) 36%,rgba(0,0,0,0) 62%),linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%)}
+  .fhero-in{right:auto;bottom:96px;width:min(640px,calc(100% - 2 * var(--gut)))}
+  .fhero-k{font-size:14px}
+  .fhero-h{margin-top:24px}
+  .fhero-p{margin-top:28px;max-width:540px;font-size:20px;line-height:1.45}
+  .fhero-go{margin-top:32px}
+}
+
+/* ---------- 01 working together ---------- */
+.ways-h{font-size:clamp(44px,33.6px + 2.667vw,72px);line-height:1.02;text-wrap:wrap}
+.ways-say p{margin-top:16px;font-size:17px;line-height:1.47;letter-spacing:-.012em;color:var(--mute)}
+.ways-say .seg{margin-top:24px}
+.ways-say .seg button{min-height:36px}
+.plans{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.plan{padding:24px;border-radius:var(--r-lg);background:var(--card);display:flex;flex-direction:column}
+.plan-dark{background:#000}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan-top h3{font-size:24px;line-height:1.2;letter-spacing:-.04em;font-weight:600}
+.tag.line{padding:5px 11px;border:1px solid var(--line);color:var(--ink)}
+.plan-p{margin-top:20px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-size:14px;color:var(--mute)}
+.plan-p .num{font-family:var(--bb-display);font-weight:400;font-size:48px;line-height:1;letter-spacing:.005em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.plan-say{margin-top:20px;font-size:18px;line-height:1.35;letter-spacing:-.02em;font-weight:600}
+.plan-for{margin-top:8px;font-size:15px;line-height:1.45;color:var(--mute)}
+.plan-list{margin-top:20px}
+.plan-list li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.plan-list .ic{color:var(--ink)}
+.plan-dark .plan-list .ic{color:var(--bb-signal)}
+.plan-go{margin-top:auto;padding-top:24px}
+@media (min-width:700px){
+  .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+}
+@media (min-width:1024px){
+  .ways-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:end}
+  .ways-h{line-height:1}
+  .ways-say{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .ways-say p{margin-top:0;max-width:340px;font-size:19px}
+  .ways-say .seg{margin-top:0;flex:none}
+  .plans{margin-top:56px}
+  .plan{padding:32px}
+  .plan-top h3{font-family:var(--bb-display);font-weight:400;font-size:28px;line-height:1;letter-spacing:.005em;text-transform:uppercase}
+  .plan-p .num{font-size:64px}
+}
+
+/* ---------- 02 the proof ---------- */
+.proof-in{display:grid;grid-template-columns:minmax(0,1fr)}
+.proof-h{font-size:clamp(44px,36.6px + 1.905vw,64px);line-height:1.02}
+.proof .lede{margin-top:16px;color:#A1A1A6}
+.prods{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prod{padding:18px;border-radius:var(--r-lg);background:rgba(255,255,255,.07);display:flex;flex-direction:column;gap:14px}
+/* max-height, not height: a wide logo in a narrow card gets smaller instead of being squeezed */
+.prod img{display:block;align-self:flex-start;height:auto;max-height:17px;width:auto;max-width:100%}
+.prod p{font-size:16px;line-height:1.3;letter-spacing:-.02em;font-weight:600}
+.state{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#A1A1A6}
+.state i{width:6px;height:6px;border-radius:1px;background:#6E6E73;flex:none}
+.state.live i{background:var(--bb-signal)}
+.proof-go{margin-top:28px}
+@media (min-width:700px){
+  .prods{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .prod{padding:22px}
+  .prod img{max-height:20px}
+  .prod p{font-size:17px}
+}
+@media (min-width:1024px){
+  .proof-in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto 1fr;column-gap:var(--gap)}
+  .proof-say{grid-column:1;grid-row:1}
+  .prods{grid-column:2;grid-row:1 / span 2;margin-top:0;align-content:start}
+  .proof-go{grid-column:1;grid-row:2;margin-top:32px}
+  .proof-h{line-height:1}
+  .proof .lede{margin-top:24px}
+  .prod{padding:24px}
+  .prod img{max-height:22px}
+  .prod p{font-size:18px}
+}
+
+/* ---------- 03 the next step (top of the closing panel) ---------- */
+.next-h{font-size:clamp(50px,14vw,54px);line-height:1}
+.next-say .lede{margin-top:20px;color:#A1A1A6}
+.next-say .btns{margin-top:28px;flex-direction:column;align-items:flex-start;gap:12px}
+.next-ask{margin-top:18px;padding:0;border:0;background:none;color:#F5F5F7;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.next-ask u{text-underline-offset:3px}
+.next-ask:hover u{text-decoration-color:var(--bb-signal)}
+@media (min-width:700px){
+  .next-h{font-size:72px}
+  .next-say .btns{flex-direction:row}
+}
+@media (min-width:1024px){
+  .next-in{margin-top:24px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:end}
+  .next-h{margin-top:0;font-size:clamp(64px,14.8px + 4.808vw,84px)}
+  .next-say{display:flex;flex-direction:column;gap:24px}
+  .next-say .lede,.next-say .btns,.next-ask{margin-top:0}
+}
+
+/* fewer one-word last lines in the short copy */
+.fhero-p,.plan-say,.plan-for,.plan-list li,.proof .lede,.prod p,.next-say .lede{text-wrap:pretty}

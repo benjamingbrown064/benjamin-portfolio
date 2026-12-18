@@ -1,0 +1,84 @@
+/* v14 Notes · the index (/journal: hero, featured entry, the two series) and the part the articles share with it (the
+   closing panel). Cards, filters and the newsletter form: notes.css. Built by src/lib/v14-journal.ts.
+   Phone first (the 390px design), 700px two columns, 1024px the 1440px design. */
+
+/* ---------- hero ---------- */
+.jn-hero{padding:clamp(120px,102.2px + 4.571vw,168px) 0 clamp(40px,34.1px + 1.524vw,56px)}
+.jn-hero-h{margin-top:24px;font-family:var(--bb-display);font-weight:400;font-size:clamp(56px,35.2px + 5.333vw,112px);line-height:1;letter-spacing:.005em;text-transform:uppercase}
+.jn-hero-p{margin-top:18px;font-size:clamp(17px,15.5px + .381vw,21px);line-height:1.46;letter-spacing:-.012em;color:var(--mute);text-wrap:pretty}
+@media (min-width:1024px){
+  .jn-hero-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:end}
+  .jn-hero-h{margin-top:28px;font-size:min(7.78vw,112px)}
+  .jn-hero-p{margin:0 0 12px}
+}
+
+/* ---------- featured entry and the two series ---------- */
+.jn-top{padding:16px 0 clamp(56px,41.1px + 3.81vw,96px)}
+.jn-top-in{display:grid;gap:12px}
+.jn-feat{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--pnl);color:var(--ink);text-decoration:none}
+.jn-feat-img{display:block;overflow:hidden;background:var(--pnl2)}
+.jn-feat-img img{width:100%;aspect-ratio:2/1;object-fit:cover;transition:transform .9s var(--bb-ease)}
+.jn-feat:hover .jn-feat-img img{transform:scale(1.02)}
+.jn-feat-tx{display:flex;flex-direction:column;padding:20px}
+.jn-feat-a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:baseline}
+.jn-feat-k,.jn-feat-rt{font-size:13px;font-weight:500;line-height:1.35;color:var(--mute)}
+.jn-feat-dt,.jn-feat-min{display:none}
+.jn-feat-t{grid-column:1/-1;font-family:var(--bb-display);font-weight:400;font-size:clamp(28px,22.8px + 1.524vw,44px);line-height:1.04;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.jn-feat-b{display:flex;flex-direction:column}
+.jn-feat-d{margin-top:10px;font-size:15px;line-height:1.45;color:var(--mute);text-wrap:pretty}
+.jn-feat-go{margin-top:16px;font-size:15px;font-weight:500}
+.jn-feat:hover .jn-feat-go{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bb-signal)}
+.jn-series{display:grid;gap:12px}
+.jn-ser{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px;border-radius:var(--r);background:var(--pnl);color:var(--ink);text-decoration:none;transition:background .25s}
+.jn-ser:hover{background:var(--pnl2)}
+.jn-ser-dark{background:#000;color:#F5F5F7}
+.jn-ser-dark:hover{background:#1C1C1E}
+[data-theme="dark"] .jn-ser-dark{background:#1C1C1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+[data-theme="dark"] .jn-ser-dark:hover{background:#2C2C2E}
+.jn-ser-k{font-size:13px;font-weight:500;color:var(--mute)}
+.jn-ser-dark .jn-ser-k,.jn-ser-dark .jn-ser-p{color:#A1A1A6}
+.jn-ser-h{font-family:var(--bb-display);font-weight:400;font-size:clamp(28px,25.8px + .571vw,34px);line-height:1;letter-spacing:.005em;text-transform:uppercase}
+.jn-ser-p{font-size:15px;line-height:1.45;color:var(--mute);text-wrap:pretty}
+.jn-ser-go{color:var(--ink);font-weight:500}
+.jn-ser-dark .jn-ser-go{color:#F5F5F7}
+.jn-ser:hover .jn-ser-go{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bb-signal)}
+@media (min-width:700px){
+  .jn-series{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  .jn-top{padding-top:0}
+  .jn-top-in{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:16px}
+  .jn-feat-tx{flex:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:end;padding:32px}
+  .jn-feat-a{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .jn-feat-k{font-size:14px}
+  .jn-feat-dt,.jn-feat-min{display:inline}
+  .jn-feat-rt{display:none}
+  .jn-feat-b{gap:16px}
+  .jn-feat-d{margin-top:0;font-size:16px}
+  .jn-feat-go{margin-top:0;font-size:16px}
+  .jn-series{grid-template-columns:none;grid-template-rows:1fr 1fr;gap:16px}
+  .jn-ser{padding:32px;gap:12px}
+  .jn-ser-k{font-size:13px}
+}
+
+/* the cards ("all entries") and the newsletter form are in notes.css */
+
+/* ---------- the closing panel's call to action ---------- */
+.next-h{font-size:clamp(50px,14vw,54px);line-height:1;text-wrap:balance}
+.next-say .lede{margin-top:20px;color:#A1A1A6}
+.next-say .btns{margin-top:28px;flex-direction:column;align-items:flex-start;gap:12px}
+.next-say .sub-form{margin-top:28px}
+.next-say .sub-form+.btns{margin-top:16px}
+.next-ask{margin-top:18px;padding:0;border:0;background:none;color:#F5F5F7;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.next-ask u{text-underline-offset:3px}
+.next-ask:hover u{text-decoration-color:var(--bb-signal)}
+@media (min-width:700px){
+  .next-h{font-size:72px}
+  .next-say .btns{flex-direction:row}
+}
+@media (min-width:1024px){
+  .next-in{margin-top:24px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--gap);align-items:end}
+  .next-h{margin-top:0;font-size:clamp(64px,14.8px + 4.808vw,84px)}
+  .next-say{display:flex;flex-direction:column;gap:24px}
+  .next-say .lede,.next-say .btns,.next-ask,.next-say .sub-form,.next-say .sub-form+.btns{margin-top:0}
+}

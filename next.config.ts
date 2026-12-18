@@ -5,10 +5,10 @@ import { JOURNAL } from "./src/lib/journal";
 const nextConfig: NextConfig = {
   // Files read at run time by the page renderer and the assistant.
   outputFileTracingIncludes: {
-    "/api/chat": ["./site/assistant.md", "./site/pages/*.html"],
-    "/api/voice/llm/chat/completions": ["./site/assistant.md", "./site/pages/*.html"],
-    "/api/voice/llm": ["./site/assistant.md", "./site/pages/*.html"],
-    "/api/voice/call": ["./site/assistant.md", "./site/pages/*.html"],
+    "/api/chat": ["./site/assistant.md", "./site/pages/*.html", "./site/v14/**/*"],
+    "/api/voice/llm/chat/completions": ["./site/assistant.md", "./site/pages/*.html", "./site/v14/**/*"],
+    "/api/voice/llm": ["./site/assistant.md", "./site/pages/*.html", "./site/v14/**/*"],
+    "/api/voice/call": ["./site/assistant.md", "./site/pages/*.html", "./site/v14/**/*"],
   },
   async redirects() {
     return [
@@ -17,7 +17,10 @@ const nextConfig: NextConfig = {
       // Addresses from the previous site. Case studies that exist keep their address; the rest and the
       // old journal entries land on the nearest index page instead of a 404.
       { source: "/services", destination: "/method", permanent: true },
-      { source: "/work/:slug((?!warrantyos$|taskbox$|govscape$|wilbolaw$)[^/]+)", destination: "/work", permanent: false },
+      // v14: "Discovery" is now the paid appraisal (booked from /contact). The free questionnaire that lived at /discovery
+      // is the first read.
+      { source: "/discovery", destination: "/first-read", permanent: true },
+      { source: "/work/:slug((?!warrantyos$|taskbox$|govscape$|wilbolaw$|thundernote$|ascra$|ghost-mode$)[^/]+)", destination: "/work", permanent: false },
       // Real entries are left alone; every other /journal/... address (the old site's entries) goes to the index.
       { source: `/journal/:slug((?!(?:${JOURNAL.map((e) => e.slug).join("|") || "-"})$).*)`, destination: "/journal", permanent: false },
       // The journal has never lived at /blog, but people type it and old links use it.

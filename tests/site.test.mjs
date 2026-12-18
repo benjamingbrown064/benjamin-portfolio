@@ -15,6 +15,12 @@ const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, ""
 const PREVIEW_DB = "mhncyhrwjbgxmsnkpqxf";
 const WRITE = process.env.WRITE_TESTS === "1";
 const RUN = Date.now().toString(36);
+// Years since Ben started building (2009), as the pages spell it (src/lib/v14.ts numberWord), e.g. "Seventeen".
+const YEAR_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty"];
+const YN = new Date().getFullYear() - 2009;
+const YW = YN < 20 ? YEAR_WORDS[YN] : TENS[Math.floor(YN / 10)] + (YN % 10 ? "-" + YEAR_WORDS[YN % 10] : "");
+const YEARS = YW[0].toUpperCase() + YW.slice(1);
 const EMAIL = `site-test+${RUN}@example.com`;
 // A made-up address per run, so the per-hour limits never block a second run.
 const IP = `203.0.113.${Math.floor(Math.random() * 250) + 1}`;
@@ -30,7 +36,8 @@ const testHeader = () => ({ "x-site-test": process.env.SITE_TEST_TOKEN ?? "" });
 
 // ---------- Pages ----------
 
-const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/method", "/discovery",
+const PAGES = ["/", "/work", "/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/work/thundernote", "/work/ascra", "/work/ghost-mode", "/method", "/one-percent", "/about",
+  "/founders", "/first-read",
   "/contact", "/journal", "/privacy", "/terms", "/login"];
 
 for (const path of PAGES) {
@@ -52,14 +59,55 @@ test("journal articles linked from /journal all render", async () => {
   for (const l of links) assert.equal((await fetch(BASE + l)).status, 200, l);
 });
 
-test("unknown page is a 404", async () => {
-  assert.equal((await fetch(BASE + "/no-such-page-" + RUN)).status, 404);
+test("v14 home: every section's words are in the served HTML, with both currencies", async () => {
+  const html = await (await fetch(BASE + "/")).text();
+  for (const words of ["1% better.", "Four steps.", "Put your own", "The same team.", "Ten areas.", `${YEARS} years.`, "Built, shipped,", "What I build", "in week one", "Start small.", "What is 1% worth", "UK Studio"]) {
+    assert.ok(html.includes(words), `home has "${words}"`);
+  }
+  assert.match(html, /<span class="gbp">£5,000<\/span><span class="usd">\$6,600<\/span>/, "discovery price in pounds and dollars");
+  assert.match(html, /data-cur="usd"/, "dollars until the page says otherwise");
+  assert.doesNotMatch(html, /react(-dom)?\.production/, "no React runtime on the page");
+});
+
+test("v14 home: a visitor's country is passed to the page in the bb_cc cookie", async () => {
+  const res = await fetch(BASE + "/", { headers: { "x-vercel-ip-country": "GB" } });
+  assert.match(res.headers.get("set-cookie") ?? "", /bb_cc=GB/);
+  const again = await fetch(BASE + "/", { headers: { "x-vercel-ip-country": "GB", cookie: "bb_cc=GB" } });
+  assert.equal(again.headers.get("set-cookie"), null, "set once, not on every visit");
+});
+
+test("unknown page is a 404, on the v14 design", async () => {
+  const res = await fetch(BASE + "/no-such-page-" + RUN);
+  assert.equal(res.status, 404);
+  assert.match(await res.text(), /class="v14 page-text"/);
+});
+
+test("/discovery moved to /first-read for good", async () => {
+  const res = await fetch(BASE + "/discovery", { redirect: "manual" });
+  assert.equal(res.status, 308);
+  assert.match(res.headers.get("location") ?? "", /\/first-read$/);
+});
+
+test("privacy, terms and the newsletter pages use the v14 shell", async () => {
+  for (const p of ["/privacy", "/terms", "/subscribed", "/unsubscribed"]) {
+    const html = await (await fetch(BASE + p)).text();
+    assert.match(html, /<body class="v14 /, p);
+  }
+});
+
+test("years building is worked out, not typed", async () => {
+  for (const p of ["/", "/about"]) {
+    const html = await (await fetch(BASE + p)).text();
+    assert.ok(html.includes(`${YEARS} years`), `${p} says ${YEARS} years`);
+    assert.ok(html.includes(`<b>${YN}</b>`) || html.includes(`<b>${YN}<span`), `${p} shows ${YN}`);
+  }
 });
 
 test("case studies show their text before any script runs", async () => {
-  for (const p of ["/work/warrantyos", "/work/govscape", "/work/wilbolaw"]) {
+  for (const p of ["/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw"]) {
     const html = await (await fetch(BASE + p)).text();
-    const main = html.match(/<main[^>]*data-prerendered[^>]*>([\s\S]*?)<\/main>/);
+    // v14 pages are served as plain HTML; the earlier design marks its prerendered copy with data-prerendered.
+    const main = html.match(/<main[^>]*(?:data-prerendered|id="main")[^>]*>([\s\S]*?)<\/main>/);
     assert.ok(main, `${p} has a prerendered main`);
     const words = main[1].replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     assert.ok(words > 300, `${p} prerendered words: ${words}`);
@@ -67,9 +115,16 @@ test("case studies show their text before any script runs", async () => {
   }
 });
 
-test("films are not fetched before the page has loaded", async () => {
+test("the Taskbox film is hosted with the site and is not fetched before the visitor plays it", async () => {
   const html = await (await fetch(BASE + "/work/taskbox")).text();
-  assert.doesNotMatch(html, /<iframe[^>]*\ssrc="\/site\/assets\/web\/taskbox-(voice|form)-video\.html"/);
+  const video = html.match(/<video[^>]*>[\s\S]*?<\/video>/)?.[0] ?? "";
+  assert.match(video, /<video controls playsinline preload="none" poster="\/v14\/img\/case\/taskbox\/v14-1400\.webp"/, "controls, inline, nothing fetched early, a poster");
+  assert.doesNotMatch(video, /autoplay/, "never plays by itself");
+  assert.match(video, /<source src="\/v14\/media\/taskbox-teamwork-1080\.mp4" type="video\/mp4">/, "the film is on this site");
+  assert.doesNotMatch(html, /taskbox-media\.vercel\.app/, "nothing is loaded from the film's old address");
+  const film = await fetch(BASE + "/v14/media/taskbox-teamwork-1080.mp4", { method: "HEAD" });
+  assert.equal(film.status, 200);
+  assert.match(film.headers.get("content-type") ?? "", /^video\/mp4/);
 });
 
 // ---------- Forms: what the site must refuse ----------
@@ -200,4 +255,298 @@ test("a coffee slot can be booked once, not twice", writeOpts, async () => {
 after(async () => {
   if (!WRITE) return;
   for (const [table, filter] of made) await db(`${table}?${filter}`, { method: "DELETE" });
+});
+
+test("v14 stage 3: every article closes on what 1% is worth, and Notes filters by the entries' categories", async () => {
+  const html = await (await fetch(BASE + "/journal")).text();
+  for (const cat of ["The Handover", "The 1%"]) assert.ok(html.includes(cat), `filter ${cat}`);
+  const links = [...new Set([...html.matchAll(/href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]))];
+  for (const l of links) {
+    const a = await (await fetch(BASE + l)).text();
+    assert.match(a, /href="\/one-percent"[^>]*>[\s\S]{0,200}See what 1% is worth/, l);
+    assert.match(a, /<body class="v14 /, l);
+  }
+});
+
+test("v14 stage 3: the forms' words are in the served HTML", async () => {
+  const fr = await (await fetch(BASE + "/first-read")).text();
+  for (const area of ["Business management and strategy", "Financial", "Operations", "Data", "Compliance", "Product development", "Marketing", "Sales", "Customer support", "Technical development"])
+    assert.ok(fr.includes(area), `first read names ${area}`);
+  const c = await (await fetch(BASE + "/contact")).text();
+  assert.doesNotMatch(c, /BB-1206/, "no placeholder reference");
+  assert.match(c, /<span class="gbp">£5,000<\/span><span class="usd">\$6,600<\/span>/, "discovery fee in both currencies");
+});
+
+test("v14 restored from the earlier site: home notes strip, sign-up and quotes; WarrantyOS ten questions", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const j = await (await fetch(BASE + "/journal")).text();
+  // the strip is the newest three entries, in the same order as /journal lists them
+  const newest = [...j.matchAll(/<li class="jn-card"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].slice(0, 3).map((m) => m[1]);
+  const strip = home.match(/id="notes"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.deepEqual([...strip.matchAll(/<li class="jn-card"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]), newest, "home shows the newest three notes");
+  assert.ok(strip.includes('href="/journal"'), "Read all notes");
+  assert.match(home, /<form class="sub-form" data-sub novalidate>/, "the Handover sign-up form");
+  assert.ok(home.includes("Operators I've worked with") && home.includes("John Graeme") && home.includes("more than 38%"), "John Graeme's quote");
+  const wos = await (await fetch(BASE + "/work/warrantyos")).text();
+  assert.ok(wos.includes("Ten questions.") && wos.includes("28 answers"), "Ten questions. 28 answers.");
+  assert.equal((wos.match(/<li class="mt-ar /g) || []).length, 10, "ten areas");
+  for (const fig of ["£1.74m", "21k+", "162", "3.1k", "48h"]) assert.ok(wos.includes(`<dd>${fig}</dd>`), fig);
+});
+
+
+// ---------- v14 stage 4: the case studies on the shared nine-section layout ----------
+
+const CASES = {
+  "/work/taskbox": {
+    labels: ["The project", "How it works", "A day with Taskbox", "The office", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
+    next: "/work/govscape", logo: "logo-taskbox-on-dark", visit: "https://taskbox.io", answers: "Ten questions. 26 answers",
+  },
+  "/work/govscape": {
+    labels: ["The project", "How it works", "Live customer validation", "The portal", "Under the hood", "Brand", "Strategy", "The method, applied", "The next step"],
+    next: "/work/wilbolaw", logo: "logo-govscape-on-dark", visit: "https://govscape.app", answers: "Ten questions. 30 answers",
+  },
+  "/work/wilbolaw": {
+    labels: ["The project", "How it works", "A day with WilboLaw", "The caseload", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
+    next: "/work/thundernote", logo: "logo-wilbolaw-on-dark", visit: "https://wilbolaw.com", answers: "Ten questions. 28 answers",
+  },
+  "/work/thundernote": {
+    labels: ["The project", "How it works", "What’s inside", "The details", "Export", "Brand", "Website", "The method, applied", "The next step"],
+    next: "/work/ascra", logo: "logo-thundernote", visit: "https://thundernote.app", answers: "Ten questions. 21 answers",
+  },
+};
+
+for (const [path, c] of Object.entries(CASES)) {
+  test(`v14 stage 4: ${path} is in the v14 shell, with its nine sections and its next case study`, async () => {
+    const html = await (await fetch(BASE + path)).text();
+    assert.match(html, /<body class="v14 /, "the v14 shell");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
+    assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
+    c.labels.forEach((name, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      assert.ok(html.includes(`<b>${n}</b> / ${name}<`) || html.includes(`<b class="sig">${n}</b> / ${name}<`), `section label ${n} / ${name}`);
+    });
+    assert.equal((html.match(/<div class="lbl[ "]/g) || []).length, 9, "nine section labels");
+    assert.ok(html.includes(c.answers), c.answers);
+    assert.equal((html.match(/<li class="ma[ "]/g) || []).length, 10, "ten areas of the method");
+    assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], c.next, "next case study");
+    assert.ok(html.includes(`/v14/img/${c.logo}.webp`), "the official colour logo");
+    const visit = html.match(/<a class="btn sec on-dark" href="([^"]+)" target="_blank" rel="noopener">/);
+    assert.equal(visit ? visit[1] : null, c.visit, "Visit button");
+    for (const img of html.match(/<img\b[^>]*>/g) || []) assert.match(img, /\swidth="\d+" height="\d+"/, `width and height on ${img.slice(0, 80)}`);
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /\u2014/, "no em dashes");
+  });
+}
+
+test("v14 stage 4: WarrantyOS shows its official logo and leads to Taskbox", async () => {
+  const html = await (await fetch(BASE + "/work/warrantyos")).text();
+  assert.ok(html.includes('<img src="/v14/img/logo-warrantyos-on-dark.webp" width="407" height="60" alt="WarrantyOS"'), "the official colour logo");
+  assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], "/work/taskbox", "next case study");
+});
+
+
+// ---------- v14 stage 5: Thundernote, the two holding pages, the loop and the seven-card work page ----------
+
+const LOOP = ["/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/work/thundernote", "/work/ascra", "/work/ghost-mode"];
+
+test("v14 stage 5: Thundernote is built as designed (Early access, the areas still to add, the phone banner)", async () => {
+  const html = await (await fetch(BASE + "/work/thundernote")).text();
+  assert.ok(html.includes("/ Thundernote · Early access<"), "Early access in the banner");
+  assert.equal((html.match(/<span>To add<\/span>/g) || []).length, 6, "six areas marked To add");
+  assert.match(html, /<a class="btn sec on-dark" href="https:\/\/thundernote\.app" target="_blank" rel="noopener"><span>Visit Thundernote<\/span>.*?<span class="sr"> \(opens in a new tab\)<\/span><\/a>/, "Visit button");
+  assert.match(html, /<source media="\(max-width:699px\)" srcset="\/v14\/img\/case\/thundernote\/t29-600\.webp 600w/, "the upright banner for phones");
+  const imgs = html.match(/<main[\s\S]*<\/main>/)[0].match(/<img\b[^>]*>/g);
+  assert.equal(imgs.filter((i) => !/loading="lazy"/.test(i)).length, 1, "only the banner loads at once");
+  for (const i of imgs) assert.match(i, / src="\/v14\/img\/[a-z0-9\/-]+\.webp"/, `a WebP picture: ${i.slice(0, 80)}`);
+});
+
+for (const [path, c] of Object.entries({
+  "/work/ascra": { kick: "/ Ascra · Beta<", head: "In beta, with early teams", say: "Ascra is in beta with early teams. The full case study will follow.", next: "/work/ghost-mode" },
+  "/work/ghost-mode": { kick: "/ Ghost Mode · In build<", head: "In build. Coming next", say: "Ghost Mode has not shipped yet. The full case study will follow when it does.", next: "/work/warrantyos" },
+})) {
+  test(`v14 stage 5: ${path} is a holding page in the v14 shell with its status line`, async () => {
+    const res = await fetch(BASE + path, { redirect: "manual" });
+    assert.equal(res.status, 200, "served, not redirected to /work");
+    const html = await res.text();
+    assert.match(html, /<body class="v14 /, "the v14 shell");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
+    assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
+    for (const t of [c.kick, c.head, c.say, "<b>01</b> / Where it is<", '<b class="sig">02</b> / The next step<']) assert.ok(html.includes(t), t);
+    assert.ok(html.includes('<a href="/work">All the work '), "All the work");
+    assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], c.next, "next case study");
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /\u2014/, "no em dashes");
+  });
+}
+
+test("v14 stage 5: the next-case loop goes round all seven pages with no dead link", async () => {
+  let at = LOOP[0];
+  const seen = [];
+  for (let i = 0; i < LOOP.length; i++) {
+    seen.push(at);
+    const res = await fetch(BASE + at, { redirect: "manual" });
+    assert.equal(res.status, 200, `${at} is served`);
+    const html = await res.text();
+    assert.match(html, /<body class="v14 /, `${at} is in the v14 shell`);
+    const cards = [...html.matchAll(/<a class="nc" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(cards.length, 1, `${at} has one next-case card`);
+    at = cards[0];
+  }
+  assert.deepEqual(seen, LOOP, "the order of the loop");
+  assert.equal(at, LOOP[0], "Ghost Mode leads back to WarrantyOS");
+});
+
+test("v14 stage 5: every case study has a share picture of its own that exists", async () => {
+  for (const p of LOOP) {
+    const html = await (await fetch(BASE + p)).text();
+    const og = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || "";
+    assert.match(og, new RegExp(`/og/work-${p.slice(6)}-logo\\.jpg$`), `${p} share picture: ${og}`);
+    const res = await fetch(BASE + new URL(og, BASE).pathname);
+    assert.equal(res.status, 200, og);
+    assert.equal(res.headers.get("content-type"), "image/jpeg", og);
+  }
+});
+
+test("v14 stage 5: /work has seven cards in the design's order, each linking to a served page", async () => {
+  const html = await (await fetch(BASE + "/work")).text();
+  const cards = html.match(/<article class="wk[ "][\s\S]*?<\/article>/g) || [];
+  assert.equal(cards.length, 7, "seven cards");
+  const logos = ["warrantyos-on-dark", "taskbox-on-dark", "govscape-on-dark", "wilbolaw-on-dark", "thundernote", "ascra-on-dark", "ghostmode-on-dark"];
+  for (const [i, card] of cards.entries()) {
+    const n = String(i + 1).padStart(2, "0");
+    assert.ok(card.includes(`${n} / 07<`) && card.includes(`<b class="sig">${n}</b> / 07<`), `card ${n} is numbered out of 07`);
+    const links = [...card.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(links, [LOOP[i]], `card ${n} links to ${LOOP[i]}`);
+    assert.ok(card.includes(">Read the case study<"), `card ${n} says Read the case study`);
+    assert.ok(card.includes(`src="/v14/img/logo-${logos[i]}.webp"`), `card ${n} shows the official colour logo`);
+    assert.equal(/<picture class="wk-ui"/.test(card), i < 5, `card ${n} ${i < 5 ? "has" : "has no"} app screen`);
+    const res = await fetch(BASE + LOOP[i], { redirect: "manual" });
+    assert.equal(res.status, 200, `${LOOP[i]} is served`);
+    assert.match(await res.text(), /<body class="v14 /, `${LOOP[i]} is in the v14 shell`);
+  }
+  assert.doesNotMatch(html, /\/ 06</, "nothing still numbered out of 06");
+  for (const sheet of ["work.css", "work-cards.css"]) {
+    const css = await (await fetch(BASE + "/v14/css/" + sheet)).text();
+    assert.doesNotMatch(css, /invert\(/, `the colour logos are not inverted (${sheet})`);
+  }
+});
+
+// ---------- v14 stage 6: the home page's work section shows the same seven cards as /work ----------
+
+test("v14 stage 6: the home page's work section has the seven cards of /work and links to every case study", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const work = await (await fetch(BASE + "/work")).text();
+  const sec = home.match(/<section class="sec dark work" id="work">[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(sec.includes('<b class="sig">06</b> / The work<') && sec.includes("Built, shipped,"), "the section keeps its own label and heading");
+  assert.ok(sec.includes('href="/work"') && sec.includes("All case studies"), "the section links to /work");
+  const cards = (html) => html.match(/<article class="wk[ "][\s\S]*?<\/article>/g) || [];
+  assert.equal(cards(sec).length, 7, "seven cards on the home page");
+  assert.deepEqual(cards(sec), cards(work), "the same cards, from one partial, on both pages");
+  const links = [...new Set([...sec.matchAll(/href="(\/work\/[a-z-]+)"/g)].map((m) => m[1]))];
+  assert.deepEqual(links, LOOP, "the seven case studies, in the design's order");
+  for (const html of [home, work]) assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/work-cards\.css\?v=[0-9a-f]+">/, "the shared card stylesheet");
+  for (const img of sec.match(/<img\b[^>]*>/g) || []) {
+    assert.match(img, /\swidth="\d+" height="\d+"/, `width and height on ${img.slice(0, 80)}`);
+    assert.match(img, /loading="lazy" decoding="async"/, `lazy: ${img.slice(0, 80)}`);
+    assert.match(img, /src="[^"]+\.webp"/, `WebP: ${img.slice(0, 80)}`);
+  }
+  for (const src of new Set([...sec.matchAll(/(?:src|srcset)="([^"]+)"/g)].flatMap((m) => m[1].split(",").map((u) => u.trim().split(" ")[0])))) {
+    assert.equal((await fetch(BASE + src, { method: "HEAD" })).status, 200, src);
+  }
+  assert.doesNotMatch(home, /class="wp[ "]|data-panels|ui-(wos|taskbox|gov|wl)-600/, "nothing left of the four earlier panels");
+  for (const old of ["ui-wos-600", "ui-taskbox-600", "ui-gov-600", "ui-wl-600"]) {
+    assert.equal((await fetch(BASE + `/v14/img/${old}.webp`, { redirect: "manual" })).status, 404, `${old}.webp is no longer shipped`);
+  }
+});
+
+test("v14 stage 6: Govscape and WilboLaw have a Visit button that opens their site in a new tab", async () => {
+  for (const [path, name, url] of [["/work/govscape", "Govscape", "https://govscape.app"], ["/work/wilbolaw", "WilboLaw", "https://wilbolaw.com"]]) {
+    const html = await (await fetch(BASE + path)).text();
+    const hero = html.match(/<section class="cs-hero[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.ok(hero.includes(`<a class="btn sec on-dark" href="${url}" target="_blank" rel="noopener"><span>Visit ${name}</span><span class="arr" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`), `${path} banner has Visit ${name}`);
+  }
+  const wos = await (await fetch(BASE + "/work/warrantyos")).text();
+  assert.ok(wos.includes('<a class="btn sec on-dark" href="https://warrantyos.app" target="_blank" rel="noopener"><span>Visit WarrantyOS</span>'), "WarrantyOS keeps its Visit button");
+});
+
+test("v14 stage 5: /founders shows the six official colour logos, not inverted", async () => {
+  const html = await (await fetch(BASE + "/founders")).text();
+  const logos = [...html.matchAll(/<li class="prod[^"]*">\s*<img src="\/v14\/img\/(logo-[a-z]+-on-dark)\.webp"/g)].map((m) => m[1]);
+  assert.deepEqual(logos, ["warrantyos", "taskbox", "govscape", "wilbolaw", "ascra", "ghostmode"].map((n) => `logo-${n}-on-dark`));
+  const css = await (await fetch(BASE + "/v14/css/founders.css")).text();
+  assert.doesNotMatch(css, /invert\(/, "no invert filter");
+});
+
+test("v14 stage 5: the menu and the bar mark The work on every case study", async () => {
+  const menu = await (await fetch(BASE + "/v14/js/menu.js")).text();
+  assert.ok(menu.includes("page.indexOf(p.href + '/') === 0"), "the menu marks a page's parent");
+  const site = await (await fetch(BASE + "/v14/js/site.js")).text();
+  assert.ok(site.includes("here.indexOf(p + '/') === 0"), "the bar marks a page's parent");
+  const html = await (await fetch(BASE + "/work/thundernote")).text();
+  assert.match(html, /<nav class="bar-links" aria-label="Main">[\s\S]*?<a href="\/work"/, "the bar links to /work");
+});
+
+test("v14 stage 5: the sitemap lists the three new pages", async () => {
+  const xml = await (await fetch(BASE + "/sitemap.xml")).text();
+  for (const p of ["/work/thundernote", "/work/ascra", "/work/ghost-mode"]) assert.ok(xml.includes(`${p}</loc>`), p);
+});
+
+// ---------- v14 stage 7: Ben's answers of 18 December ----------
+
+test("v14 stage 7: the home page has the big John Graeme quote, and James Briers has his photo", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const quote = home.match(/<figure class="wrap quote bbm-in" id="testimonials">[\s\S]*?<\/figure>/)?.[0] ?? "";
+  assert.ok(quote.includes('<span class="quote-big">38%') && quote.includes("John Graeme"), "the big quote");
+  assert.equal((home.match(/Ben has worked with us for over eight years/g) || []).length, 1, "John's words once on the home page");
+  for (const path of ["/", "/about", "/work"]) {
+    const html = await (await fetch(BASE + path)).text();
+    assert.ok(html.includes('src="/v14/img/james-120.webp"') && html.includes('alt="James Briers"'), `${path}: James's photo`);
+    assert.doesNotMatch(html, />JB</, `${path}: no JB initials`);
+  }
+  for (const w of [120, 240]) assert.equal((await fetch(`${BASE}/v14/img/james-${w}.webp`, { method: "HEAD" })).status, 200);
+});
+
+test("v14 stage 7: WarrantyOS figures say they are for the last 24 months; the claim adds up", async () => {
+  const wos = await (await fetch(BASE + "/work/warrantyos")).text();
+  for (const s of ["Claims handled, last 24 months", "Revenue, last 24 months", "Gross profit, last 24 months", "every person on the team, over the last 24 months"]) assert.ok(wos.includes(s), s);
+  assert.ok(!wos.includes("excess taken off"), "no excess line in the claim");
+  const estimate = 1240, cut = Number(wos.match(/reduced by £(\d+)/)[1]), approve = Number(wos.match(/Approve £([\d,]+)/)[1].replace(",", ""));
+  assert.equal(estimate - cut, approve, "estimate less the labour cut is the approved sum");
+  for (const path of ["/", "/work", "/founders", "/work/ghost-mode"]) {
+    const html = await (await fetch(BASE + path)).text();
+    assert.ok(!/£4\.12m revenue\. /.test(html), `${path}: £4.12m has its period`);
+    assert.ok(html.includes("£4.12m revenue in 24 months"), `${path}: £4.12m in 24 months`);
+  }
+});
+
+test("v14 stage 7: /method shows no prices, /about says millions", async () => {
+  const method = await (await fetch(BASE + "/method")).text();
+  const cost = method.match(/<div class="m-cost">[\s\S]*?<\/ol>/)?.[0] ?? "";
+  assert.ok(cost.includes("What it costs") && cost.includes("<b>Fixed fee</b>"), "the block stays");
+  assert.doesNotMatch(cost, /[£$]\s?\d/, "no prices in What it costs");
+  const about = await (await fetch(BASE + "/about")).text();
+  assert.ok(about.includes("ones turning over millions.") && !/billions/.test(about));
+});
+
+test("v14 stage 7: The Handover No. 4 shows the OpenAI picture with its credit", async () => {
+  const html = await (await fetch(BASE + "/journal/the-handover-4")).text();
+  assert.match(html, /<img src="\/media\/journal\/the-handover-4\/dots-openai\.jpg"[^>]*>\s*<figcaption>Image: OpenAI<\/figcaption>/);
+  assert.equal((await fetch(BASE + "/media/journal/the-handover-4/dots-openai.jpg", { method: "HEAD" })).status, 200);
+});
+
+test("requests refuses a budget that is not one of the page's bands", async () => {
+  const res = await post("/api/requests", { type: "discovery", name: "Test", email: EMAIL, budget: "a million", currency: "GBP" }, testHeader());
+  if (res.status === 503 || res.status === 403) return;
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error, /budget options/);
+});
+
+test("a discovery request keeps its budget", writeOpts, async () => {
+  const mail = `site-test+disc-${RUN}@example.com`;
+  const res = await post("/api/requests", { type: "discovery", typeLabel: "Discovery", name: "Site test", email: mail, brief: "Automated test " + RUN, budget: "£8k to £20k", currency: "GBP" }, testHeader());
+  assert.equal(res.status, 200, await res.clone().text());
+  made.push(["requests", `email=eq.${encodeURIComponent(mail)}`]);
+  const rows = await db(`requests?email=eq.${encodeURIComponent(mail)}&select=type,data`);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].type, "discovery");
+  assert.equal(rows[0].data.budget, "£8k to £20k");
+  assert.equal(rows[0].data.currency, "GBP");
 });
