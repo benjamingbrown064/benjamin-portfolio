@@ -1,4 +1,4 @@
-<!--page title="Benjamin Brown® · 1% better, in every area of your business" description="I work out what 1% is worth to your business, build the AI tools that deliver it and teach your team to run them. For companies turning over £3m or more." css="motion,scorecard,device,notes,quotes,work-cards,home" js="scorecard,home,device,scenes,journal"-->
+<!--page title="Benjamin Brown® · 1% better, in every area of your business" description="I work out what 1% is worth to your business, build the AI tools that deliver it and teach your team to run them. For companies turning over £3m or more." css="motion,scorecard,device,notes,quotes,home" js="scorecard,home,device,scenes,journal"-->
 <main id="main">
 
 <!-- 01 HERO -->
@@ -286,9 +286,43 @@
         <a class="btn sec on-dark work-all-d" href="/work"><span>All case studies</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
-    <!-- the seven cards: the same ones as /work (site/v14/partials/work-cards.html, work-cards.css) -->
-    <div class="wks">
-      {{partial.work-cards}}
+    <div class="panels" data-panels>
+      <article class="wp is-on" data-i="0">
+        <img class="wp-img" src="/v14/img/work-wos-1000.webp" srcset="/v14/img/work-wos-600.webp 600w, /v14/img/work-wos-1000.webp 1000w" sizes="(min-width: 1024px) 55vw, 92vw" width="1000" height="565" alt="The WarrantyOS team talking in their showroom office" loading="lazy" decoding="async" style="object-position:50% 50%">
+        <div class="wp-shade" aria-hidden="true"></div>
+        <button type="button" class="wp-tab" aria-expanded="true" aria-controls="wp-warrantyos"><span class="wp-n">01</span><span class="wp-name">WarrantyOS</span><span class="wp-plus" aria-hidden="true">{{icon.plus}}</span></button>
+        <div class="wp-story" id="wp-warrantyos">
+          <div class="wp-top"><span class="tag glass"><i class="sq"></i>Live · Automotive</span><span class="wp-of">01 / 04</span></div>
+          <div class="wp-body"><div class="wp-txt"><span class="wp-nm">WarrantyOS</span><h3 class="wp-big">£4.12m revenue in 24 months. Eight people.</h3><p class="wp-small">Warranty programmes for 162 dealers and 21,000 customers, run by a team of eight.</p><a class="wp-link" href="/work/warrantyos">Read the case study <span aria-hidden="true">→</span></a></div><img class="wp-ui" src="/v14/img/ui-wos-600.webp" width="600" height="290" alt="WarrantyOS screen: choosing cover for a customer" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
+      <article class="wp" data-i="1">
+        <img class="wp-img" src="/v14/img/work-taskbox-1000.webp" srcset="/v14/img/work-taskbox-600.webp 600w, /v14/img/work-taskbox-1000.webp 1000w" sizes="(min-width: 1024px) 55vw, 92vw" width="1000" height="565" alt="A field engineer leaving a building with her kit bag" loading="lazy" decoding="async" style="object-position:46% 50%">
+        <div class="wp-shade" aria-hidden="true"></div>
+        <button type="button" class="wp-tab" aria-expanded="false" aria-controls="wp-taskbox"><span class="wp-n">02</span><span class="wp-name">Taskbox</span><span class="wp-plus" aria-hidden="true">{{icon.plus}}</span></button>
+        <div class="wp-story" id="wp-taskbox">
+          <div class="wp-top"><span class="tag glass"><i class="sq"></i>Beta · Productivity</span><span class="wp-of">02 / 04</span></div>
+          <div class="wp-body"><div class="wp-txt"><span class="wp-nm">Taskbox</span><h3 class="wp-big">Proof of work, from WhatsApp.</h3><p class="wp-small">Field crews answer on WhatsApp, and every job becomes a record nobody can edit.</p><a class="wp-link" href="/work/taskbox">Read the case study <span aria-hidden="true">→</span></a></div><img class="wp-ui" src="/v14/img/ui-taskbox-600.webp" width="600" height="283" alt="Taskbox screen: a spoken note becoming a job" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
+      <article class="wp" data-i="2">
+        <img class="wp-img" src="/v14/img/work-govscape-1000.webp" srcset="/v14/img/work-govscape-600.webp 600w, /v14/img/work-govscape-1000.webp 1000w" sizes="(min-width: 1024px) 55vw, 92vw" width="1000" height="664" alt="A compliance lead reviewing controls at her desk" loading="lazy" decoding="async" style="object-position:30% 50%">
+        <div class="wp-shade" aria-hidden="true"></div>
+        <button type="button" class="wp-tab" aria-expanded="false" aria-controls="wp-govscape"><span class="wp-n">03</span><span class="wp-name">Govscape</span><span class="wp-plus" aria-hidden="true">{{icon.plus}}</span></button>
+        <div class="wp-story" id="wp-govscape">
+          <div class="wp-top"><span class="tag glass"><i class="sq"></i>Live · GRC</span><span class="wp-of">03 / 04</span></div>
+          <div class="wp-body"><div class="wp-txt"><span class="wp-nm">Govscape</span><h3 class="wp-big">Forty spreadsheets, one baseline.</h3><p class="wp-small">Governance, risk and compliance. Control gaps, policy mapping and evidence in one place.</p><a class="wp-link" href="/work/govscape">Read the case study <span aria-hidden="true">→</span></a></div><img class="wp-ui" src="/v14/img/ui-gov-600.webp" width="600" height="331" alt="Govscape screen: what would move a score" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
+      <article class="wp" data-i="3">
+        <img class="wp-img" src="/v14/img/work-wilbolaw-800.webp" srcset="/v14/img/work-wilbolaw-600.webp 600w, /v14/img/work-wilbolaw-800.webp 800w" sizes="(min-width: 1024px) 55vw, 92vw" width="800" height="1000" alt="An attorney reviewing a case file at her laptop" loading="lazy" decoding="async" style="object-position:50% 40%">
+        <div class="wp-shade" aria-hidden="true"></div>
+        <button type="button" class="wp-tab" aria-expanded="false" aria-controls="wp-wilbolaw"><span class="wp-n">04</span><span class="wp-name">WilboLaw</span><span class="wp-plus" aria-hidden="true">{{icon.plus}}</span></button>
+        <div class="wp-story" id="wp-wilbolaw">
+          <div class="wp-top"><span class="tag glass"><i class="sq"></i>Live · LegalTech</span><span class="wp-of">04 / 04</span></div>
+          <div class="wp-body"><div class="wp-txt"><span class="wp-nm">WilboLaw</span><h3 class="wp-big">What took a call takes a form.</h3><p class="wp-small">Matter intake, client portal and document workflow for a law practice.</p><a class="wp-link" href="/work/wilbolaw">Read the case study <span aria-hidden="true">→</span></a></div><img class="wp-ui" src="/v14/img/ui-wl-600.webp" width="600" height="301" alt="WilboLaw screen: the morning view for an attorney" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
     </div>
     <a class="btn sec on-dark work-all-m" href="/work"><span>All case studies</span><span class="arr" aria-hidden="true">→</span></a>
   </div>

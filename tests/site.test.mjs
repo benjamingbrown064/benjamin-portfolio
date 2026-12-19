@@ -429,20 +429,21 @@ test("v14 stage 5: /work has seven cards in the design's order, each linking to 
   }
 });
 
-// ---------- v14 stage 6: the home page's work section shows the same seven cards as /work ----------
+// ---------- 19 Dec: the home page's work section is the design's four panels (one open at a time) ----------
 
-test("v14 stage 6: the home page's work section has the seven cards of /work and links to every case study", async () => {
+test("v14 home: the work section is the design's four panels, WarrantyOS open, each linking to its case study", async () => {
   const home = await (await fetch(BASE + "/")).text();
-  const work = await (await fetch(BASE + "/work")).text();
   const sec = home.match(/<section class="sec dark work" id="work">[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.ok(sec.includes('<b class="sig">06</b> / The work<') && sec.includes("Built, shipped,"), "the section keeps its own label and heading");
   assert.ok(sec.includes('href="/work"') && sec.includes("All case studies"), "the section links to /work");
-  const cards = (html) => html.match(/<article class="wk[ "][\s\S]*?<\/article>/g) || [];
-  assert.equal(cards(sec).length, 7, "seven cards on the home page");
-  assert.deepEqual(cards(sec), cards(work), "the same cards, from one partial, on both pages");
-  const links = [...new Set([...sec.matchAll(/href="(\/work\/[a-z-]+)"/g)].map((m) => m[1]))];
-  assert.deepEqual(links, LOOP, "the seven case studies, in the design's order");
-  for (const html of [home, work]) assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/work-cards\.css\?v=[0-9a-f]+">/, "the shared card stylesheet");
+  assert.ok(sec.includes("data-panels"), "the panels box");
+  const panels = sec.match(/<article class="wp[ "][\s\S]*?<\/article>/g) || [];
+  assert.equal(panels.length, 4, "four panels");
+  assert.ok(panels[0].startsWith('<article class="wp is-on"'), "WarrantyOS open first");
+  assert.equal(panels.filter((p) => p.includes("is-on")).length, 1, "one panel open");
+  assert.deepEqual(panels.map((p) => p.match(/href="(\/work\/[a-z-]+)"/)?.[1]), LOOP.slice(0, 4), "WarrantyOS, Taskbox, Govscape, WilboLaw");
+  assert.ok(panels[0].includes("£4.12m revenue in 24 months"), "WarrantyOS figure with its period");
+  assert.doesNotMatch(home, /work-cards\.css/, "the card stylesheet is not loaded on the home page");
   for (const img of sec.match(/<img\b[^>]*>/g) || []) {
     assert.match(img, /\swidth="\d+" height="\d+"/, `width and height on ${img.slice(0, 80)}`);
     assert.match(img, /loading="lazy" decoding="async"/, `lazy: ${img.slice(0, 80)}`);
@@ -450,10 +451,6 @@ test("v14 stage 6: the home page's work section has the seven cards of /work and
   }
   for (const src of new Set([...sec.matchAll(/(?:src|srcset)="([^"]+)"/g)].flatMap((m) => m[1].split(",").map((u) => u.trim().split(" ")[0])))) {
     assert.equal((await fetch(BASE + src, { method: "HEAD" })).status, 200, src);
-  }
-  assert.doesNotMatch(home, /class="wp[ "]|data-panels|ui-(wos|taskbox|gov|wl)-600/, "nothing left of the four earlier panels");
-  for (const old of ["ui-wos-600", "ui-taskbox-600", "ui-gov-600", "ui-wl-600"]) {
-    assert.equal((await fetch(BASE + `/v14/img/${old}.webp`, { redirect: "manual" })).status, 404, `${old}.webp is no longer shipped`);
   }
 });
 

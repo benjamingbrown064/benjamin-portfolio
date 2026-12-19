@@ -4,11 +4,13 @@
       first time they are on screen, to show that they are live; taking hold of one stops that for good.
    2. Your people: the AI share of the bar counts up from 0 to 80% the first time it is properly on screen.
    3. The scorecard lives in v14/js/scorecard.js (shared with /method).
-   4. What I build: each item asks Harvey about itself.
+   4. The work: one panel open at a time (hover or focus on a desktop, tap on a phone).
+   5. What I build: each item asks Harvey about itself.
    With reduced motion nothing moves by itself: the bar shows 80 / 20 and the sliders stay where they are. */
 (function () {
   'use strict';
   var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: true, addEventListener: function () {} };
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
@@ -98,7 +100,26 @@
     io.observe(bar);
   })();
 
-  /* ---------- 4. what I build: ask Harvey ---------- */
+  /* ---------- 4. the work ---------- */
+  (function () {
+    var box = $('[data-panels]'); if (!box) return;
+    var panels = $$('.wp', box);
+    function open(p) {
+      panels.forEach(function (q) {
+        var on = q === p;
+        q.classList.toggle('is-on', on);
+        $('.wp-tab', q).setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+    }
+    panels.forEach(function (p) {
+      var tab = $('.wp-tab', p);
+      tab.addEventListener('click', function () { if (!p.classList.contains('is-on')) open(p); });
+      p.addEventListener('mouseenter', function () { if (wide.matches && !p.classList.contains('is-on')) open(p); });
+      p.addEventListener('focusin', function () { if (wide.matches && !p.classList.contains('is-on')) open(p); });
+    });
+  })();
+
+  /* ---------- 5. what I build: ask Harvey ---------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-ask]'); if (!b || b.closest('.bbh')) return;
     e.preventDefault();
