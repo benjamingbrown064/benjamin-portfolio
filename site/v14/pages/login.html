@@ -1,0 +1,52 @@
+<!--page title="Client area · Sign in · Benjamin Brown®" description="Sign in to your Benjamin Brown client area." look="clear" css="login" js="login"-->
+<main id="main">
+
+<!-- SIGN IN: front end only for now (public/v14/js/login.js shows the states; nothing is sent) -->
+<section class="sec sec2 lg" id="top" aria-label="Client sign in">
+  <div class="wrap lg-in">
+<div class="lg-l">
+<div class="lg-v on" data-v="signin">
+<p class="eyb">Client area</p>
+<h1 class="ah lg-h">Sign in.</h1>
+<p class="lede">Your project, files, invoices and support requests, in one place.</p>
+<form class="lg-f" novalidate data-f="signin">
+<div class="lg-fd"><label for="lg-em">Email address</label><div class="lg-ip"><input id="lg-em" type="email" name="email" autocomplete="email" placeholder="you@company.com" required></div><span class="lg-msg">Enter the email address you use with the studio.</span></div>
+<div class="lg-fd"><div class="lg-row"><label for="lg-pw">Password</label><button class="lg-tl" type="button" data-go="reset">Forgot password?</button></div><div class="lg-ip pw"><input id="lg-pw" type="password" name="password" autocomplete="current-password" placeholder="Your password" required><button class="lg-show" type="button" aria-controls="lg-pw" aria-pressed="false">Show</button></div><span class="lg-msg">Enter your password.</span></div>
+<div class="lg-row"><label class="lg-ck"><input type="checkbox" name="remember" checked><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Keep me signed in</label></div>
+<button class="btn" type="submit"><span>Sign in</span><span class="arr" aria-hidden="true">→</span><span class="spin" aria-hidden="true"></span></button>
+<div class="lg-or">or</div>
+<button class="btn sec" type="button" data-magic>Email me a sign-in link</button>
+</form>
+<div class="lg-foot"><span>Not a client yet? <a href="/contact">Start a project <span aria-hidden="true">→</span></a></span><span>Trouble signing in? <a href="mailto:hello@benjaminbrown.co">hello@benjaminbrown.co</a></span></div>
+</div>
+<div class="lg-v" data-v="reset">
+<p class="eyb">Client area</p>
+<h1 class="ah lg-h">Reset your password.</h1>
+<p class="lede">Enter your email and we’ll send you a link to set a new one.</p>
+<form class="lg-f" novalidate data-f="reset">
+<div class="lg-fd"><label for="lg-em2">Email address</label><div class="lg-ip"><input id="lg-em2" type="email" name="email" autocomplete="email" placeholder="you@company.com" required></div><span class="lg-msg">Enter the email address you use with the studio.</span></div>
+<button class="btn" type="submit"><span>Send reset link</span><span class="arr" aria-hidden="true">→</span><span class="spin" aria-hidden="true"></span></button>
+</form>
+<div class="lg-foot"><button class="lg-tl lg-back" type="button" data-go="signin">← Back to sign in</button></div>
+</div>
+<div class="lg-v" data-v="sent" aria-live="polite">
+<p class="eyb">Client area</p>
+<h1 class="ah lg-h">Check your inbox.</h1>
+<div class="lg-done"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg></span><b data-sent-t>We’ve sent you a link.</b><p>It’s on its way to <strong data-sent-to>your inbox</strong>. It works once, for the next 15 minutes. Nothing there? Check your spam folder.</p></div>
+<div class="lg-foot"><button class="lg-tl lg-back" type="button" data-go="signin">← Back to sign in</button></div>
+</div>
+<div class="lg-v" data-v="in" aria-live="polite">
+<p class="eyb">Client area</p>
+<h1 class="ah lg-h">Welcome back.</h1>
+<div class="lg-done"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>You’re signed in.</b><p>Taking you to your client area.</p></div>
+</div>
+</div>
+    <div class="lg-r">
+      <img src="/site/assets/ben-study-laptop.jpg" srcset="/site/assets/ben-study-laptop-1300.jpg 1300w, /site/assets/ben-study-laptop.jpg 2016w" sizes="(max-width:860px) 100vw, 520px" alt="Benjamin Brown at his desk in the studio." width="2016" height="1344" decoding="async">
+      <p class="eyb lg-r-k">Clients only</p>
+      <div class="lg-r-bot"><h2 class="ah">Everything for your project, in one place<span class="stop">.</span></h2><ul><li>Progress</li><li>Files</li><li>Invoices</li><li>Support</li></ul></div>
+    </div>
+  </div>
+</section>
+
+</main>
