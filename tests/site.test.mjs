@@ -81,7 +81,7 @@ test("v14 home: a visitor's country is passed to the page in the bb_cc cookie", 
 test("unknown page is a 404, on the v14 design", async () => {
   const res = await fetch(BASE + "/no-such-page-" + RUN);
   assert.equal(res.status, 404);
-  assert.match(await res.text(), /class="v14 page-text"/);
+  assert.match(await res.text(), /class="v14 page-text cv"/);
 });
 
 test("/discovery moved to /first-read for good", async () => {
@@ -259,9 +259,9 @@ after(async () => {
   for (const [table, filter] of made) await db(`${table}?${filter}`, { method: "DELETE" });
 });
 
-test("v14 stage 3: every article closes on what 1% is worth, and Notes filters by the entries' categories", async () => {
+test("v14 stage 3: every article closes on what 1% is worth, and Notes filters by tag (clear version, 29 Dec)", async () => {
   const html = await (await fetch(BASE + "/journal")).text();
-  for (const cat of ["The Handover", "The 1%"]) assert.ok(html.includes(cat), `filter ${cat}`);
+  for (const tag of ["All", "Guides", "The Handover", "Notes"]) assert.match(html, new RegExp(`<button type="button" data-tag="[a-z-]+" aria-pressed="(true|false)">${tag} <span>\\d+</span></button>`), `filter ${tag}`);
   const links = [...new Set([...html.matchAll(/href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]))];
   for (const l of links) {
     const a = await (await fetch(BASE + l)).text();
@@ -283,7 +283,7 @@ test("v14 restored from the earlier site: home notes strip, sign-up and quotes; 
   const home = await (await fetch(BASE + "/")).text();
   const j = await (await fetch(BASE + "/journal")).text();
   // the strip is the newest three entries, in the same order as /journal lists them
-  const newest = [...j.matchAll(/<li class="jn-card"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].slice(0, 3).map((m) => m[1]);
+  const newest = [...j.matchAll(/<li class="ent"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].slice(0, 3).map((m) => m[1]);
   const strip = home.match(/id="notes"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.deepEqual([...strip.matchAll(/<li class="jn-card"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]), newest, "home shows the newest three notes");
   assert.ok(strip.includes('href="/journal"'), "Read all notes");
@@ -553,7 +553,7 @@ test("a discovery request keeps its budget", writeOpts, async () => {
 
 // ---------- the clear version (Ben's export of 29 Dec 2026), stage 1: the shared shell and the home page ----------
 
-test("v14 clear version: the home page opts in to the new look; pages not yet converted keep theirs", async () => {
+test("v14 clear version: the home page opts in to the new look, and since stage 4 so does every other page", async () => {
   const home = await (await fetch(BASE + "/")).text();
   assert.match(home, /<body class="v14 page-home cv">/, "the home page has the cv class");
   assert.match(home, /<link rel="stylesheet" href="\/v14\/css\/clear\.css\?v=[^"]+">/, "clear.css");
@@ -567,10 +567,11 @@ test("v14 clear version: the home page opts in to the new look; pages not yet co
   assert.ok(lic.includes("SIL Open Font License, Version 1.1") && lic.includes("Mansalva Project Authors"), "the licence names the font and the OFL");
   const css = await (await fetch(BASE + "/v14/css/clear.css")).text();
   assert.ok(css.includes("font-family:'Mansalva'") && css.includes("url('/v14/fonts/Mansalva.woff2')"), "Mansalva is self-hosted");
-  for (const path of ["/journal", "/privacy"]) {
+  // since stage 4 (29 Dec) every page is in the clear version, Notes and the plain pages included
+  for (const path of ["/journal", "/journal/the-handover-4", "/privacy", "/login"]) {
     const html = await (await fetch(BASE + path)).text();
-    assert.doesNotMatch(html, /<body class="[^"]*\bcv\b/, `${path} keeps the earlier look`);
-    assert.doesNotMatch(html, /clear\.css/, `${path} does not load clear.css`);
+    assert.match(html, /<body class="[^"]*\bcv\b/, `${path} is in the clear version`);
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/clear\.css\?v=/, `${path} loads clear.css`);
   }
 });
 
