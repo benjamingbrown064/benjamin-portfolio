@@ -1,5 +1,5 @@
 /* v14 · the clear version (Ben's design export of 29 Dec 2026). Loaded on every page whose first line says look="clear"
-   (src/lib/v14.ts gives its <body> the class "cv"); pages without it keep the earlier v14 look from base.css.
+   (src/lib/v14.ts gives its <body> the class "cv"). Since stage 4 every page does.
    What is here is shared by every converted page:
    - the tokens, the type and the narrower centred column (.cv .wrap, 1240px)
    - the pen: handwritten notes in Mansalva (.pen), written left to right (.pen.write), and the marks drawn stroke by
