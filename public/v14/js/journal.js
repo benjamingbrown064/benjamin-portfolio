@@ -1,5 +1,6 @@
-/* v14 Notes · the newsletter form (every Notes page and article) and, on /journal, the category filters.
-   Words come from the page: the button's data-idle/busy/done/again labels, the [data-sub-ok] line, and the error line's
+/* v14 Notes · the newsletter form (/journal, every article, the home page) and, on /journal, the filters by tag.
+   Words come from the page: the button's data-idle/busy/done/again labels (written into its [data-lab] when it has one,
+   so an arrow beside the word stays), the [data-sub-ok] line, and the error line's
    data-default (or the server's own message). Posts { email } to /api/subscribe, as the earlier design did; the bot check
    (public/site/v13/vendor/botid.js) covers that address, and site.js records a sent form as newsletter_signup. */
 (function () {
@@ -9,7 +10,8 @@
   [].forEach.call(d.querySelectorAll('form[data-sub]'), function (f) {
     var input = f.querySelector('input[type="email"]'), btn = f.querySelector('button[type="submit"]'),
       ok = f.querySelector('[data-sub-ok]'), err = f.querySelector('[data-sub-err]'), note = f.querySelector('[data-sub-note]');
-    function label(k) { btn.textContent = btn.getAttribute('data-' + k) || btn.textContent; }
+    var lab = btn.querySelector('[data-lab]') || btn;
+    function label(k) { lab.textContent = btn.getAttribute('data-' + k) || lab.textContent; }
     function show(el, on) { if (el) el.hidden = !on; }
     function fail(msg) {
       label('again');
@@ -19,7 +21,7 @@
     }
     input.addEventListener('input', function () {
       input.removeAttribute('aria-invalid'); show(err, false);
-      if (btn.textContent !== btn.getAttribute('data-idle') && !btn.disabled) label('idle');
+      if (lab.textContent !== btn.getAttribute('data-idle') && !btn.disabled) label('idle');
     });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -39,23 +41,26 @@
     });
   });
 
-  /* ---------- /journal filters ---------- */
-  var group = d.querySelector('.jn-filters'), grid = d.getElementById('jn-grid');
+  /* ---------- /journal filters: by tag (data-tag on each button and card) ---------- */
+  var group = d.querySelector('.jx-filt'), grid = d.getElementById('jn-grid');
   if (!group || !grid) return;
-  var buttons = [].slice.call(group.querySelectorAll('button[data-cat]')),
+  var buttons = [].slice.call(group.querySelectorAll('button[data-tag]')),
     cards = [].slice.call(grid.children),
     count = d.getElementById('jn-count'), empty = d.getElementById('jn-empty');
-  function pick(cat, scroll) {
-    if (!buttons.some(function (b) { return b.getAttribute('data-cat') === cat; })) cat = 'all';
+  // addresses from the earlier filters (by category) still open on the nearest tag
+  var OLD = { 'the-1': 'guides', journal: 'all' };
+  function pick(tag, scroll) {
+    if (OLD[tag]) tag = OLD[tag];
+    if (!buttons.some(function (b) { return b.getAttribute('data-tag') === tag; })) tag = 'all';
     var n = 0;
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === cat)); });
-    cards.forEach(function (c) { var on = cat === 'all' || c.getAttribute('data-cat') === cat; c.hidden = !on; if (on) n++; });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tag') === tag)); });
+    cards.forEach(function (c) { var on = tag === 'all' || c.getAttribute('data-tag') === tag; c.hidden = !on; if (on) n++; });
     if (count) count.textContent = n === 1 ? count.getAttribute('data-one') : count.getAttribute('data-many').replace('{n}', n);
     if (empty) empty.hidden = n > 0;
-    try { history.replaceState(null, '', cat === 'all' ? location.pathname : location.pathname + '?c=' + cat + '#entries'); } catch (e) {}
+    try { history.replaceState(null, '', tag === 'all' ? location.pathname : location.pathname + '?c=' + tag + '#entries'); } catch (e) {}
     if (scroll) d.getElementById('entries').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-cat'), false); }); });
+  buttons.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-tag'), false); }); });
   [].forEach.call(d.querySelectorAll('[data-filter]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); pick(a.getAttribute('data-filter'), true); });
   });
