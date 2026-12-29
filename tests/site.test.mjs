@@ -282,13 +282,12 @@ test("v14 stage 3: the forms' words are in the served HTML", async () => {
 test("v14 restored from the earlier site: home notes strip, sign-up and quotes; WarrantyOS ten questions", async () => {
   const home = await (await fetch(BASE + "/")).text();
   const j = await (await fetch(BASE + "/journal")).text();
-  // the strip is the newest three entries, in the same order as /journal lists them
+  // the notes block is the newest three entries, in the same order as /journal lists them (v2: an accordion, one open)
   const newest = [...j.matchAll(/<li class="ent"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].slice(0, 3).map((m) => m[1]);
   const strip = home.match(/id="notes"[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.deepEqual([...strip.matchAll(/<li class="jn-card"[^>]*><a href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]), newest, "home shows the newest three notes");
+  assert.deepEqual([...strip.matchAll(/<a class="wp-link nc-hl" href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]), newest, "home shows the newest three notes");
   assert.ok(strip.includes('href="/journal"'), "Read all notes");
-  assert.match(home, /<form class="sub-form" data-sub novalidate>/, "the Handover sign-up form");
-  assert.ok(home.includes("Operators I've worked with") && home.includes("John Graeme") && home.includes("more than 38%"), "John Graeme's quote");
+  assert.match(strip, /<div class="nstrip" id="subscribe">[\s\S]*?<form class="subf ns-f" data-sub novalidate/, "the Handover sign-up strip, in the same block");
   // WarrantyOS keeps its method section (Ben, 16 Dec), laid out since the clear version as the other case studies' one
   const wos = await (await fetch(BASE + "/work/warrantyos")).text();
   assert.ok(wos.includes("Ten questions. 28 answers"), "Ten questions. 28 answers.");
@@ -480,14 +479,18 @@ test("v14 stage 5: the sitemap lists the three new pages", async () => {
 
 // ---------- v14 stage 7: Ben's answers of 18 December ----------
 
-test("v14 stage 7: the home page has the big John Graeme quote, and James Briers has his photo", async () => {
+test("v14 stage 7 (v2, 29 Dec): the home page's operators are James Briers (with his photo) and Nick Wentworth-Stanley; John Graeme stays on the 38% card", async () => {
   const home = await (await fetch(BASE + "/")).text();
   const voices = home.match(/<div class="vo" id="testimonials">[\s\S]*?<\/figure>\s*<figure[\s\S]*?<\/figure>/)?.[0] ?? "";
-  assert.ok(voices.includes('<figure class="vo-q rise">') && voices.includes("Ben has worked with us for over eight years") && voices.includes("John Graeme"), "the big quote");
-  assert.ok(voices.includes("James Briers"), "James's card beside it");
+  const [james, nick] = voices.split(/<figure class="vo-q ink rise">/);
+  assert.ok(james.includes('<figure class="vo-q rise">') && james.includes("It has transformed the way we work.") && james.includes("<b>James Briers</b><span>MD, Intelligent DS</span>"), "the large grey card is James Briers");
+  assert.ok(nick && nick.includes("“I can fully recommend Ben as reliable, reasonable and imaginative.”") && nick.includes('<span class="ini" aria-hidden="true">NW</span>') && nick.includes("<b>Nick Wentworth-Stanley DL</b><span>Partner, Hambro Perks</span>"), "the black card is Nick, with his initials");
+  const about = await (await fetch(BASE + "/about")).text();
+  assert.ok(about.includes("I can fully recommend Ben as reliable, reasonable and imaginative."), "Nick's words are the same as on /about");
   const redline = home.match(/<p class="eyb">A client · Redline Specialist Cars<\/p>[\s\S]*?<\/article>/)?.[0] ?? "";
   assert.ok(redline.includes("38%+") && redline.includes("John Graeme"), "the Redline card keeps its figure and who said it");
-  assert.equal((home.match(/Ben has worked with us for over eight years/g) || []).length, 1, "John's words once on the home page");
+  assert.doesNotMatch(home, /Ben has worked with us for over eight years/, "John's quote is no longer on the home page");
+  for (const path of ["/about", "/work"]) assert.ok((await (await fetch(BASE + path)).text()).includes("Ben has worked with us for over eight years"), `${path} keeps John's quote`);
   for (const path of ["/", "/about", "/work"]) {
     const html = await (await fetch(BASE + path)).text();
     assert.ok(html.includes('src="/v14/img/james-120.webp"') && html.includes('alt="James Briers"'), `${path}: James's photo`);
@@ -635,7 +638,7 @@ test("v14 clear version: the scorecard, ten areas, one card open (customer suppo
 
 test("v14 clear version: the home page's WarrantyOS figures are for the first 24 months", async () => {
   const home = await (await fetch(BASE + "/")).text();
-  for (const s of ["revenue in its first 24 months.", "Gross profit in the first 24 months.", "of revenue for every person on the team, over the same 24 months."]) assert.ok(home.includes(s), s);
+  for (const s of ["revenue in its first 24 months.", "Gross profit in the first 24 months.", "of revenue for every person on the team, over the first 24 months."]) assert.ok(home.includes(s), s);
   assert.doesNotMatch(home, /last 24 months/, "never the last 24 months");
 });
 

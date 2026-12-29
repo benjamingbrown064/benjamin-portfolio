@@ -293,3 +293,17 @@ button.r{cursor:pointer}
   .js .scd.rise:not(.in) .trk .fill{transform:none}
   .js .scd.rise:not(.in) .trk .gap,.js .scd.rise:not(.in) .trk .tgt{opacity:1}
 }
+
+/* ---------- a sign-up field with its button and the line of message under it (the home page's strip, /journal and every article; sent by journal.js) ---------- */
+.flab{display:block;margin-bottom:10px;font-size:13px;font-weight:500;line-height:1.6;color:var(--mute)}
+.field{display:flex;flex-wrap:wrap;gap:10px}
+.field input{flex:1 1 220px;min-width:0;height:52px;padding:0 16px;border-radius:6px;border:1px solid #D2D2D7;background:var(--pg);color:var(--ink);font:400 16px/1 var(--bb-sans)}
+[data-theme="dark"] .field input{border-color:#48484A}
+.field input::placeholder{color:var(--mute);opacity:.8}
+.field input:focus-visible{outline:2px solid var(--bb-signal);outline-offset:2px}
+.field input[aria-invalid="true"]{border-color:var(--bb-signal)}
+.cv .sub-btn:disabled{opacity:.6;cursor:progress}
+.fmsg{margin-top:12px;font-size:14px;line-height:1.5;color:var(--mute)}
+.fmsg.sub-msg{font-weight:500;color:var(--ink)}
+.fmsg.sub-err{color:#C2341F}
+[data-theme="dark"] .fmsg.sub-err{color:#FF6A55}

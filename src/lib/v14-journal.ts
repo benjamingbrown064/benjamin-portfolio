@@ -14,7 +14,7 @@ import path from "node:path";
 import facts from "../../site/facts.json";
 import { JOURNAL, JOURNAL_TAGS, journalDay, type JournalEntry } from "./journal";
 import { esc } from "./site";
-import { renderV14 } from "./v14";
+import { icon, renderV14 } from "./v14";
 import { innerBanner } from "./v14-fit";
 
 const SITE_URL = facts.siteUrl;
@@ -101,22 +101,31 @@ export function tagCounts(): { key: string; label: string; n: number }[] {
   ];
 }
 
-/* ---------- the home page's notes strip (its own cards, styled by notes.css and home.css) ---------- */
+/* ---------- the home page's notes block: the newest entries as an accordion (home.css .nacc, home.js part 1) ---------- */
 
-function card(e: JournalEntry, i: number, eager = 3): string {
-  return `<li class="jn-card" data-cat="${catKey(e.category)}"><a href="/journal/${e.slug}">
-<span class="jn-img"><img src="${e.thumb}" alt=""${wh(e.thumb)} loading="${i < eager ? "eager" : "lazy"}" decoding="async"></span>
-<span class="jn-meta"><span>${esc(kind(e))}</span><span>${journalDay(e.date)}</span></span>
-<span class="jn-t">${esc(e.title)}</span>
-<span class="jn-d">${esc(e.excerpt)}</span>
-<span class="jn-r">${e.minutes} min read <span aria-hidden="true">→</span></span>
-</a></li>`;
+/** One panel of the home page's notes accordion, in the work panels' form: a button opens it (the spine, with its
+ *  number and series name over a dim grey cover), and the open panel's words are one real link to the note. */
+function notePanel(e: JournalEntry, i: number, n: number): string {
+  const id = `np-${e.slug}`, num = String(i + 1).padStart(2, "0"), on = i === 0;
+  return `<article class="wp${on ? " is-on" : ""}" data-i="${i}">
+<img class="wp-img" src="${e.thumb}" alt=""${wh(e.thumb)} loading="lazy" decoding="async">
+<div class="wp-shade" aria-hidden="true"></div>
+<button type="button" class="wp-tab" aria-expanded="${on}" aria-controls="${id}"><span class="wp-n" aria-hidden="true">${num}</span><span class="wp-name">${esc(e.category)}</span><span class="sr">${e.issue ? `, ${esc(e.issue)}` : ""}: ${esc(e.title)}</span><span class="wp-plus" aria-hidden="true">${icon("plus")}</span></button>
+<div class="wp-story" id="${id}">
+<img class="nc-cv" src="${e.thumb}" alt=""${wh(e.thumb)} loading="lazy" decoding="async">
+<div class="nc-tx">
+<div class="wp-top"><span class="tag glass"><i class="sq"></i>${esc(kind(e))}</span><span class="wp-of">${num} / ${String(n).padStart(2, "0")}</span></div>
+<div class="nc-bot"><span class="nc-dt"><span class="nc-k">${esc(kind(e))} · </span>${journalDay(e.date)}</span><a class="wp-link nc-hl" href="/journal/${e.slug}">${esc(e.title)}</a><span class="nc-go">${e.minutes} min read <span aria-hidden="true">→</span></span></div>
+</div>
+</div>
+</article>`;
 }
 
-/** The newest entries as Notes cards, for the home page's notes strip (pictures load lazily: it sits low on the page).
- *  Built from JOURNAL, so a new article shows here as soon as it is added. */
+/** The newest entries for the home page's notes block, built from JOURNAL, so a new article shows there as soon as
+ *  it is added. The first is open. */
 export function journalLatest(n = 3): string {
-  return `<ul class="jn-grid">${JOURNAL.slice(0, n).map((e, i) => card(e, i, 0)).join("")}</ul>`;
+  const list = JOURNAL.slice(0, n);
+  return `<div class="panels nacc" data-panels>${list.map((e, i) => notePanel(e, i, list.length)).join("\n")}</div>`;
 }
 
 /* ---------- the index (/journal) ---------- */

@@ -227,8 +227,7 @@ test("clear stage 4: the earlier look is gone (motion.css, the wedge, the look s
   assert.equal((await fetch(BASE + "/v14/css/motion.css", { method: "HEAD" })).status, 404, "motion.css removed");
   const base = await get("/v14/css/base.css");
   for (const gone of [".cut{", ".cut-up", ".split{", ".next+.foot"]) assert.ok(!base.includes(gone), `base.css: ${gone} removed`);
-  const notes = await get("/v14/css/notes.css");
-  for (const gone of [".jn-filters", ".jn-bar", ".sub-dark"]) assert.ok(!notes.includes(gone), `notes.css: ${gone} removed`);
+  assert.equal((await fetch(BASE + "/v14/css/notes.css", { method: "HEAD" })).status, 404, "notes.css removed (v2: the home page's notes block is in home.css)");
   assert.match(read("src/lib/v14.ts"), /if \(a\.look !== "clear"\) throw new Error/, "a page without look=\"clear\" stops the build");
   for (const p of ["/", "/journal", "/journal/the-handover-4", "/privacy", "/login", "/about"]) assert.doesNotMatch(await get(p), /\bbbm-[a-z]+/, `${p}: no earlier motion classes`);
 });

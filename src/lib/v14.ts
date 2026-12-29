@@ -57,7 +57,7 @@ function read(rel: string): string {
   return s;
 }
 
-function icon(name: string): string {
+export function icon(name: string): string {
   const svg = read(`icons/${name}.svg`);
   const d = [...svg.matchAll(/<path\b([^>]*?)\/?>/g)].map((m) => `<path${m[1].replace(/\s*\/$/, "")}/>`).join("");
   return `<svg class="ic ic-${name}" viewBox="0 0 240 240" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false">${d}</svg>`;

@@ -1,7 +1,7 @@
 /* v14 home page, clear version: the parts that move. Plain script; the page reads in full without it (every word and
    every number below is already in the HTML, at its starting value). From the design export of 29 Dec 2026 (the script
    inside its index.html). clear.js does the banner, the pen marks, things rising into view and the counting figures.
-   1. The work: one panel open at a time (hover or focus on a desktop, tap on a phone).
+   1. The work and the notes block: one panel open at a time (hover or focus on a desktop, tap on a phone).
    2. Where is it weak: choosing an area (hover, focus or click) shows its card; on a phone the card sits under its row.
       The bars fill the first time the list is on screen, then "Start here" is written on the open card.
    3. Three steps: the first time they are on screen, step 1 scans and rings a square, step 2 inks its row and column,
@@ -26,9 +26,8 @@
     io.observe(el);
   }
 
-  /* ---------- 1. the work ---------- */
-  (function () {
-    var box = $('[data-panels]'); if (!box) return;
+  /* ---------- 1. the work, and the notes block in the same form ---------- */
+  $$('[data-panels]').forEach(function (box) {
     var panels = $$('.wp', box), hover = mq('(hover: hover) and (min-width: 821px)'), wide = mq('(min-width: 821px)');
     function open(p) {
       panels.forEach(function (q) {
@@ -42,7 +41,7 @@
       p.addEventListener('mouseenter', function () { if (hover.matches && !p.classList.contains('is-on')) open(p); });
       p.addEventListener('focusin', function () { if (wide.matches && !p.classList.contains('is-on')) open(p); });
     });
-  })();
+  });
 
   /* ---------- 2. where is it weak ---------- */
   (function () {

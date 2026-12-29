@@ -1,4 +1,4 @@
-<!--page title="Benjamin Brown® · 1% better, in every area of your business" description="I work out what 1% is worth to your business, build the AI tools that deliver it and teach your team to run them. For companies turning over £3m or more." look="clear" css="notes,home" js="home,journal"-->
+<!--page title="Benjamin Brown® · 1% better, in every area of your business" description="I work out what 1% is worth to your business, build the AI tools that deliver it and teach your team to run them. For companies turning over £3m or more." look="clear" css="home" js="home,journal"-->
 <main id="main">
 
 <!-- BANNER: the chair photograph, the headline filled from left to right, the pen note (.bn in clear.css, opened by clear.js) -->
@@ -44,7 +44,7 @@
             <p class="pen write whole" aria-hidden="true">The whole team</p>
             <svg class="mark arr" viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M42 6 C 26 6, 12 14, 7 38"/><path pathLength="1" d="M7 40 L1 29"/><path pathLength="1" d="M7 40 L15 30"/></svg>
             <span class="sq8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <p><b>Eight people.</b> <span class="gbp">£515,000</span><span class="usd">$680,000</span> of revenue for every person on the team, over the same 24 months.</p>
+            <p><b>Eight people.</b> <span class="gbp">£515,000</span><span class="usd">$680,000</span> of revenue for every person on the team, over the first 24 months.</p>
           </div>
           <div class="ft"><span>Founded, designed, built and run by me.</span><a class="link" href="/work/warrantyos">Read the case study {{icon.arrow-right}}</a></div>
         </div>
@@ -63,16 +63,19 @@
       </article>
     </div>
     <p class="fxn usd">Earned in pounds. Shown here in dollars at $1.32 to £1.</p>
-    <!-- in their words: John Graeme's quote (the Redline card above carries his figure, so his words are here once) and
-         James Briers's card (site/v14/partials/quote-james.html, shared with /about and /work) -->
+    <!-- in their words: James Briers large, Nick Wentworth-Stanley on black (the same words as /about). John Graeme's
+         figure and name are on the Redline card above; his quote is on /about and /work -->
     <div class="vo" id="testimonials">
       <p class="eyb">Operators I've worked with. More references on request.</p>
       <div class="vo-in">
         <figure class="vo-q rise">
-          <blockquote>“Ben has worked with us for over eight years. The technology he has put in has changed the way we work, and our profit margins are up more than 38%.”</blockquote>
-          <figcaption><img src="/v14/img/john-120.webp" srcset="/v14/img/john-120.webp 1x, /v14/img/john-240.webp 2x" width="52" height="52" alt="John Graeme" loading="lazy" decoding="async"><span><b>John Graeme</b><span>MD, Redline Specialist Cars</span></span></figcaption>
+          <blockquote>“We had spent years trying to automate our processes. Ben built agentic workflows with the onboarding and training our team needed to run them. It has transformed the way we work.”</blockquote>
+          <figcaption><img src="/v14/img/james-120.webp" srcset="/v14/img/james-120.webp 1x, /v14/img/james-240.webp 2x" width="48" height="48" alt="James Briers" loading="lazy" decoding="async"><span><b>James Briers</b><span>MD, Intelligent DS</span></span></figcaption>
         </figure>
-        {{partial.quote-james}}
+        <figure class="vo-q ink rise">
+          <blockquote>“I can fully recommend Ben as reliable, reasonable and imaginative.”</blockquote>
+          <figcaption><span class="ini" aria-hidden="true">NW</span><span><b>Nick Wentworth-Stanley DL</b><span>Partner, Hambro Perks</span></span></figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -341,8 +344,8 @@
   </div>
 </section>
 
-<!-- NOTES: the newest three entries (src/lib/v14-journal.ts journalLatest), then the Handover sign-up
-     (site/v14/partials/subscribe.html, the same form as /journal; journal.js sends it) -->
+<!-- NOTES: the newest three entries as an accordion in the work panels' form (src/lib/v14-journal.ts journalLatest,
+     home.js part 1), then the Handover sign-up as one slim strip (journal.js sends it) -->
 <section class="h-notes" id="notes" aria-labelledby="notes-h">
   <div class="wrap">
     <div class="sh">
@@ -351,10 +354,24 @@
       <div class="lede rise"><p>Things shipped. Lessons learned the hard way. The occasional opinion.</p><a class="link hn-all" href="/journal">Read all notes {{icon.arrow-right}}</a></div>
     </div>
     {{content}}
+    <div class="nstrip" id="subscribe">
+      <div class="ns-t">
+        <p class="eyb">Subscribe · Once a week</p>
+        <h3 id="sub-h">The Handover, in your inbox each week<span class="stop">.</span></h3>
+        <p class="nl">The AI news worth your time, in plain English, with one thing to do about each.</p>
+      </div>
+      <form class="subf ns-f" data-sub novalidate aria-labelledby="sub-h">
+        <label class="flab" for="sub-mail">Email address</label>
+        <div class="field">
+          <input id="sub-mail" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <button type="submit" class="btn sub-btn" data-idle="Subscribe" data-busy="Sending…" data-done="Subscribed" data-again="Try again"><span data-lab>Subscribe</span><span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <p class="fmsg" data-sub-note>Hit reply any time. I read them. Unsubscribe in one click.</p>
+        <p class="fmsg sub-msg" data-sub-ok hidden>Nearly there. Check your inbox for the link to confirm.</p>
+        <p class="fmsg sub-err" data-sub-err role="alert" hidden data-invalid="Please enter a valid email address." data-default="That did not go through. Please try again, or email me instead."></p>
+      </form>
+    </div>
   </div>
-</section>
-<section class="jn-sub h-sub" id="subscribe" aria-labelledby="sub-h">
-  <div class="wrap"><div class="box">{{partial.subscribe}}</div></div>
 </section>
 
 </main>
