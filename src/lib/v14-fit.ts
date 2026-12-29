@@ -89,15 +89,16 @@ function fill<T>(units: T[], limit: number, most: number, measure: Measure<T>): 
 
 /** The banner headline for a title: the words broken into lines and segments, with the red stop (or red question
  *  mark) at the end, and its --k and --km. Returns the markup of .bn-big's inside and the style for the section. */
-export function fitHeadline(title: string): { big: string; style: string; label: string } {
+export function fitHeadline(title: string, narrow = false): { big: string; style: string; label: string } {
   let t = title.trim();
   let end: "stop" | "q" = "stop";
   if (/\?$/.test(t)) { end = "q"; t = t.slice(0, -1); }
   else if (/[.!]$/.test(t)) t = t.slice(0, -1);
   const tail = end === "q" ? antonWidth("?") + Q_GAP : STOP;
   const words = t.split(/\s+/).filter(Boolean);
-  // wider-screen lines first, then each of them split for a phone (as the export's own headlines are built)
-  const wideFit = fill(words, WIDE_MAX, MAX_LINES.wide, (p, last) => measureWords(p, last ? tail : 0));
+  // wider-screen lines first, then each of them split for a phone (as the export's own headlines are built). A narrow
+  // headline (version 2's message pages and the 404) keeps the phone's lines on every screen.
+  const wideFit = fill(words, narrow ? PHONE_MAX : WIDE_MAX, narrow ? 4 : MAX_LINES.wide, (p, last) => measureWords(p, last ? tail : 0));
   const wide = { parts: [] as string[][], w: wideFit.w };
   let phoneW = 0;
   wideFit.parts.forEach((lw, li) => {
@@ -129,9 +130,10 @@ const ARROW_UP = '<svg class="mark bn-au" viewBox="0 0 90 100" aria-hidden="true
 
 /** An inner banner (.bn.bn-in) with its headline fitted. `small` is the line above the headline, `pen` the handwritten
  *  note (optional), `say` the sentence under the rule (trusted markup) and `side` what sits on its right (trusted
- *  markup: buttons, the author line). `extra` adds classes to the section. */
-export function innerBanner(o: { small: string; title: string; pen?: string; say: string; side?: string; extra?: string; id?: string }): string {
-  const fit = fitHeadline(o.title);
+ *  markup: buttons, the author line). `extra` adds classes to the section; `narrow` keeps the phone's line breaks on
+ *  every screen (a short message's headline). */
+export function innerBanner(o: { small: string; title: string; pen?: string; say: string; side?: string; extra?: string; id?: string; narrow?: boolean }): string {
+  const fit = fitHeadline(o.title, o.narrow);
   const label = `${o.small} ${o.title}`;
   return `<section class="bn bn-in${o.extra ? ` ${o.extra}` : ""}" id="${o.id ?? "top"}" style="${fit.style}" aria-label="Introduction">
   ${PRE}

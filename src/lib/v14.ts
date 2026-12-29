@@ -141,6 +141,8 @@ export function renderV14(name: string, opts: V14Options): string {
   const word = numberWord(years);
   const tokens: Record<string, string> = {
     name,
+    // a page with no closing block ends in the slim footer (version 2's .close.slim)
+    footer: closing ? "close" : "close slim",
     title,
     description,
     head: pageHead({ url: opts.url, noindex: opts.noindex, image: opts.image, ogType: opts.ogType }, title, description, name === "home") + (opts.head ?? ""),

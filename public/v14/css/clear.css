@@ -255,6 +255,9 @@ button.r{cursor:pointer}
 @media (max-width:340px){.cl .pen{font-size:16px}}
 
 /* ---------- the footer, as the export lays it out ---------- */
+/* a page with no closing block (the plain pages, the 404, /login): the footer alone, no space or rule above it */
+.close.slim>.wrap{padding-top:0}
+.close.slim .foot{border-top:0}
 .cv .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px;padding-top:40px}
 .cv .foot-brand{display:flex;flex-direction:column;gap:24px;grid-column:1/-1}
 .cv .foot-lock{grid-column:auto}

@@ -17,7 +17,8 @@ function frame(o: { small: string; title: string; lede: string; actions?: string
   const banner = innerBanner({
     small: o.small,
     title: o.title,
-    extra: "bn-tx",
+    extra: o.body ? "bn-tx" : "bn-tx bn-msg", // a message page (no text under it) is v2's taller .msg banner
+    narrow: !o.body,
     say: `<p class="bn-say">${esc(o.lede)}</p>`,
     side: o.actions ? onDark(o.actions) : undefined,
   });

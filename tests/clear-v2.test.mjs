@@ -142,3 +142,43 @@ test("v2 login: two equal cards, the form with the label Email, the studio photo
   assert.ok(html.includes('<div class="lg-r-tx"><p class="eyb">Clients only</p><h2 class="lg-r-h">Everything for your project, in one place<span class="stop">.</span></h2><ul class="lg-chips"><li>Progress</li><li>Files</li><li>Invoices</li><li>Support</li></ul></div>'), "label, headline and tags at the bottom");
   assert.doesNotMatch(html, /ben-study-laptop/, "the earlier photograph is gone");
 });
+
+test("v2 short pages: privacy, terms, the 404 and the newsletter messages have the short banner, the legal column and the slim footer", async () => {
+  for (const p of ["/privacy", "/terms"]) {
+    const html = await get(p);
+    assert.match(html, /<section class="bn bn-in bn-tx" id="top"/, `${p}: the short banner`);
+    assert.match(html, /<div class="tx-body">/, `${p}: the legal column`);
+    assert.match(html, /<footer class="close slim" id="close">/, `${p}: the slim footer`);
+  }
+  for (const [p, lines] of [["/no-such-page", ["That page", "is not here"]], ["/subscribed", ["You are", "subscribed"]], ["/unsubscribed", ["You are", "unsubscribed"]]]) {
+    const res = await fetch(BASE + p);
+    const html = await res.text();
+    assert.match(html, /<section class="bn bn-in bn-tx bn-msg" id="top" style="--k:([\d.]+);--km:\1"/, `${p}: the message banner, the same lines on every screen`);
+    assert.ok(html.includes(`<span class="bn-big">${lines.map((l, i) => `<span class="ln"><span>${l}${i === lines.length - 1 ? '<i class="bn-stop" aria-hidden="true"></i>' : ""}</span></span>`).join("")}</span>`), `${p}: ${lines.join(" / ")}`);
+    assert.match(html, /<footer class="close slim" id="close">/, `${p}: the slim footer`);
+  }
+  for (const p of ["/", "/journal", "/work"]) assert.match(await get(p), /<footer class="close" id="close">/, `${p}: the full closing panel`);
+  const css = await get("/v14/css/text.css");
+  assert.match(css, /\.bn-tx\{--cap:clamp\(72px,10\.4vw,144px\)\}/, "the headline held to v2's size");
+  assert.match(css, /\.cv \.tx-body h2\{[^}]*font-size:clamp\(22px,2vw,26px\)/, "legal headings at v2's size");
+  assert.match(css, /\.tx-body li::before\{[^}]*background:var\(--bb-signal\)/, "red squares as bullets");
+  // the legal wording is the live text, never v2's sample
+  for (const p of ["/privacy", "/terms"]) assert.doesNotMatch(await get(p), /Sample (heading|paragraph|point|text)|sample text/i, `${p}: no sample text`);
+});
+
+test("v2 states.html: every message state it draws is on the site with that wording", async () => {
+  const pages = { "/": [], "/one-percent": [], "/first-read": [], "/contact": [], "/login": [], "/journal": [] };
+  for (const p of Object.keys(pages)) pages[p] = (await get(p)).replace(/&#39;|&rsquo;/g, "'");
+  const js = { site: await get("/v14/js/site.js"), contact: await get("/v14/js/contact.js") };
+  const want = [
+    ["/", ["Hit reply any time. I read them. Unsubscribe in one click.", "Sending…", "Nearly there. Check your inbox for the link to confirm.", "Please enter a valid email address.", "That did not go through. Please try again, or email me instead."]],
+    ["/one-percent", ["Sending.", "Sent. Check your inbox.", "That email address does not look right."]],
+    ["/first-read", ["Sending.", "Sent. Check your inbox.", "That email address does not look right.", "Not answered", "Areas you skipped show as not answered. They are left out of the read, not counted as open.", "Listening. Press to stop"]],
+    ["/contact", ["A name, please, so I know who I'm replying to.", "That email doesn't look right. Check it and try again.", "That's the five. Email anything else after I reply.", "One file is over 25 MB. Share a link to it in your message instead.", "One file is not a type that can be sent here. Share a link to it in your message instead.", "That didn't send.", "Your answers are still here. Or email me at", "It's with me", "A reply within one working day, from a person. A copy of the reference is on its way to your inbox."]],
+    ["/login", ["Enter the email address you use with the studio.", "Enter your password.", "Check your inbox", "It’s on its way to your inbox. It works once, for the next 15 minutes. Nothing there? Check your spam folder.", "Welcome back", "Taking you to your client area."]],
+    ["/journal", ["Nothing filed under that yet."]],
+  ];
+  for (const [p, words] of want) for (const w of words) assert.ok(pages[p].includes(w) || pages[p].includes(w.replace(/'/g, "’")) || js.contact.includes(w), `${p}: «${w}»`);
+  for (const w of ["OK to use analytics cookies? They show which pages are useful. Nothing is used for advertising.", "No thanks", "Accept", "Privacy"]) assert.ok(js.site.includes(w), `cookie notice: «${w}»`);
+  assert.equal((await fetch(BASE + "/states")).status, 404, "the states sheet is not published");
+});

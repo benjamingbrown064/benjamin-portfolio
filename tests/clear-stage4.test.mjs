@@ -200,7 +200,7 @@ test("clear stage 4: the plain pages are in the clear version, with a compact ba
   for (const p of ["/subscribed", "/subscribed?x=1", "/unsubscribed", "/unsubscribe"]) {
     const html = await get(p);
     assert.match(html, /<body class="v14 page-text cv">/, `${p}: clear version`);
-    assert.match(html, /<section class="bn bn-in bn-tx"/, `${p}: compact banner`);
+    assert.match(html, /<section class="bn bn-in bn-tx bn-msg"/, `${p}: compact banner (version 2: the taller message banner)`);
     assert.match(html, /<meta name="robots" content="noindex/, `${p} is noindex`);
   }
   assert.match(await get("/subscribed"), /<form method="get" action="\/journal"><button class="btn on-dark" type="submit">Read Notes<\/button><\/form>/, "the button is set for the black banner");
