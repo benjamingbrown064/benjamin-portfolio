@@ -90,7 +90,6 @@ PANEL = ([480, 700], 78)
 SQUARE = ([600, 880], 78)
 LAND = ([700, 1400], 78)
 BOARD = ([800, 1460], 78)  # a full-width board that is nearly square
-PHONE_HERO = ([600, 900, 1170], 70)  # a banner drawn upright for phones
 
 
 def spread(kind, *names):
@@ -115,7 +114,7 @@ CASES = {
         "v18": LAND, **spread(PANEL, "v19", "v20", "v21"),
     },
     "thundernote": {
-        "t00": HERO, "t29": PHONE_HERO, "t01": PHOTO, **spread(HALF, "t02", "t03", "t04", "t17"),
+        "t00": HERO, "t01": PHOTO, **spread(HALF, "t02", "t03", "t04", "t17"),
         **spread(SQUARE, "t05", "t06", "t07", "t08", "t13", "t14", "t15", "t16", "t22", "t25"),
         **spread(WIDE, "t09", "t20", "t27"), **spread(LAND, "t10", "t11", "t12", "t21", "t23", "t24", "t26"),
         "t18": BOARD, "t19": WIDE_PHOTO,
