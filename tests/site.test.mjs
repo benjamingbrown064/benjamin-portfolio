@@ -61,7 +61,9 @@ test("journal articles linked from /journal all render", async () => {
 
 test("v14 home: every section's words are in the served HTML, with both currencies", async () => {
   const html = await (await fetch(BASE + "/")).text();
-  for (const words of ["1% better.", "Four steps.", "Put your own", "The same team.", "Ten areas.", `${YEARS} years.`, "Built, shipped,", "What I build", "in week one", "Start small.", "What is 1% worth", "UK Studio"]) {
+  for (const words of ["Make your team", "One percent at a time", "I make established businesses more profitable with AI.", "Measured<br>in money",
+    "Built, shipped,", "Where is<br>it weak", "Three steps.<br>Then it's yours", "What is<br>1% worth", "Go on, slide it",
+    "Start small. Go as far", "Notes from<br>the workshop", "Your team,<br>superhuman", "UK Studio"]) {
     assert.ok(html.includes(words), `home has "${words}"`);
   }
   assert.match(html, /<span class="gbp">£5,000<\/span><span class="usd">\$6,600<\/span>/, "discovery price in pounds and dollars");
@@ -96,11 +98,11 @@ test("privacy, terms and the newsletter pages use the v14 shell", async () => {
 });
 
 test("years building is worked out, not typed", async () => {
-  for (const p of ["/", "/about"]) {
-    const html = await (await fetch(BASE + p)).text();
-    assert.ok(html.includes(`${YEARS} years`), `${p} says ${YEARS} years`);
-    assert.ok(html.includes(`<b>${YN}</b>`) || html.includes(`<b>${YN}<span`), `${p} shows ${YN}`);
-  }
+  const about = await (await fetch(BASE + "/about")).text();
+  assert.ok(about.includes(`${YEARS} years`), `/about says ${YEARS} years`);
+  assert.ok(about.includes(`<b>${YN}</b>`) || about.includes(`<b>${YN}<span`), `/about shows ${YN}`);
+  const home = await (await fetch(BASE + "/")).text();
+  assert.ok(home.includes(`<li><b>${YN}</b>years building</li>`), `the home page's record card shows ${YN} years building`);
 });
 
 test("case studies show their text before any script runs", async () => {
@@ -433,8 +435,8 @@ test("v14 stage 5: /work has seven cards in the design's order, each linking to 
 
 test("v14 home: the work section is the design's four panels, WarrantyOS open, each linking to its case study", async () => {
   const home = await (await fetch(BASE + "/")).text();
-  const sec = home.match(/<section class="sec dark work" id="work">[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.ok(sec.includes('<b class="sig">06</b> / The work<') && sec.includes("Built, shipped,"), "the section keeps its own label and heading");
+  const sec = home.match(/<section class="dark h-work" id="work">[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(sec.includes('<p class="eyb">The work · On my own money</p>') && sec.includes("Built, shipped,"), "the section has its red-dot label and heading");
   assert.ok(sec.includes('href="/work"') && sec.includes("All case studies"), "the section links to /work");
   assert.ok(sec.includes("data-panels"), "the panels box");
   const panels = sec.match(/<article class="wp[ "][\s\S]*?<\/article>/g) || [];
@@ -442,7 +444,8 @@ test("v14 home: the work section is the design's four panels, WarrantyOS open, e
   assert.ok(panels[0].startsWith('<article class="wp is-on"'), "WarrantyOS open first");
   assert.equal(panels.filter((p) => p.includes("is-on")).length, 1, "one panel open");
   assert.deepEqual(panels.map((p) => p.match(/href="(\/work\/[a-z-]+)"/)?.[1]), LOOP.slice(0, 4), "WarrantyOS, Taskbox, Govscape, WilboLaw");
-  assert.ok(panels[0].includes("£4.12m revenue in 24 months"), "WarrantyOS figure with its period");
+  assert.ok(panels[0].includes("Eight people. 162 dealers."), "WarrantyOS headline as the clear version has it");
+  assert.equal((sec.match(/class="wp-ui"/g) || []).length, 4, "each panel has its app screen");
   assert.doesNotMatch(home, /work-cards\.css/, "the card stylesheet is not loaded on the home page");
   for (const img of sec.match(/<img\b[^>]*>/g) || []) {
     assert.match(img, /\swidth="\d+" height="\d+"/, `width and height on ${img.slice(0, 80)}`);
@@ -490,8 +493,11 @@ test("v14 stage 5: the sitemap lists the three new pages", async () => {
 
 test("v14 stage 7: the home page has the big John Graeme quote, and James Briers has his photo", async () => {
   const home = await (await fetch(BASE + "/")).text();
-  const quote = home.match(/<figure class="wrap quote bbm-in" id="testimonials">[\s\S]*?<\/figure>/)?.[0] ?? "";
-  assert.ok(quote.includes('<span class="quote-big">38%') && quote.includes("John Graeme"), "the big quote");
+  const voices = home.match(/<div class="vo" id="testimonials">[\s\S]*?<\/figure>\s*<figure[\s\S]*?<\/figure>/)?.[0] ?? "";
+  assert.ok(voices.includes('<figure class="vo-q rise">') && voices.includes("Ben has worked with us for over eight years") && voices.includes("John Graeme"), "the big quote");
+  assert.ok(voices.includes("James Briers"), "James's card beside it");
+  const redline = home.match(/<p class="eyb">A client · Redline Specialist Cars<\/p>[\s\S]*?<\/article>/)?.[0] ?? "";
+  assert.ok(redline.includes("38%+") && redline.includes("John Graeme"), "the Redline card keeps its figure and who said it");
   assert.equal((home.match(/Ben has worked with us for over eight years/g) || []).length, 1, "John's words once on the home page");
   for (const path of ["/", "/about", "/work"]) {
     const html = await (await fetch(BASE + path)).text();
@@ -507,7 +513,8 @@ test("v14 stage 7: WarrantyOS figures say they are for the last 24 months; the c
   assert.ok(!wos.includes("excess taken off"), "no excess line in the claim");
   const estimate = 1240, cut = Number(wos.match(/reduced by £(\d+)/)[1]), approve = Number(wos.match(/Approve £([\d,]+)/)[1].replace(",", ""));
   assert.equal(estimate - cut, approve, "estimate less the labour cut is the approved sum");
-  for (const path of ["/", "/work", "/founders", "/work/ghost-mode"]) {
+  // the home page is checked by "v14 clear version: the home page's WarrantyOS figures are for the first 24 months"
+  for (const path of ["/work", "/founders", "/work/ghost-mode"]) {
     const html = await (await fetch(BASE + path)).text();
     assert.ok(!/£4\.12m revenue\. /.test(html), `${path}: £4.12m has its period`);
     assert.ok(html.includes("£4.12m revenue in 24 months"), `${path}: £4.12m in 24 months`);
@@ -546,4 +553,107 @@ test("a discovery request keeps its budget", writeOpts, async () => {
   assert.equal(rows[0].type, "discovery");
   assert.equal(rows[0].data.budget, "£8k to £20k");
   assert.equal(rows[0].data.currency, "GBP");
+});
+
+// ---------- the clear version (Ben's export of 29 Dec 2026), stage 1: the shared shell and the home page ----------
+
+test("v14 clear version: the home page opts in to the new look; pages not yet converted keep theirs", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  assert.match(home, /<body class="v14 page-home cv">/, "the home page has the cv class");
+  assert.match(home, /<link rel="stylesheet" href="\/v14\/css\/clear\.css\?v=[^"]+">/, "clear.css");
+  assert.match(home, /<script src="\/v14\/js\/clear\.js\?v=[^"]+" defer><\/script>/, "clear.js");
+  assert.match(home, /<link rel="preload" href="\/v14\/fonts\/Mansalva\.woff2" as="font" type="font\/woff2" crossorigin>/, "the pen font is preloaded");
+  assert.doesNotMatch(home, /fonts\.(googleapis|gstatic)\.com/, "no outside font requests");
+  for (const f of ["/v14/fonts/Mansalva.woff2", "/v14/fonts/Mansalva-LICENSE.txt", "/v14/brand/stamp-handed-over.svg"]) {
+    assert.equal((await fetch(BASE + f, { method: "HEAD" })).status, 200, f);
+  }
+  const lic = await (await fetch(BASE + "/v14/fonts/Mansalva-LICENSE.txt")).text();
+  assert.ok(lic.includes("SIL Open Font License, Version 1.1") && lic.includes("Mansalva Project Authors"), "the licence names the font and the OFL");
+  const css = await (await fetch(BASE + "/v14/css/clear.css")).text();
+  assert.ok(css.includes("font-family:'Mansalva'") && css.includes("url('/v14/fonts/Mansalva.woff2')"), "Mansalva is self-hosted");
+  for (const path of ["/work", "/method", "/about", "/work/warrantyos", "/journal"]) {
+    const html = await (await fetch(BASE + path)).text();
+    assert.doesNotMatch(html, /<body class="[^"]*\bcv\b/, `${path} keeps the earlier look`);
+    assert.doesNotMatch(html, /clear\.css/, `${path} does not load clear.css`);
+  }
+});
+
+test("v14 clear version: the home banner (photograph, headline with its red stop, pen note, rule, line, figure, button)", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const bn = home.match(/<section class="bn" id="top"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(bn, "the banner");
+  assert.match(bn, /<h1 class="bn-h" aria-label="Make your team superhuman"><span class="bn-t1">Make your team<\/span> <span class="bn-big"><span>Super<\/span><span>human<i class="bn-stop" aria-hidden="true"><\/i><\/span><\/span><\/h1>/, "the two-line headline with its red stop");
+  assert.match(bn, /<p class="bn-note pen write">One percent at a time<svg class="mark bn-au"/, "the pen note, with its drawn arrow");
+  assert.match(bn, /<svg class="mark bn-ad" viewBox="0 0 44 44" aria-hidden="true">(<path pathLength="1" d="[^"]+"\/>){3}<\/svg>/, "the desktop arrow, three strokes");
+  assert.ok(bn.includes('<p class="bn-say">I make established businesses more profitable with AI.</p>'), "the lead sentence");
+  assert.ok(bn.includes('<b><span class="gbp">£4.12m</span><span class="usd">$5.44m</span></b><span>revenue in its first 24 months.<br>A team of eight. My own business.</span>'), "the figure, in both currencies");
+  assert.ok(bn.includes('<a class="btn on-dark" href="/first-read"><span>Take the free first read</span>'), "the button");
+  const img = bn.match(/<img\b[^>]*>/)?.[0] ?? "";
+  assert.match(img, /src="\/v14\/img\/ben-chair-1600\.webp"/, "the chair photograph");
+  assert.match(img, /width="2048" height="1152"/, "with its size");
+  assert.match(img, /fetchpriority="high"/, "loaded first");
+  for (const w of [800, 1200, 1600, 2048]) assert.equal((await fetch(`${BASE}/v14/img/ben-chair-${w}.webp`, { method: "HEAD" })).status, 200, `ben-chair-${w}`);
+  // the opening hides nothing under reduced motion, and a timer shows the banner even if clear.js never runs
+  assert.match(bn, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\)return;s\.classList\.add\('pre'\);setTimeout\(function\(\)\{s\.classList\.remove\('pre'\)/, "the opening is skipped under reduced motion and has a fallback");
+  const css = await (await fetch(BASE + "/v14/css/clear.css")).text();
+  const reduce = css.slice(css.lastIndexOf("@media (prefers-reduced-motion:reduce)"));
+  for (const rule of [".js .rise{opacity:1", ".js .mark path{stroke-dashoffset:0", ".js .pen.write{clip-path:none", ".bn.pre .bn-big{background-size:100% 100%}"]) assert.ok(reduce.includes(rule), `reduced motion shows: ${rule}`);
+});
+
+test("v14 clear version: the home page's sections, in the design's order, with red-dot labels and no numbered ones", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const ids = ["top", "proof", "testimonials", "work", "weak", "how", "worth", "pricing", "notes", "subscribe", "ask"];
+  const at = ids.map((id) => home.indexOf(`id="${id}"`));
+  at.forEach((i, k) => assert.ok(i > 0, `#${ids[k]} is on the page`));
+  assert.deepEqual([...at].sort((a, b) => a - b), at, "in the order " + ids.join(", "));
+  const main = home.match(/<main id="main">[\s\S]*?<\/main>/)?.[0] ?? "";
+  assert.doesNotMatch(main, /<b(?: class="sig")?>\d\d<\/b> \//, "no numbered labels in the page");
+  assert.doesNotMatch(home, /class="cut /, "no slanted section edges");
+  assert.doesNotMatch(home, /stamp-built|stamp-shipped|word-no-red/, "the earlier stamps are gone");
+  for (const gone of ["The same team.", "Your data stays yours", "What I build", "in week one <br", "I'm Ben.", "partial.device", "bbd-", "device.js", "scenes.js", "scorecard.js"]) {
+    assert.ok(!home.includes(gone), `the earlier "${gone}" is gone`);
+  }
+  for (const f of ["/v14/js/device.js", "/v14/js/scenes.js", "/v14/brand/stamp-built-cloud.svg"]) assert.equal((await fetch(BASE + f, { method: "HEAD" })).status, 404, `${f} removed`);
+  assert.ok(home.includes('<p class="eyb">My own business · WarrantyOS</p>') && home.includes('<p class="eyb">The next step · Five minutes</p>'), "red-dot labels");
+  // the closing panel: pen note, headline, two buttons (the coffee one opens the booking window), then the footer
+  const close = home.match(/<footer class="close" id="close">[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.ok(close.includes('<p class="pen write rise">One percent at a time<svg class="mark"'), "the closing pen note");
+  assert.ok(close.includes('<button type="button" class="btn sec on-dark" data-bb-book><span>Grab a coffee</span>'), "Grab a coffee opens the booking window");
+  for (const w of ["Local time", "UK Studio", "US Studio", "Privacy", 'class="foot-word"']) assert.ok(close.includes(w), w);
+});
+
+test("v14 clear version: the scorecard, ten areas, one card open (customer support) and every card in the HTML", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  const sc = home.match(/<div class="sc2" data-sc2>[\s\S]*?<div class="scfoot/)?.[0] ?? "";
+  const rows = sc.match(/<button class="row[^"]*" type="button" id="sc-row-\d\d"[^>]*>/g) || [];
+  assert.equal(rows.length, 10, "ten areas");
+  assert.equal(rows.filter((r) => r.includes('aria-expanded="true"')).length, 1, "one open");
+  assert.ok(rows[8].includes('id="sc-row-09"') && rows[8].includes(" on"), "customer support open first");
+  const dets = sc.match(/<div class="det" id="sc-det-\d\d" role="region" aria-labelledby="sc-row-\d\d"( hidden)?>/g) || [];
+  assert.equal(dets.length, 10, "a card for every area");
+  assert.equal(dets.filter((d) => !d.includes(" hidden")).length, 1, "one card shown");
+  assert.ok(sc.includes('<p class="pen write startnote" aria-hidden="true">Start here</p>'), "Start here");
+  for (const w of ["What does the business know, and can it be trusted?", "Clean it, join it up and put it in one business brain that AI can read.", "+9 more"]) assert.ok(sc.includes(w), w);
+});
+
+test("v14 clear version: the home page's WarrantyOS figures are for the first 24 months", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  for (const s of ["revenue in its first 24 months.", "Gross profit in the first 24 months.", "of revenue for every person on the team, over the same 24 months."]) assert.ok(home.includes(s), s);
+  assert.doesNotMatch(home, /last 24 months/, "never the last 24 months");
+});
+
+test("v14 clear version: every money figure on the home page is there in pounds and dollars, with a £/$ switch", async () => {
+  const home = await (await fetch(BASE + "/")).text();
+  for (const [gbp, usd] of [["£4.12m", "$5.44m"], ["£1.74m", "$2.30m"], ["£515,000", "$680,000"], ["£182M", "$240M"], ["£3m", "$4M"], ["£5,000", "$6,600"], ["£18,000", "$23,800"], ["£9,500", "$12,500"]]) {
+    assert.ok(home.includes(`<span class="gbp">${gbp}</span><span class="usd">${usd}</span>`), `${gbp} / ${usd}`);
+  }
+  assert.ok(home.includes('<p class="fxn usd">Earned in pounds. Shown here in dollars at $1.32 to £1.</p>'), "the rate is stated in dollars");
+  const switches = home.match(/<div class="seg" role="group" aria-label="Currency"><button type="button" data-cur-set="gbp" aria-pressed="false">£ GBP<\/button><button type="button" data-cur-set="usd" aria-pressed="true">\$ USD<\/button><\/div>/g) || [];
+  assert.equal(switches.length, 2, "a switch on the calculator and one on the prices");
+  const worth = home.match(/<section class="h-worth" id="worth">[\s\S]*?<\/section>/)?.[0] ?? "";
+  for (const id of ["w-revv", "w-add", "w-val"]) assert.match(worth, new RegExp(`id="${id}"[^>]*><i class="gbp">£</i><i class="usd">\\$</i><span>`), `${id} carries both signs`);
+  assert.ok(worth.includes('<input type="range" id="w-rev" min="1" max="100" step="1" value="10">') && worth.includes('<input type="range" id="w-mar" min="2" max="30" step="1" value="10">'), "two sliders");
+  assert.ok(worth.includes("Value is worked out at five times yearly profit."), "a fixed five times multiple");
+  const js = await (await fetch(BASE + "/v14/js/home.js")).text();
+  assert.ok(js.includes("document.addEventListener('bb:cur', sum)"), "the calculator follows the switch");
 });
