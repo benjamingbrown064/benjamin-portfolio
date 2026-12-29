@@ -88,7 +88,7 @@ for (const [path, c] of Object.entries(CASES)) {
     assert.ok(bn.includes(ARROW) && bn.includes(`<p class="bn-note pen write">${c.note}<svg class="mark bn-au"`), `the pen note "${c.note}" and its arrows`);
     assert.ok(bn.includes(`<p class="bn-say">${c.say}</p>`), "the lead");
     assert.ok(bn.includes(`<p class="bn-tags">${c.tags}</p>`), "the status");
-    assert.equal(bn.includes('<a class="btn on-dark" href="#how"><span>See how it works</span>'), !!c.how, c.how ? "See how it works" : "no See how it works");
+    assert.equal(bn.includes('<a class="btn sec on-dark" href="#how"><span>See how it works</span>'), !!c.how, c.how ? "See how it works" : "no See how it works");
     const visit = bn.match(/<a class="btn sec on-dark" href="([^"]+)" target="_blank" rel="noopener"><span>Visit ([^<]+)<\/span><span class="arr" aria-hidden="true">↗<\/span><span class="sr"> \(opens in a new tab\)<\/span><\/a>/);
     assert.deepEqual(visit ? [visit[1], visit[2]] : null, c.visit, "the Visit button");
     const img = bn.match(/<img\b[^>]*>/)?.[0] ?? "";
