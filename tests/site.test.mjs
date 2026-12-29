@@ -289,10 +289,11 @@ test("v14 restored from the earlier site: home notes strip, sign-up and quotes; 
   assert.ok(strip.includes('href="/journal"'), "Read all notes");
   assert.match(home, /<form class="sub-form" data-sub novalidate>/, "the Handover sign-up form");
   assert.ok(home.includes("Operators I've worked with") && home.includes("John Graeme") && home.includes("more than 38%"), "John Graeme's quote");
+  // WarrantyOS keeps its method section (Ben, 16 Dec), laid out since the clear version as the other case studies' one
   const wos = await (await fetch(BASE + "/work/warrantyos")).text();
-  assert.ok(wos.includes("Ten questions.") && wos.includes("28 answers"), "Ten questions. 28 answers.");
-  assert.equal((wos.match(/<li class="mt-ar /g) || []).length, 10, "ten areas");
-  for (const fig of ["£1.74m", "21k+", "162", "3.1k", "48h"]) assert.ok(wos.includes(`<dd>${fig}</dd>`), fig);
+  assert.ok(wos.includes("Ten questions. 28 answers"), "Ten questions. 28 answers.");
+  assert.equal((wos.match(/<li class="ma[ "]/g) || []).length, 10, "ten areas");
+  for (const fig of ['<span class="gbp">£1.74m</span>', "21k+", "162", "3.1k", "48h"]) assert.ok(wos.includes(`<p class="ma-r"><b>${fig}`), fig);
 });
 
 
@@ -321,7 +322,7 @@ for (const [path, c] of Object.entries(CASES)) {
   test(`v14 stage 4: ${path} is in the v14 shell, with its nine sections and its next case study`, async () => {
     const html = await (await fetch(BASE + path)).text();
     assert.match(html, /<body class="v14 /, "the v14 shell");
-    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study-earlier\.css\?v=[0-9a-f]+">/, "the earlier case-study stylesheet, until the page moves to the clear version (tests\/clear-stage3.test.mjs)");
     assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
     c.labels.forEach((name, i) => {
       const n = String(i + 1).padStart(2, "0");
@@ -330,7 +331,7 @@ for (const [path, c] of Object.entries(CASES)) {
     assert.equal((html.match(/<div class="lbl[ "]/g) || []).length, 9, "nine section labels");
     assert.ok(html.includes(c.answers), c.answers);
     assert.equal((html.match(/<li class="ma[ "]/g) || []).length, 10, "ten areas of the method");
-    assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], c.next, "next case study");
+    assert.equal((html.match(/<a class="nc(?: rise)?" href="([^"]+)"/) || [])[1], c.next, "next case study");
     assert.ok(html.includes(`/v14/img/${c.logo}.webp`), "the official colour logo");
     const visit = html.match(/<a class="btn sec on-dark" href="([^"]+)" target="_blank" rel="noopener">/);
     assert.equal(visit ? visit[1] : null, c.visit, "Visit button");
@@ -342,7 +343,7 @@ for (const [path, c] of Object.entries(CASES)) {
 test("v14 stage 4: WarrantyOS shows its official logo and leads to Taskbox", async () => {
   const html = await (await fetch(BASE + "/work/warrantyos")).text();
   assert.ok(html.includes('<img src="/v14/img/logo-warrantyos-on-dark.webp" width="407" height="60" alt="WarrantyOS"'), "the official colour logo");
-  assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], "/work/taskbox", "next case study");
+  assert.equal((html.match(/<a class="nc(?: rise)?" href="([^"]+)"/) || [])[1], "/work/taskbox", "next case study");
 });
 
 
@@ -370,11 +371,11 @@ for (const [path, c] of Object.entries({
     assert.equal(res.status, 200, "served, not redirected to /work");
     const html = await res.text();
     assert.match(html, /<body class="v14 /, "the v14 shell");
-    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study-earlier\.css\?v=[0-9a-f]+">/, "the earlier case-study stylesheet, until the page moves to the clear version (tests\/clear-stage3.test.mjs)");
     assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
     for (const t of [c.kick, c.head, c.say, "<b>01</b> / Where it is<", '<b class="sig">02</b> / The next step<']) assert.ok(html.includes(t), t);
     assert.ok(html.includes('<a href="/work">All the work '), "All the work");
-    assert.equal((html.match(/<a class="nc" href="([^"]+)"/) || [])[1], c.next, "next case study");
+    assert.equal((html.match(/<a class="nc(?: rise)?" href="([^"]+)"/) || [])[1], c.next, "next case study");
     assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /\u2014/, "no em dashes");
   });
 }
@@ -388,7 +389,7 @@ test("v14 stage 5: the next-case loop goes round all seven pages with no dead li
     assert.equal(res.status, 200, `${at} is served`);
     const html = await res.text();
     assert.match(html, /<body class="v14 /, `${at} is in the v14 shell`);
-    const cards = [...html.matchAll(/<a class="nc" href="([^"]+)"/g)].map((m) => m[1]);
+    const cards = [...html.matchAll(/<a class="nc(?: rise)?" href="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(cards.length, 1, `${at} has one next-case card`);
     at = cards[0];
   }
@@ -509,10 +510,14 @@ test("v14 stage 7: the home page has the big John Graeme quote, and James Briers
   for (const w of [120, 240]) assert.equal((await fetch(`${BASE}/v14/img/james-${w}.webp`, { method: "HEAD" })).status, 200);
 });
 
-test("v14 stage 7: WarrantyOS figures say they are for the last 24 months; the claim adds up", async () => {
+test("v14 stage 7: WarrantyOS figures say they are for the first 24 months; the claim adds up", async () => {
+  // Ben, 29 Dec: the figures are for WarrantyOS's first 24 months (he reversed "last 24 months")
   const wos = await (await fetch(BASE + "/work/warrantyos")).text();
-  for (const s of ["Claims handled, last 24 months", "Revenue, last 24 months", "Gross profit, last 24 months", "every person on the team, over the last 24 months"]) assert.ok(wos.includes(s), s);
+  for (const s of ["Claims handled, first 24 months", "Revenue, first 24 months", "Gross profit, first 24 months", "every person on the team, over the first 24 months"]) assert.ok(wos.includes(s), s);
+  assert.equal((wos.match(/first 24 months/g) || []).length, 6, "six places on the page give the period");
+  assert.doesNotMatch(wos, /last 24 months/, "never the last 24 months");
   assert.ok(!wos.includes("excess taken off"), "no excess line in the claim");
+  assert.ok(wos.includes("reduced by £170"), "labour reduced by £170");
   const estimate = 1240, cut = Number(wos.match(/reduced by £(\d+)/)[1]), approve = Number(wos.match(/Approve £([\d,]+)/)[1].replace(",", ""));
   assert.equal(estimate - cut, approve, "estimate less the labour cut is the approved sum");
   // the home page is checked by "v14 clear version: the home page's WarrantyOS figures are for the first 24 months"
@@ -576,7 +581,7 @@ test("v14 clear version: the home page opts in to the new look; pages not yet co
   assert.ok(lic.includes("SIL Open Font License, Version 1.1") && lic.includes("Mansalva Project Authors"), "the licence names the font and the OFL");
   const css = await (await fetch(BASE + "/v14/css/clear.css")).text();
   assert.ok(css.includes("font-family:'Mansalva'") && css.includes("url('/v14/fonts/Mansalva.woff2')"), "Mansalva is self-hosted");
-  for (const path of ["/work/warrantyos", "/work/taskbox", "/work/ascra", "/journal", "/privacy"]) {
+  for (const path of ["/work/taskbox", "/work/ascra", "/journal", "/privacy"]) {
     const html = await (await fetch(BASE + path)).text();
     assert.doesNotMatch(html, /<body class="[^"]*\bcv\b/, `${path} keeps the earlier look`);
     assert.doesNotMatch(html, /clear\.css/, `${path} does not load clear.css`);
