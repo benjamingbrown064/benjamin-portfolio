@@ -36,7 +36,14 @@ export type V14Options = {
   head?: string;
 };
 
-type PageMeta = { title: string; description: string; css: string[]; js: string[] };
+type PageMeta = { title: string; description: string; css: string[]; js: string[]; clear: boolean };
+
+// The clear version (Ben's export of 29 Dec 2026). A page opts in with look="clear" on its first line: its <body> gets
+// the class "cv" (the new tokens, the narrower column, the new footer) and the shared clear.css and clear.js load before
+// the page's own files. Pages without it keep the earlier v14 look. See docs/v14.md, "The clear version".
+const CLEAR_CSS = ["/v14/css/clear.css"];
+const CLEAR_JS = ["/v14/js/clear.js"];
+const CLEAR_HEAD = '<link rel="preload" href="/v14/fonts/Mansalva.woff2" as="font" type="font/woff2" crossorigin>';
 
 const files = new Map<string, string>();
 function read(rel: string): string {
@@ -119,7 +126,9 @@ export function renderV14(name: string, opts: V14Options): string {
     description: a.description ?? "",
     css: (a.css ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     js: (a.js ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+    clear: a.look === "clear",
   };
+  if (a.look !== undefined && a.look !== "clear") throw new Error(`v14: page "${name}" has an unknown look "${a.look}"`);
   let closing = "";
   page = page.replace(/<!--closing-->([\s\S]*?)<!--\/closing-->/, (_m, inner: string) => {
     closing = inner.trim();
@@ -135,8 +144,9 @@ export function renderV14(name: string, opts: V14Options): string {
     title,
     description,
     head: pageHead({ url: opts.url, noindex: opts.noindex, image: opts.image, ogType: opts.ogType }, title, description, name === "home") + (opts.head ?? ""),
-    css: [...meta.css.map((c) => `/v14/css/${c}.css`), ...(opts.css ?? [])].map((c) => `<link rel="stylesheet" href="${versioned(c)}">`).join("\n"),
-    js: [...meta.js.map((j) => `/v14/js/${j}.js`), ...(opts.js ?? [])].map((j) => `<script src="${versioned(j)}" defer></script>`).join("\n"),
+    css: (meta.clear ? CLEAR_HEAD + "\n" : "") + [...(meta.clear ? CLEAR_CSS : []), ...meta.css.map((c) => `/v14/css/${c}.css`), ...(opts.css ?? [])].map((c) => `<link rel="stylesheet" href="${versioned(c)}">`).join("\n"),
+    js: [...(meta.clear ? CLEAR_JS : []), ...meta.js.map((j) => `/v14/js/${j}.js`), ...(opts.js ?? [])].map((j) => `<script src="${versioned(j)}" defer></script>`).join("\n"),
+    look: meta.clear ? " cv" : "",
     main: page.trim(),
     closing,
     year: String(new Date().getFullYear()),
