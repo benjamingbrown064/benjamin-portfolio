@@ -30,9 +30,12 @@
 .cv .cs-nums-top span{font-size:14px;line-height:1.6;color:#A1A1A6}
 .cv .cs-stats{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
 .cv .cs-stats[data-n="6"]{--n:6}.cv .cs-stats[data-n="3"]{--n:3}.cv .cs-stats[data-n="2"]{--n:2}.cv .cs-stats[data-n="1"]{--n:1}
-.cv .cs-stats li{padding:24px;border-radius:18px;background:rgb(255 255 255/.07);display:flex;flex-direction:column;gap:8px}
-.cv .cs-stats b{font:400 clamp(32px,3.61vw,52px)/1.05 var(--bb-display);letter-spacing:.005em;text-transform:uppercase}
-.cv .cs-stats b.sm{font-size:clamp(24px,2.08vw,30px)}
+.cv .cs-stats li{padding:24px;border-radius:18px;background:rgb(255 255 255/.07);display:flex;flex-direction:column;gap:8px;container-type:inline-size}
+/* the figure never grows past its card's padding: capped at the card's inner width over 3.05em, the widest figure in
+   one piece ("$5.44M", 2.95em in Anton); figures in words (.sm) wrap instead */
+.cv .cs-stats b{font:400 min(clamp(32px,3.61vw,52px),calc(100cqi / 3.05))/1.05 var(--bb-display);letter-spacing:.005em;text-transform:uppercase}
+.cv .cs-stats b.sm{font-size:min(clamp(24px,2.08vw,30px),calc(100cqi / 5.9))}
+/* (a figure in words wraps between words; its longest word, "Consultancies" at 5.8em, sets its cap) */
 .cv .cs-stats li>span{font-size:14px;line-height:1.6;color:#A1A1A6}
 .cv .cs-stats.on-light li{background:var(--pnl)}
 .cv .cs-stats.on-light li>span{color:var(--mute)}
