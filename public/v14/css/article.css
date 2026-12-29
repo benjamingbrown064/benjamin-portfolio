@@ -53,7 +53,7 @@
 }
 /* The 1% No. 2 has its own section bar in its lead: from 861px the side list (the same sections) takes its place;
    below that the side list gives way to the bar, which sticks under the header as the reader goes */
-@media (min-width:861px){.ax-leadnav .sc-bar{display:none}}
+@media (min-width:861px){.ax-leadnav .sc-bar{display:none}.cv .ax-leadnav .ax-body .sc-sec{scroll-margin-top:96px}}
 @media (max-width:860px){.ax-leadnav .ax-toc{display:none}.ax-leadnav .ax-main{gap:0}}
 
 /* ---------- keep reading ---------- */

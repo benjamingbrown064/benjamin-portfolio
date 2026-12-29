@@ -5,9 +5,11 @@
 //
 // Widths come from src/lib/anton-widths.json: Anton's advances and pair kerning, measured once from the site's own font
 // file (upper case, letter-spacing .005em). On a phone each segment is its own line (.ln > span becomes a block); on a
-// wider screen segments are grouped into lines (.ln). Both are chosen so the widest line is as short as possible, a line
-// never ends on a small joining word ("to", "the", "AI" …) when that can be helped, and the headline keeps to a few
-// lines. A small margin (the export's own, about .05em) keeps the widest line inside the column.
+// wider screen the segments of a line sit side by side (.ln). The wider lines are chosen first (at most three, about
+// 9.4em each), then each is split for a phone (about 5.2em a segment), as the export's own headlines are built. Both fill
+// their lines as evenly as they can, prefer to break where the sentence pauses, and avoid a line that ends on a small
+// joining word ("to", "the", "AI" …) or holds one short word on its own. A limit is raised only when a long title cannot
+// meet it. A small margin (the export's own, about .05em) keeps the widest line inside the column.
 import widths from "./anton-widths.json";
 import { esc } from "./site";
 
@@ -21,7 +23,7 @@ const ROOM = 0.05;
 /** Aim for lines no wider than this many ems (phone, wider screens); past them another line is added. */
 const PHONE_MAX = 5.2;
 const WIDE_MAX = 9.4;
-const MAX_LINES = { phone: 7, wide: 3 };
+const MAX_LINES = { wide: 3 };
 /** Words a line should not end on. */
 const JOINERS = new Set(["a", "an", "the", "to", "of", "and", "or", "in", "on", "for", "with", "at", "by", "is", "it", "i", "ai", "my", "your", "its", "it’s", "no.", "&"]);
 
@@ -36,47 +38,53 @@ export function antonWidth(text: string): number {
   return s;
 }
 
-type Line = { words: string[]; w: number; cost: number };
+type Measure<T> = (part: T[], isLast: boolean) => { w: number; small: boolean; pause?: boolean };
 
-function line(words: string[], tail: number): Line {
+function measureWords(words: string[], tail: number): { w: number; small: boolean; pause: boolean } {
   const w = antonWidth(words.join(" ")) + tail;
   const last = words[words.length - 1].toLowerCase().replace(/[,:;]$/, "");
-  return { words, w, cost: w + (tail === 0 && JOINERS.has(last) ? 1.2 : 0) };
+  // a line that ends on a joining word, or holds one short word on its own, reads badly
+  const small = (tail === 0 && JOINERS.has(last)) || (words.length === 1 && words[0].replace(/[^\p{L}\p{N}]/gu, "").length <= 3);
+  // a line that ends where the sentence pauses ("puzzle." "The 1%:" "This week,") reads best
+  const pause = tail === 0 && /[.,:;?!]$/.test(words[words.length - 1]);
+  return { w, small, pause };
 }
 
-/** Split units (words, or phone lines) into n lines, keeping the widest line's cost as small as possible. */
-function split<T>(units: T[], n: number, measure: (part: T[], isLast: boolean) => { w: number; cost: number }): { parts: T[][]; w: number } | null {
+/** The smallest possible widest line when units are split into at most `most` lines (the fallback limit). */
+function narrowest<T>(units: T[], most: number, measure: Measure<T>): number {
   const m = units.length;
-  if (n > m) return null;
-  // best[i][k]: the smallest possible largest cost for units[i..] in k lines
-  const best: number[][] = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(Infinity));
-  const cut: number[][] = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(-1));
-  best[m][0] = 0;
-  for (let k = 1; k <= n; k++) {
+  const best: number[][] = Array.from({ length: m + 1 }, () => new Array(most + 1).fill(Infinity));
+  for (let k = 0; k <= most; k++) best[m][k] = 0;
+  for (let k = 1; k <= most; k++)
+    for (let i = m - 1; i >= 0; i--)
+      for (let j = i + 1; j <= m; j++) best[i][k] = Math.min(best[i][k], Math.max(measure(units.slice(i, j), j === m).w, best[j][k - 1]));
+  return best[0][most];
+}
+
+/** Break units into lines no wider than `limit` (raised to the narrowest possible when it cannot be met in `most`
+ *  lines), filling each line as evenly as possible: the cost of a line is the square of the room left in it, plus a
+ *  penalty for a line that ends on a joining word or holds one short word. Returns the lines and the widest one. */
+function fill<T>(units: T[], limit: number, most: number, measure: Measure<T>): { parts: T[][]; w: number } {
+  const m = units.length;
+  const L = Math.max(limit, narrowest(units, most, measure));
+  // best[i][k]: the least cost for units[i..] in at most k lines
+  const best: number[][] = Array.from({ length: m + 1 }, () => new Array(most + 1).fill(Infinity));
+  const cut: number[][] = Array.from({ length: m + 1 }, () => new Array(most + 1).fill(-1));
+  for (let k = 0; k <= most; k++) best[m][k] = 0;
+  for (let k = 1; k <= most; k++) {
     for (let i = m - 1; i >= 0; i--) {
-      for (let j = i + 1; j <= m - (k - 1); j++) {
-        if (k === 1 && j !== m) continue;
-        const c = Math.max(measure(units.slice(i, j), j === m).cost, best[j][k - 1]);
+      for (let j = i + 1; j <= m; j++) {
+        const x = measure(units.slice(i, j), j === m);
+        if (x.w > L + 1e-6) break;
+        const c = (L - x.w) ** 2 + (x.small ? 6 : 0) - (x.pause ? 3 : 0) + best[j][k - 1];
         if (c < best[i][k]) { best[i][k] = c; cut[i][k] = j; }
       }
     }
   }
-  if (!isFinite(best[0][n])) return null;
   const parts: T[][] = [];
-  for (let i = 0, k = n; k > 0; k--) { const j = cut[i][k]; parts.push(units.slice(i, j)); i = j; }
+  for (let i = 0, k = most; i < m; k--) { const j = cut[i][k]; parts.push(units.slice(i, j)); i = j; }
   const w = Math.max(...parts.map((p, i) => measure(p, i === parts.length - 1).w));
   return { parts, w };
-}
-
-function choose<T>(units: T[], max: number, most: number, measure: (part: T[], isLast: boolean) => { w: number; cost: number }) {
-  let pick: { parts: T[][]; w: number } | null = null;
-  for (let n = 1; n <= Math.min(most, units.length); n++) {
-    const s = split(units, n, measure);
-    if (!s) continue;
-    if (!pick || s.w < pick.w - 0.01) pick = s;
-    if (s.w <= max) return s;
-  }
-  return pick!;
 }
 
 /** The banner headline for a title: the words broken into lines and segments, with the red stop (or red question
@@ -88,10 +96,17 @@ export function fitHeadline(title: string): { big: string; style: string; label:
   else if (/[.!]$/.test(t)) t = t.slice(0, -1);
   const tail = end === "q" ? antonWidth("?") + Q_GAP : STOP;
   const words = t.split(/\s+/).filter(Boolean);
-  // phone lines first, then wider-screen lines made of whole phone lines
-  const phone = choose(words, PHONE_MAX, MAX_LINES.phone, (p, last) => line(p, last ? tail : 0));
-  const segs = phone.parts.map((p) => p.join(" "));
-  const wide = choose(segs, WIDE_MAX, MAX_LINES.wide, (p, last) => line(p.join(" ").split(" "), last ? tail : 0));
+  // wider-screen lines first, then each of them split for a phone (as the export's own headlines are built)
+  const wideFit = fill(words, WIDE_MAX, MAX_LINES.wide, (p, last) => measureWords(p, last ? tail : 0));
+  const wide = { parts: [] as string[][], w: wideFit.w };
+  let phoneW = 0;
+  wideFit.parts.forEach((lw, li) => {
+    const lastLine = li === wideFit.parts.length - 1;
+    const ph = fill(lw, PHONE_MAX, 4, (p, last) => measureWords(p, lastLine && last ? tail : 0));
+    wide.parts.push(ph.parts.map((p) => p.join(" ")));
+    phoneW = Math.max(phoneW, ph.w);
+  });
+  const phone = { w: phoneW };
   const k = (wide.w + ROOM).toFixed(3);
   const km = (phone.w + ROOM).toFixed(3);
   const mark = end === "q" ? '<i class="bn-q">?</i>' : '<i class="bn-stop" aria-hidden="true"></i>';
