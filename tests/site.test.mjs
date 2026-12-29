@@ -297,38 +297,23 @@ test("v14 restored from the earlier site: home notes strip, sign-up and quotes; 
 });
 
 
-// ---------- v14 stage 4: the case studies on the shared nine-section layout ----------
+// ---------- v14 stage 4: the case studies on the shared layout ----------
+// Since the clear version (29 Dec) each case study's labels, logo, Visit button, method areas, pictures and next case
+// study are checked page by page in tests/clear-stage3.test.mjs.
 
 const CASES = {
-  "/work/taskbox": {
-    labels: ["The project", "How it works", "A day with Taskbox", "The office", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
-    next: "/work/govscape", logo: "logo-taskbox-on-dark", visit: "https://taskbox.io", answers: "Ten questions. 26 answers",
-  },
-  "/work/govscape": {
-    labels: ["The project", "How it works", "Live customer validation", "The portal", "Under the hood", "Brand", "Strategy", "The method, applied", "The next step"],
-    next: "/work/wilbolaw", logo: "logo-govscape-on-dark", visit: "https://govscape.app", answers: "Ten questions. 30 answers",
-  },
-  "/work/wilbolaw": {
-    labels: ["The project", "How it works", "A day with WilboLaw", "The caseload", "Under the hood", "Brand", "Launch", "The method, applied", "The next step"],
-    next: "/work/thundernote", logo: "logo-wilbolaw-on-dark", visit: "https://wilbolaw.com", answers: "Ten questions. 28 answers",
-  },
-  "/work/thundernote": {
-    labels: ["The project", "How it works", "What’s inside", "The details", "Export", "Brand", "Website", "The method, applied", "The next step"],
-    next: "/work/ascra", logo: "logo-thundernote", visit: "https://thundernote.app", answers: "Ten questions. 21 answers",
-  },
+  "/work/taskbox": { next: "/work/govscape", logo: "logo-taskbox-on-dark", visit: "https://taskbox.io", answers: "Ten questions. 26 answers" },
+  "/work/govscape": { next: "/work/wilbolaw", logo: "logo-govscape-on-dark", visit: "https://govscape.app", answers: "Ten questions. 30 answers" },
+  "/work/wilbolaw": { next: "/work/thundernote", logo: "logo-wilbolaw-on-dark", visit: "https://wilbolaw.com", answers: "Ten questions. 28 answers" },
+  "/work/thundernote": { next: "/work/ascra", logo: "logo-thundernote", visit: "https://thundernote.app", answers: "Ten questions. 21 answers" },
 };
 
 for (const [path, c] of Object.entries(CASES)) {
-  test(`v14 stage 4: ${path} is in the v14 shell, with its nine sections and its next case study`, async () => {
+  test(`v14 stage 4: ${path} is in the v14 shell, with the ten areas of the method and its next case study`, async () => {
     const html = await (await fetch(BASE + path)).text();
     assert.match(html, /<body class="v14 /, "the v14 shell");
-    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study-earlier\.css\?v=[0-9a-f]+">/, "the earlier case-study stylesheet, until the page moves to the clear version (tests\/clear-stage3.test.mjs)");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
     assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
-    c.labels.forEach((name, i) => {
-      const n = String(i + 1).padStart(2, "0");
-      assert.ok(html.includes(`<b>${n}</b> / ${name}<`) || html.includes(`<b class="sig">${n}</b> / ${name}<`), `section label ${n} / ${name}`);
-    });
-    assert.equal((html.match(/<div class="lbl[ "]/g) || []).length, 9, "nine section labels");
     assert.ok(html.includes(c.answers), c.answers);
     assert.equal((html.match(/<li class="ma[ "]/g) || []).length, 10, "ten areas of the method");
     assert.equal((html.match(/<a class="nc(?: rise)?" href="([^"]+)"/) || [])[1], c.next, "next case study");
@@ -351,29 +336,30 @@ test("v14 stage 4: WarrantyOS shows its official logo and leads to Taskbox", asy
 
 const LOOP = ["/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/work/thundernote", "/work/ascra", "/work/ghost-mode"];
 
-test("v14 stage 5: Thundernote is built as designed (Early access, the areas still to add, the phone banner)", async () => {
+test("v14 stage 5: Thundernote is built as designed (Early access, the areas still to add)", async () => {
   const html = await (await fetch(BASE + "/work/thundernote")).text();
-  assert.ok(html.includes("/ Thundernote · Early access<"), "Early access in the banner");
+  assert.ok(html.includes('<p class="bn-tags"><b>Early access</b>Notes · iPhone, iPad, Mac</p>'), "Early access in the banner");
   assert.equal((html.match(/<span>To add<\/span>/g) || []).length, 6, "six areas marked To add");
   assert.match(html, /<a class="btn sec on-dark" href="https:\/\/thundernote\.app" target="_blank" rel="noopener"><span>Visit Thundernote<\/span>.*?<span class="sr"> \(opens in a new tab\)<\/span><\/a>/, "Visit button");
-  assert.match(html, /<source media="\(max-width:699px\)" srcset="\/v14\/img\/case\/thundernote\/t29-600\.webp 600w/, "the upright banner for phones");
+  // the clear version's export has one banner picture for every screen; the upright phone banner (t29) went with it
+  assert.doesNotMatch(html, /<source media=|thundernote\/t29-/, "no separate phone banner");
   const imgs = html.match(/<main[\s\S]*<\/main>/)[0].match(/<img\b[^>]*>/g);
   assert.equal(imgs.filter((i) => !/loading="lazy"/.test(i)).length, 1, "only the banner loads at once");
   for (const i of imgs) assert.match(i, / src="\/v14\/img\/[a-z0-9\/-]+\.webp"/, `a WebP picture: ${i.slice(0, 80)}`);
 });
 
 for (const [path, c] of Object.entries({
-  "/work/ascra": { kick: "/ Ascra · Beta<", head: "In beta, with early teams", say: "Ascra is in beta with early teams. The full case study will follow.", next: "/work/ghost-mode" },
-  "/work/ghost-mode": { kick: "/ Ghost Mode · In build<", head: "In build. Coming next", say: "Ghost Mode has not shipped yet. The full case study will follow when it does.", next: "/work/warrantyos" },
+  "/work/ascra": { kick: '<p class="bn-tags"><b>Beta</b>Agentic · SaaS</p>', head: "In beta, with early teams", say: "Ascra is in beta with early teams. The full case study will follow.", label: "Where it is · Beta", next: "/work/ghost-mode" },
+  "/work/ghost-mode": { kick: '<p class="bn-tags"><b>In build</b>Self-help · App</p>', head: "In build. Coming next", say: "Ghost Mode has not shipped yet. The full case study will follow when it does.", label: "Where it is · In build", next: "/work/warrantyos" },
 })) {
   test(`v14 stage 5: ${path} is a holding page in the v14 shell with its status line`, async () => {
     const res = await fetch(BASE + path, { redirect: "manual" });
     assert.equal(res.status, 200, "served, not redirected to /work");
     const html = await res.text();
     assert.match(html, /<body class="v14 /, "the v14 shell");
-    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study-earlier\.css\?v=[0-9a-f]+">/, "the earlier case-study stylesheet, until the page moves to the clear version (tests\/clear-stage3.test.mjs)");
+    assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/case-study\.css\?v=[0-9a-f]+">/, "the shared case-study stylesheet");
     assert.doesNotMatch(html, /\/site\/(css|work|v11|v12|_ds)\//, "nothing from the earlier design");
-    for (const t of [c.kick, c.head, c.say, "<b>01</b> / Where it is<", '<b class="sig">02</b> / The next step<']) assert.ok(html.includes(t), t);
+    for (const t of [c.kick, c.head, c.say, `<p class="eyb">${c.label}</p>`, '<p class="eyb">The next step · Five minutes</p>']) assert.ok(html.includes(t), t);
     assert.ok(html.includes('<a href="/work">All the work '), "All the work");
     assert.equal((html.match(/<a class="nc(?: rise)?" href="([^"]+)"/) || [])[1], c.next, "next case study");
     assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ""), /\u2014/, "no em dashes");
@@ -462,7 +448,7 @@ test("v14 home: the work section is the design's four panels, WarrantyOS open, e
 test("v14 stage 6: Govscape and WilboLaw have a Visit button that opens their site in a new tab", async () => {
   for (const [path, name, url] of [["/work/govscape", "Govscape", "https://govscape.app"], ["/work/wilbolaw", "WilboLaw", "https://wilbolaw.com"]]) {
     const html = await (await fetch(BASE + path)).text();
-    const hero = html.match(/<section class="cs-hero[\s\S]*?<\/section>/)?.[0] ?? "";
+    const hero = html.match(/<section class="bn bn-in[\s\S]*?<\/section>/)?.[0] ?? "";
     assert.ok(hero.includes(`<a class="btn sec on-dark" href="${url}" target="_blank" rel="noopener"><span>Visit ${name}</span><span class="arr" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`), `${path} banner has Visit ${name}`);
   }
   const wos = await (await fetch(BASE + "/work/warrantyos")).text();
@@ -581,7 +567,7 @@ test("v14 clear version: the home page opts in to the new look; pages not yet co
   assert.ok(lic.includes("SIL Open Font License, Version 1.1") && lic.includes("Mansalva Project Authors"), "the licence names the font and the OFL");
   const css = await (await fetch(BASE + "/v14/css/clear.css")).text();
   assert.ok(css.includes("font-family:'Mansalva'") && css.includes("url('/v14/fonts/Mansalva.woff2')"), "Mansalva is self-hosted");
-  for (const path of ["/work/taskbox", "/work/ascra", "/journal", "/privacy"]) {
+  for (const path of ["/journal", "/privacy"]) {
     const html = await (await fetch(BASE + path)).text();
     assert.doesNotMatch(html, /<body class="[^"]*\bcv\b/, `${path} keeps the earlier look`);
     assert.doesNotMatch(html, /clear\.css/, `${path} does not load clear.css`);

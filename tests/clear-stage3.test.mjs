@@ -20,8 +20,51 @@ const CASES = {
     t1: "WarrantyOS", h1: "WarrantyOS Eight people. 162 dealers", note: "My own business", tags: "<b>Live</b>Automotive · SaaS",
     say: "WarrantyOS lets a dealership run its own warranty programme in one app, and keep the margin an administrator would have taken. A team of eight now looks after 21,000 customers across 162 dealers.",
     visit: ["https://warrantyos.app", "WarrantyOS"], logo: "logo-warrantyos-on-dark", how: true,
+    answers: "Ten questions. 28 answers",
     labels: ["The project · The model", "How it works · Three moments", "A day with WarrantyOS · One customer, one claim", "Product · Seven parts", "Under the hood · 7 parts · 4 integrations", "Brand · Four colours", "The method, applied · Ten areas", "Next case study", "The next step · Five minutes"],
     next: ["/work/taskbox", "Next case study · Taskbox", "Proof of work, from WhatsApp."],
+  },
+  "/work/taskbox": {
+    t1: "Taskbox", h1: "Taskbox One person. 26 deliverables", note: "One person and a team of agents", tags: "<b>Beta</b>Productivity · AI",
+    say: "Crews answer on WhatsApp, a link or a simple app. Every job becomes a record nobody can edit.",
+    visit: ["https://taskbox.io", "Taskbox"], logo: "logo-taskbox-on-dark", how: true, answers: "Ten questions. 26 answers",
+    labels: ["The project", "How it works · Three moments", "A day with Taskbox · 5 steps", "The office · Web · iOS · Android", "Under the hood · 4 parts", "Brand", "Launch", "The method, applied · Ten areas", "Next case study", "The next step · Five minutes"],
+    next: ["/work/govscape", "Next case study · Govscape", "Forty spreadsheets, one baseline."],
+  },
+  "/work/govscape": {
+    t1: "Govscape", h1: "Govscape 437,000 items. 113 decisions. Three minutes", note: "Live with a paying customer", tags: "<b>Live</b>GRC · SaaS",
+    say: "Govscape gives a consultancy one workspace for every client it advises. It scores each client across four areas, puts an annual cost on every weakness and maps the evidence to eight standards, clause by clause.",
+    visit: ["https://govscape.app", "Govscape"], logo: "logo-govscape-on-dark", how: true, answers: "Ten questions. 30 answers",
+    labels: ["The project", "How it works · Three moments", "Live customer validation · 5 steps", "The portal · The portal", "Under the hood · 7 parts", "Brand", "Strategy", "The method, applied · Ten areas", "Next case study", "The next step · Five minutes"],
+    next: ["/work/wilbolaw", "Next case study · WilboLaw", "What took a call takes a form."],
+  },
+  "/work/wilbolaw": {
+    t1: "WilboLaw", h1: "WilboLaw Every claim has a page", note: "A lawyer approves everything", tags: "<b>Live</b>LegalTech · SaaS",
+    say: "WilboLaw reads a California workers’ comp file the way a careful defense attorney would. It finds what’s wrong with the medical-legal report, shows the page it’s on and drafts the letter that fixes it. A lawyer approves everything.",
+    visit: ["https://wilbolaw.com", "WilboLaw"], logo: "logo-wilbolaw-on-dark", how: true, answers: "Ten questions. 28 answers",
+    labels: ["The project", "How it works · Three moments", "A day with WilboLaw · 6 steps", "The caseload · Seven jobs", "Under the hood · 8 parts", "Brand", "Launch", "The method, applied · Ten areas", "Next case study", "The next step · Five minutes"],
+    next: ["/work/thundernote", "Next case study · Thundernote", "Catch the lightning. Bring the thunder."],
+  },
+  "/work/thundernote": {
+    t1: "Thundernote", h1: "Thundernote Catch the lightning. Bring the thunder", note: "A personal project", tags: "<b>Early access</b>Notes · iPhone, iPad, Mac",
+    say: "Thundernote is the simple notes app that does the heavy lifting. Get an idea down the second it strikes, shape it until it’s right, and find it wherever you work.",
+    visit: ["https://thundernote.app", "Thundernote"], logo: "logo-thundernote", how: true, answers: "Ten questions. 21 answers",
+    labels: ["The project", "How it works · Three moments", "What’s inside · 6 steps", "The details · iPhone · iPad · Mac", "Export · 6 parts", "Brand", "Website", "The method, applied · Ten areas", "Next case study", "The next step · Five minutes"],
+    next: ["/work/ascra", "Next case study · Ascra", "Set the goal. Bring your own agents."],
+  },
+  "/work/ascra": {
+    t1: "Ascra", h1: "Ascra Set the goal. Bring your own agents", note: "In beta with early teams", tags: "<b>Beta</b>Agentic · SaaS",
+    say: "Agentic work management: set the financial goal, break out the work it takes, and run it with your own agents.",
+    visit: null, logo: null, how: false, hold: ["In beta, with early teams.", "Ascra is in beta with early teams. The full case study will follow.", "Ascra"],
+    labels: ["Where it is · Beta", "Next case study", "The next step · Five minutes"],
+    next: ["/work/ghost-mode", "Next case study · Ghost Mode", "Goal tracking without the audience."],
+  },
+  "/work/ghost-mode": {
+    t1: "Ghost Mode", h1: "Ghost Mode Goal tracking without the audience", note: "Coming next", tags: "<b>In build</b>Self-help · App",
+    say: "Daily commitments, quiet progress, no audience. For people who would rather not broadcast it.",
+    visit: null, logo: null, how: false, hold: ["In build. Coming next.", "Ghost Mode has not shipped yet. The full case study will follow when it does.", "Ghost Mode"],
+    labels: ["Where it is · In build", "Next case study", "The next step · Five minutes"],
+    next: ["/work/warrantyos", "Next case study · WarrantyOS", "£4.12m revenue in 24 months. Eight people."],
   },
 };
 const LOOP = ["/work/warrantyos", "/work/taskbox", "/work/govscape", "/work/wilbolaw", "/work/thundernote", "/work/ascra", "/work/ghost-mode"];
@@ -55,6 +98,17 @@ for (const [path, c] of Object.entries(CASES)) {
     assert.deepEqual(labels, c.labels, "the red-dot labels");
     // the logo, the next case study, the closing
     if (c.logo) assert.ok(html.includes(`src="/v14/img/${c.logo}.webp"`), "the official colour logo");
+    if (c.answers) {
+      assert.ok(html.includes(c.answers), c.answers);
+      assert.equal((html.match(/<li class="ma[ "]/g) || []).length, 10, "ten areas of the method");
+      assert.equal((html.match(/<p class="ma-st"><span>Stage \d<\/span>/g) || []).length, 4, "in four stages");
+    }
+    if (c.hold) {
+      const hold = html.match(/<section class="sec pg cs-b"[\s\S]*?<\/section>/)?.[0] ?? "";
+      assert.ok(hold.includes(`<h2 class="cs-h hold rise">${c.hold[0].slice(0, -1)}<span class="stop">.</span></h2>`), "the holding headline");
+      assert.ok(hold.includes(`<p class="cs-lede">${c.hold[1]}</p>`), "what is happening");
+      assert.ok(hold.includes(`<div class="cs-hold"><b>${c.hold[2]}</b><a href="/work">All the work <span aria-hidden="true">→</span></a></div>`), "the name and All the work");
+    }
     const nc = html.match(/<a class="nc rise" href="([^"]+)">[\s\S]*?<\/a>/);
     assert.equal(nc?.[1], c.next[0], "the next case study");
     assert.ok(nc[0].includes(`<span class="nc-k">${c.next[1]}</span>`), c.next[1]);
@@ -100,6 +154,43 @@ test("clear stage 3: WarrantyOS keeps its method section, its figures for the fi
   assert.ok(html.includes("£2,000 limit · £50 excess"), "the plan line keeps its excess");
 });
 
+test("clear stage 3: the Taskbox film is hosted with the site and fetched only when the visitor plays it", async () => {
+  const html = await get("/work/taskbox");
+  const fig = html.match(/<figure class="cs-shot"><video[\s\S]*?<\/figure>/)?.[0] ?? "";
+  assert.match(fig, /<video controls playsinline preload="none" poster="\/v14\/img\/case\/taskbox\/v14-1400\.webp" width="1920" height="1080" aria-label="Video advert\. The launch film\.">/, "controls, no preloading, a poster");
+  assert.ok(fig.includes('<source src="/v14/media/taskbox-teamwork-1080.mp4" type="video/mp4">'), "the film is the site's own copy");
+  assert.doesNotMatch(html, /autoplay|taskbox-media\.vercel\.app/, "never plays by itself, nothing from the export's address");
+  assert.ok(fig.includes("<figcaption><b>Video advert.</b> The launch film.</figcaption>"), "the caption");
+  const head = await fetch(BASE + "/v14/media/taskbox-teamwork-1080.mp4", { method: "HEAD" });
+  assert.equal(head.status, 200);
+});
+
+test("clear stage 3: Govscape counts its functions but does not list them", async () => {
+  const html = await get("/work/govscape");
+  assert.ok(html.includes("58 functions sit inside the online portal, with 6 more in the Office 365 integration."), "the count");
+  assert.equal((html.match(/<ol class="tiles">[\s\S]*?<\/ol>/)?.[0].match(/<li>/g) || []).length, 11, "eleven numbered groups, as the export");
+  assert.doesNotMatch(html, /class="fn-list|data-functions/, "no named list of the 58 functions");
+});
+
+test("clear stage 3: Ghost Mode's next card is WarrantyOS with its period, in both currencies", async () => {
+  const html = await get("/work/ghost-mode");
+  assert.ok(html.includes('<span class="nc-h"><span class="gbp">£4.12m</span><span class="usd">$5.44m</span> revenue in 24 months. Eight people.</span>'), "£4.12m revenue in 24 months");
+  assert.ok(html.includes('<p class="fxn usd">WarrantyOS\'s revenue was earned in pounds. Shown here in dollars at $1.32 to £1.</p>'), "the dollar note");
+});
+
+test("clear stage 3: the next-case loop goes WarrantyOS, Taskbox, Govscape, WilboLaw, Thundernote, Ascra, Ghost Mode and back", async () => {
+  for (const [i, p] of LOOP.entries()) {
+    const html = await get(p);
+    const cards = [...html.matchAll(/<a class="nc rise" href="([^"]+)">/g)].map((m) => m[1]);
+    assert.deepEqual(cards, [LOOP[(i + 1) % LOOP.length]], `${p} leads to ${LOOP[(i + 1) % LOOP.length]}`);
+  }
+});
+
+test("clear stage 3: the earlier case-study look is gone", async () => {
+  for (const f of ["/v14/css/case-study-earlier.css"]) assert.equal((await fetch(BASE + f, { method: "HEAD" })).status, 404, `${f} removed`);
+  for (const p of LOOP) assert.doesNotMatch(await get(p), /motion\.css|cs-hero|class="lbl/, `${p}: nothing from the earlier look`);
+});
+
 test("clear stage 3: no page, and no file in the site, says WarrantyOS's figures are for the last 24 months", async () => {
   const pages = ["/", "/work", ...LOOP, "/method", "/one-percent", "/first-read", "/about", "/founders", "/contact", "/journal", "/privacy", "/terms"];
   for (const p of pages) assert.doesNotMatch(await get(p), /last 24 months/i, p);
@@ -118,7 +209,7 @@ test("clear stage 3: no page, and no file in the site, says WarrantyOS's figures
 });
 
 test("clear stage 3: the case studies tell a visitor's country to the page, so pounds show first in the UK", async () => {
-  for (const p of ["/work", "/work/warrantyos"]) {
+  for (const p of ["/work", ...LOOP]) {
     const res = await fetch(BASE + p, { headers: { "x-vercel-ip-country": "GB" } });
     assert.match(res.headers.get("set-cookie") ?? "", /bb_cc=GB/, p);
   }
