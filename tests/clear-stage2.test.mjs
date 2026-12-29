@@ -162,3 +162,31 @@ test("clear stage 2: /first-read banner, the card, both live question sets, Not 
   assert.ok(js.includes("fetch('/api/discovery'") && js.includes("form: 'first-read', email: email, journey: S.j, picks: S.picks"), "the read is sent only by email, to /api/discovery");
   closing(html, "/first-read", "Your team, superhuman.");
 });
+
+test("clear stage 2: /about photo banner, millions, beliefs, three quotes with James's photo, the move with its clocks, closing", async () => {
+  const html = await get("/about");
+  const bn = innerPage(html, "/about");
+  assert.match(bn, /^<section class="bn bn-in has-photo"/, "the banner with a photograph");
+  assert.match(bn, /<picture class="bn-photo"><img src="\/v14\/img\/ben-studio-wide-1400\.webp"[^>]*fetchpriority="high"/, "Ben in the studio, loaded first");
+  assert.doesNotMatch(bn, /bn-sq/, "no squares on the photo banner");
+  assert.ok(bn.includes(`<span class="bn-t1">Built in York. Now in Orange County.</span> <span class="bn-big"><span class="ln"><span>I'm Ben<i class="bn-stop"`), "the headline");
+  assert.ok(bn.includes('<p class="bn-note pen write">Since 2009<svg'), "the pen note");
+  assert.match(bn, /<button type="button" class="btn on-dark" data-bb-book><span>Grab a coffee<\/span>/, "Grab a coffee opens the booking window");
+  assert.ok(html.includes("for companies from ten people to ones turning over millions.") && !/billions/.test(html), "turning over millions");
+  for (const b of ["The people who ship make the best decisions.", "Your team is the asset. AI takes the grunt work.", "If the numbers don't work, I'll say so in week one."]) assert.ok(html.includes(b), `belief: ${b}`);
+  const tm = html.match(/<section class="sec sec2 ab-tm" id="testimonials"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.equal((tm.match(/<figure class="ab-q[ab]/g) || []).length, 3, "three quote cards");
+  assert.ok(tm.includes('src="/v14/img/john-120.webp"') && tm.includes('src="/v14/img/james-120.webp"') && !/>JB</.test(tm), "John and James with their photos");
+  assert.ok(tm.includes("Nick Wentworth-Stanley DL") && tm.includes('<span class="ab-av" aria-hidden="true">NW</span>'), "Nick with his initials");
+  const mv = html.match(/<section class="sec dark ab-mv" id="move"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.equal((mv.match(/data-tz="Europe\/London"/g) || []).length, 1, "the departed clock (York)");
+  assert.equal((mv.match(/data-tz="America\/Los_Angeles"/g) || []).length, 1, "the arrived clock (Orange County)");
+  assert.ok(mv.includes('<img class="fl-map" src="/v14/img/map-desktop.svg"') && mv.includes('<img class="fl-map" src="/v14/img/map-mobile.svg"'), "the two maps");
+  assert.equal((mv.match(/<div class="bbf-plane"/g) || []).length, 2, "the plane on both");
+  assert.ok(mv.includes("data-tzd") && mv.includes("most of the year"), "the time difference, worked out by the page");
+  assert.deepEqual([...mv.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ["Departure", "In the air", "Arrival"], "three steps");
+  assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/flight\.css\?v=/, "the flight's motion");
+  assert.doesNotMatch(html, /quotes\.css|motion\.css/, "the earlier quote and motion files are not loaded");
+  const close = closing(html, "/about", "Let's grab a coffee.");
+  assert.ok(close.includes('data-bb-book><span>Grab a coffee</span>') && close.includes('href="/first-read"><span>Take the first read</span>'), "the closing buttons");
+});
