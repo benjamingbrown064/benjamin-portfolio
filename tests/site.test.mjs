@@ -414,12 +414,13 @@ test("v14 stage 5: /work has seven cards in the design's order, each linking to 
   const logos = ["warrantyos-on-dark", "taskbox-on-dark", "govscape-on-dark", "wilbolaw-on-dark", "thundernote", "ascra-on-dark", "ghostmode-on-dark"];
   for (const [i, card] of cards.entries()) {
     const n = String(i + 1).padStart(2, "0");
-    assert.ok(card.includes(`${n} / 07<`) && card.includes(`<b class="sig">${n}</b> / 07<`), `card ${n} is numbered out of 07`);
+    assert.ok(card.includes(`<p class="eyb">${n} / 07 · `), `card ${n} is numbered out of 07, in a red-dot label`);
     const links = [...card.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(links, [LOOP[i]], `card ${n} links to ${LOOP[i]}`);
+    assert.deepEqual(links, [LOOP[i], LOOP[i]], `card ${n}: the photograph and the link both go to ${LOOP[i]}`);
+    assert.match(card, /<a class="pic" href="[^"]+" tabindex="-1" aria-hidden="true">/, `card ${n}: the photograph link is not a second stop for keyboards and screen readers`);
     assert.ok(card.includes(">Read the case study<"), `card ${n} says Read the case study`);
     assert.ok(card.includes(`src="/v14/img/logo-${logos[i]}.webp"`), `card ${n} shows the official colour logo`);
-    assert.equal(/<picture class="wk-ui"/.test(card), i < 5, `card ${n} ${i < 5 ? "has" : "has no"} app screen`);
+    assert.equal(/<img class="ui"/.test(card), i < 5, `card ${n} ${i < 5 ? "has" : "has no"} app screen`);
     const res = await fetch(BASE + LOOP[i], { redirect: "manual" });
     assert.equal(res.status, 200, `${LOOP[i]} is served`);
     assert.match(await res.text(), /<body class="v14 /, `${LOOP[i]} is in the v14 shell`);
@@ -515,7 +516,8 @@ test("v14 stage 7: WarrantyOS figures say they are for the last 24 months; the c
   assert.equal(estimate - cut, approve, "estimate less the labour cut is the approved sum");
   // the home page is checked by "v14 clear version: the home page's WarrantyOS figures are for the first 24 months"
   for (const path of ["/work", "/founders", "/work/ghost-mode"]) {
-    const html = await (await fetch(BASE + path)).text();
+    // pages in the clear version show the figure in both currencies: read it as a pounds visitor sees it
+    const html = (await (await fetch(BASE + path)).text()).replace(/<span class="usd">[^<]*<\/span>/g, "").replace(/<span class="gbp">([^<]*)<\/span>/g, "$1");
     assert.ok(!/£4\.12m revenue\. /.test(html), `${path}: £4.12m has its period`);
     assert.ok(html.includes("£4.12m revenue in 24 months"), `${path}: £4.12m in 24 months`);
   }
@@ -571,7 +573,7 @@ test("v14 clear version: the home page opts in to the new look; pages not yet co
   assert.ok(lic.includes("SIL Open Font License, Version 1.1") && lic.includes("Mansalva Project Authors"), "the licence names the font and the OFL");
   const css = await (await fetch(BASE + "/v14/css/clear.css")).text();
   assert.ok(css.includes("font-family:'Mansalva'") && css.includes("url('/v14/fonts/Mansalva.woff2')"), "Mansalva is self-hosted");
-  for (const path of ["/work", "/method", "/about", "/work/warrantyos", "/journal"]) {
+  for (const path of ["/work/warrantyos", "/work/taskbox", "/work/ascra", "/journal", "/privacy"]) {
     const html = await (await fetch(BASE + path)).text();
     assert.doesNotMatch(html, /<body class="[^"]*\bcv\b/, `${path} keeps the earlier look`);
     assert.doesNotMatch(html, /clear\.css/, `${path} does not load clear.css`);

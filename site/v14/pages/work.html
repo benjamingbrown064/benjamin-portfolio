@@ -1,68 +1,75 @@
-<!--page title="The work · Benjamin Brown®" description="Products I designed, built and run. 26 shipped since 2009, 20 handed over and running without me." css="motion,work-cards,work"-->
+<!--page title="The work · Benjamin Brown®" description="Products I designed, built and run. 26 shipped since 2009, 20 handed over and running without me." look="clear" css="work-cards,work"-->
 <main id="main">
 
-<!-- HERO -->
-<section class="dark whero" id="top">
-  <div class="wrap whero-in">
-    <div class="whero-a">
-      <span class="whero-k"><span class="sig">The work</span> / Selected work</span>
-      <h1 class="whero-h"><span class="bbm-rise"><span>The work<span class="stop">.</span></span></span></h1>
-      <p class="whero-p bbm-late">Products I designed, built and run. The same method, used on my own money.</p>
-    </div>
-    <ul class="wstats bbm-later" aria-label="In numbers">
-      <li><b>26</b><span>Products shipped</span></li>
-      <li><b>20</b><span>Handed over, running without me</span></li>
-      <li class="wstats-hi"><b>£182M</b><span>Revenue influenced</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- THE PRODUCTS: the seven cards are site/v14/partials/work-cards.html (work-cards.css), the same ones as the home page -->
-<section class="dark wlist" id="work" aria-labelledby="wlist-h">
-  <h2 class="sr" id="wlist-h">Seven products</h2>
-  <div class="wrap wks">
-    {{partial.work-cards}}
-  </div>
-</section>
-<div class="cut cut-up to-pg" aria-hidden="true"></div>
-
-<!-- 01 CLIENT WORK -->
-<section class="sec pg wclient" id="clients">
+<!-- BANNER: the inner pages' banner (.bn.bn-in in clear.css): small line, giant headline, pen note, the hundred squares -->
+<section class="bn bn-in" id="top" style="--k:3.958;--km:3.958" aria-label="Introduction">
+  <script>(function(s){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('pre');setTimeout(function(){s.classList.remove('pre');var n=s.querySelector('.bn-nb');if(n)n.classList.add('in')},5000)})(document.currentScript.parentElement)</script>
+  <div class="bn-sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="one"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div class="lbl inl"><span class="lbl-a"><i class="sq"></i><b>01</b> / Client work</span><span class="lbl-b">Operators I build for</span></div>
-    <h2 class="h2 wclient-h bbm-in">The same method, in other people's businesses<span class="stop">.</span></h2>
-    <div class="wq">
-      <figure class="wq-a bbm-in">
-        <div class="wq-big"><b>38%</b><span>Profit margins, up.</span></div>
-        <div class="wq-say">
+    <div class="bn-hl">
+      <h1 class="bn-h" aria-label="Designed, built and run. The work"><span class="bn-t1">Designed, built and run</span> <span class="bn-big"><span class="ln"><span>The work<i class="bn-stop" aria-hidden="true"></i></span></span></span></h1>
+      <div class="bn-nb">
+        <svg class="mark bn-ad" viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M42 6 C 26 6, 12 14, 7 38"/><path pathLength="1" d="M7 40 L1 29"/><path pathLength="1" d="M7 40 L15 30"/></svg>
+        <p class="bn-note pen write">My own money first<svg class="mark bn-au" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M4 90 C 34 96, 66 90, 76 66 C 86 42, 72 18, 40 14"/><path pathLength="1" d="M40 14 L52 4"/><path pathLength="1" d="M40 14 L50 26"/></svg></p>
+      </div>
+    </div>
+    <div class="bn-strip">
+      <p class="bn-say">Products I designed, built and run. The same method, used on my own money first. Twenty-six shipped. Twenty handed over, and running without me.</p>
+      <div class="bn-xs"><p class="bn-fig"><b data-count><span class="gbp">£182M</span><span class="usd">$240M</span></b><span>Combined revenue of the<br>businesses I've built for.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PRODUCTS: one a row (site/v14/partials/work-cards.html, work-cards.css) -->
+<section class="dark w-list" id="work" aria-label="Seven products">
+  <div class="wrap">
+    <div class="wkl">
+{{partial.work-cards}}
+    </div>
+    <p class="fxn usd">Earned in pounds. Shown here in dollars at $1.32 to £1.</p>
+  </div>
+</section>
+
+<!-- CLIENT WORK: what two clients say -->
+<section class="w-clients" id="clients">
+  <div class="wrap">
+    <div class="w-top"><div>
+      <p class="eyb">Client work · Operators I build for</p>
+      <h2 class="w-h rise">The same method, in other people's businesses<span class="stop">.</span></h2>
+    </div></div>
+    <div class="w-q">
+      <figure class="w-qa rise">
+        <div class="w-big"><b>38%</b><span>Profit margins, up.</span></div>
+        <div class="w-say">
           <blockquote>“Ben has worked with us for over eight years. The technology he has put in has changed the way we work, and our profit margins are up more than 38%.”</blockquote>
           <figcaption><img src="/v14/img/john-120.webp" srcset="/v14/img/john-120.webp 1x, /v14/img/john-240.webp 2x" width="120" height="120" alt="John Graeme" loading="lazy" decoding="async"><span><b>John Graeme</b><span>MD, Redline Specialist Cars</span></span></figcaption>
         </div>
       </figure>
-      <figure class="wq-b bbm-in">
+      <figure class="w-qb rise">
         <blockquote>“We had spent years trying to automate our processes. Ben built agentic workflows with the onboarding and training our team needed to run them. It has transformed the way we work.”</blockquote>
         <figcaption><img src="/v14/img/james-120.webp" srcset="/v14/img/james-120.webp 1x, /v14/img/james-240.webp 2x" width="120" height="120" alt="James Briers" loading="lazy" decoding="async"><span><b>James Briers</b><span>MD, Intelligent DS</span></span></figcaption>
       </figure>
     </div>
   </div>
 </section>
-<div class="cut cut-down to-black" aria-hidden="true"></div>
 
 </main>
 
 <!--closing-->
-<section class="next" id="ask" aria-labelledby="next-h">
-  <div class="lbl inl"><span class="lbl-a"><b class="sig">02</b> / The next step</span><span class="lbl-b">Five minutes</span></div>
-  <div class="next-in">
-    <h2 class="h2 next-h bbm-in" id="next-h">What is 1% worth<br class="br-d"> to your business<span class="stop">?</span></h2>
-    <div class="next-say">
-      <p class="lede">Five minutes with your own numbers. Every request gets a reply within one working day, from a person.</p>
-      <div class="btns">
+<div class="cl" id="ask">
+  <p class="eyb">The next step · Five minutes</p>
+  <div class="cl-main">
+    <div>
+      <h2 class="cl-h rise">What is 1% worth<br>to your business<span class="stop">?</span></h2>
+      <p class="pen write rise">One percent at a time<svg class="mark" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M4 90 C 34 96, 66 90, 76 66 C 86 42, 72 18, 40 14"/><path pathLength="1" d="M40 14 L52 4"/><path pathLength="1" d="M40 14 L50 26"/></svg></p>
+    </div>
+    <div class="cl-side">
+      <p>Five minutes with your own numbers. Every request gets a reply within one working day, from a person.</p>
+      <div class="cl-acts">
         <a class="btn on-dark" href="/one-percent"><span>See what 1% is worth</span><span class="arr" aria-hidden="true">→</span></a>
-        <button type="button" class="btn sec on-dark" data-bb-book><span>Let's grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
+        <button type="button" class="btn sec on-dark" data-bb-book><span>Grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
       </div>
-      <button type="button" class="next-ask" data-bb-chat>Not sure yet? <u>Ask Harvey</u> →</button>
     </div>
   </div>
-</section>
+</div>
 <!--/closing-->

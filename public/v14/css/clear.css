@@ -40,6 +40,9 @@ body.cv{--pg:#FFFFFF;--sec2:#F5F5F7;--pnl:#F5F5F7;--card:#FFFFFF;--pnl2:#E8E8ED;
 .sh .eyb{grid-column:1/-1;margin-bottom:-4px}
 @media (max-width:860px){.sh{grid-template-columns:1fr}}
 
+/* the note under figures earned in pounds when dollars show (class "fxn usd") */
+.fxn{margin-top:24px;font-size:13.5px;color:var(--mute)}
+
 /* ---------- a text link with an arrow ---------- */
 .link{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:500;text-decoration:none;color:var(--ink)}
 .link .ic{width:14px;height:14px;transition:transform .2s}

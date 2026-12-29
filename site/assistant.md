@@ -10,7 +10,7 @@ His proposition: make a team superhuman by pairing the people a business already
 
 ## Products shown on the site
 
-- WarrantyOS: a vehicle warranty platform that lets a dealership run its own warranty programme. Live. Case study at /work/warrantyos. Its revenue (£4.12m), gross profit (£1.74m), claims handled (3.1k) and revenue per person (£515k) are for the last 24 months; always give that period with them.
+- WarrantyOS: a vehicle warranty platform that lets a dealership run its own warranty programme. Live. Case study at /work/warrantyos. Its revenue (£4.12m), gross profit (£1.74m), claims handled (3.1k) and revenue per person (£515k) are for the first 24 months; always give that period with them.
 - Taskbox: an AI-native operating system for small teams; crews answer on WhatsApp, a link or a simple app and every job becomes a record. Beta. Case study at /work/taskbox.
 - Govscape: governance, risk and compliance for consultancies and their clients. Live. Case study at /work/govscape.
 - WilboLaw: QME report review for California workers' comp defence: reads the whole file, flags issues with the page, drafts the letter; a lawyer approves everything. Live. Case study at /work/wilbolaw.

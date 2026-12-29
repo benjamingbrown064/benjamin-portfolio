@@ -1,0 +1,63 @@
+// The clear version (Ben's export of 29 Dec 2026), stage 2: the seven inner pages. Run with `npm test` against a running
+// copy of the site (BASE_URL, default http://localhost:3000). Read-only: nothing here sends a form.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+const get = async (path) => (await fetch(BASE + path)).text();
+// The page as a pounds visitor reads it: the dollar copies dropped, the pound ones unwrapped.
+const inPounds = (html) => html.replace(/<span class="usd">[^<]*<\/span>/g, "").replace(/<i class="usd">\$<\/i>/g, "").replace(/<span class="gbp">([^<]*)<\/span>/g, "$1").replace(/<i class="gbp">£<\/i>/g, "£");
+// Words as read: tags out, a line break is a space.
+const text = (html) => html.replace(/<br>/g, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const banner = (html) => html.match(/<section class="bn bn-in[^"]*"[\s\S]*?<\/section>/)?.[0] ?? "";
+// Shared by every inner page: opted in, the inner banner with its hundred squares (one red), no numbered labels, no slants.
+function innerPage(html, path) {
+  assert.match(html, /<body class="v14 [^"]*\bcv\b/, `${path} is in the clear version`);
+  assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/clear\.css\?v=[^"]+">/, `${path} loads clear.css`);
+  const bn = banner(html);
+  assert.ok(bn, `${path} has the inner banner`);
+  assert.match(bn, /matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\)return;s\.classList\.add\('pre'\)/, `${path}: the opening is skipped under reduced motion`);
+  const main = html.match(/<main id="main">[\s\S]*?<\/main>/)?.[0] ?? "";
+  assert.doesNotMatch(main, /<b(?: class="sig")?>\d\d<\/b> \//, `${path}: no numbered labels`);
+  assert.doesNotMatch(html, /class="cut /, `${path}: no slanted section edges`);
+  assert.doesNotMatch(html, /\bbbm-[a-z]+/, `${path}: none of the earlier motion classes`);
+  return bn;
+}
+function squares(bn, path) {
+  const sq = bn.match(/<div class="bn-sq" aria-hidden="true">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  assert.equal((sq.match(/<i[ >]/g) || []).length, 100, `${path}: a hundred squares`);
+  assert.equal((sq.match(/<i class="one">/g) || []).length, 1, `${path}: one of them red`);
+}
+function closing(html, path, headline) {
+  const close = html.match(/<div class="cl" id="ask">[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.ok(close, `${path}: the closing block`);
+  const h = close.match(/<h2 class="cl-h[^"]*">([\s\S]*?)<\/h2>/)?.[1] ?? "";
+  assert.equal(text(inPounds(h)), headline, `${path}: the closing headline "${headline}"`);
+  assert.match(close, /<p class="pen write rise">[^<]+<svg class="mark"/, `${path}: the closing pen note`);
+  return close;
+}
+
+test("clear stage 2: /work banner, seven cards, client quotes with James's photo, closing", async () => {
+  const html = await get("/work");
+  const bn = innerPage(html, "/work");
+  squares(bn, "/work");
+  assert.ok(bn.includes('<h1 class="bn-h" aria-label="Designed, built and run. The work"><span class="bn-t1">Designed, built and run</span> <span class="bn-big"><span class="ln"><span>The work<i class="bn-stop" aria-hidden="true"></i></span></span></span></h1>'), "the headline");
+  assert.ok(bn.includes('<p class="bn-note pen write">My own money first<svg class="mark bn-au"'), "the pen note");
+  assert.ok(bn.includes(`<b data-count><span class="gbp">£182M</span><span class="usd">$240M</span></b><span>Combined revenue of the<br>businesses I've built for.</span>`), "£182M, in both currencies");
+  const cards = html.match(/<article class="wk[ "][\s\S]*?<\/article>/g) || [];
+  assert.equal(cards.length, 7, "seven cards");
+  const wos = inPounds(cards[0]);
+  assert.ok(wos.includes("<h2>£4.12m revenue in 24 months. Eight people.</h2>"), "the WarrantyOS heading keeps its period");
+  assert.ok(wos.includes("Revenue per person,<br>first 24 months"), "its figure is for the first 24 months");
+  assert.doesNotMatch(html, /last 24 months/, "never the last 24 months");
+  assert.ok(cards[0].includes('<span class="gbp">£4.12m</span><span class="usd">$5.44m</span>') && cards[0].includes('<span class="gbp">£515k</span><span class="usd">$680k</span>'), "WarrantyOS figures in both currencies");
+  assert.ok(html.includes('<p class="fxn usd">Earned in pounds. Shown here in dollars at $1.32 to £1.</p>'), "the rate is stated in dollars");
+  const clients = html.match(/<section class="w-clients" id="clients">[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(clients.includes('<p class="eyb">Client work · Operators I build for</p>'), "red-dot label");
+  assert.ok(clients.includes('src="/v14/img/james-120.webp"') && !/>JB</.test(clients), "James Briers with his photo");
+  const close = closing(html, "/work", "What is 1% worth to your business?");
+  assert.ok(close.includes('<a class="btn on-dark" href="/one-percent"><span>See what 1% is worth</span>'), "to the calculator");
+  assert.ok(close.includes('<button type="button" class="btn sec on-dark" data-bb-book><span>Grab a coffee</span>'), "Grab a coffee opens the booking window");
+  const css = await get("/v14/css/work-cards.css");
+  assert.doesNotMatch(css, /invert\(/, "the colour logos are not inverted");
+});

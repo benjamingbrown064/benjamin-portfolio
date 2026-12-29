@@ -65,19 +65,14 @@ PORTRAITS = {
     "james": ("../james-briers/james-briers-original.jpg", (402, 88, 440), [120, 240], 80),
 }
 
-# The app screens on the work page's cards (cut-outs, so they keep their transparency). ui-<name>-d is the desktop
-# picture, ui-<name>-m the phone's (a different crop). name in the export -> (name on the site, widths)
+# The app screens on the work page's cards (cut-outs, so they keep their transparency). The work page and the home page
+# panels use the desktop cut-outs at every width (the export has no phone crop any more). name in the export -> (name on the site, widths)
 SCREENS = {
     "ui-wos-d.png": ("ui-wos-d", [490, 980]),
     "ui-taskbox-d.png": ("ui-taskbox-d", [300, 600]),
     "ui-gov-d.png": ("ui-gov-d", [480, 960]),
     "ui-wl-d.png": ("ui-wl-d", [520, 1040]),
     "ui-thundernote-d.png": ("ui-thundernote-d", [310, 620]),
-    "ui-wos-m.png": ("ui-wos-m", [500]),
-    "ui-taskbox-m.png": ("ui-taskbox-m", [500]),
-    "ui-gov-m.png": ("ui-gov-m", [520]),
-    "ui-wl-m.png": ("ui-wl-m", [600]),
-    "ui-thundernote-m.png": ("ui-thundernote-m", [440]),
 }
 
 # Case studies. The widths for each kind of picture (about once and twice the width it is shown at):
