@@ -190,3 +190,23 @@ test("clear stage 2: /about photo banner, millions, beliefs, three quotes with J
   const close = closing(html, "/about", "Let's grab a coffee.");
   assert.ok(close.includes('data-bb-book><span>Grab a coffee</span>') && close.includes('href="/first-read"><span>Take the first read</span>'), "the closing buttons");
 });
+
+test("clear stage 2: /founders photo banner, two ways with prices in both currencies and the £/$ switch, six products, closing", async () => {
+  const html = await get("/founders");
+  const bn = innerPage(html, "/founders");
+  assert.match(bn, /^<section class="bn bn-in has-photo"/, "the banner with a photograph");
+  assert.ok(bn.includes('<span class="bn-t1">Building a product</span> <span class="bn-big"><span class="ln"><span>from scratch<i class="bn-q" aria-hidden="true">?</i>'), "the headline");
+  assert.ok(bn.includes('<p class="bn-note pen write">Twenty-six shipped<svg'), "the pen note");
+  const ways = html.match(/<section class="sec sec2 fd-ways" id="pricing"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(ways, /data-cur-set="gbp"[^>]*>£ GBP<\/button><button type="button" data-cur-set="usd"[^>]*>\$ USD/, "the £/$ switch");
+  assert.ok(ways.includes('<b><span class="gbp">£18,000</span><span class="usd">$23,800</span></b>'), "Project from £18,000 / $23,800");
+  assert.ok(ways.includes('<b><span class="gbp">£9,500</span><span class="usd">$12,500</span></b>'), "Subscription from £9,500 / $12,500 a month");
+  assert.deepEqual([...ways.matchAll(/<h3 id="[^"]+">([^<]+)<\/h3>/g)].map((m) => m[1]), ["Project", "Subscription"], "the two plans");
+  assert.equal((ways.match(/data-bb-book><span>Grab a coffee<\/span>/g) || []).length, 2, "each plan's Grab a coffee opens the booking window");
+  const proof = html.match(/<section class="sec dark fd-proof" id="proof"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.equal((proof.match(/<li class="rise"><img src="\/v14\/img\/logo-/g) || []).length, 6, "six products with their logos");
+  assert.ok(inPounds(proof).includes("<p>£4.12m revenue in 24 months. Eight people.</p>"), "WarrantyOS keeps its period");
+  assert.ok(proof.includes('<span class="gbp">£4.12m</span><span class="usd">$5.44m</span>') && proof.includes('<p class="fxn usd">'), "and shows dollars to dollar visitors, with the rate");
+  const close = closing(html, "/founders", "Tell me what you're building.");
+  assert.ok(close.includes('href="/work"><span>See the work</span>'), "See the work");
+});

@@ -470,7 +470,8 @@ test("v14 stage 6: Govscape and WilboLaw have a Visit button that opens their si
 
 test("v14 stage 5: /founders shows the six official colour logos, not inverted", async () => {
   const html = await (await fetch(BASE + "/founders")).text();
-  const logos = [...html.matchAll(/<li class="prod[^"]*">\s*<img src="\/v14\/img\/(logo-[a-z]+-on-dark)\.webp"/g)].map((m) => m[1]);
+  const prods = html.match(/<ul class="fd-prods">[\s\S]*?<\/ul>/)?.[0] ?? "";
+  const logos = [...prods.matchAll(/<li[^>]*>\s*<img src="\/v14\/img\/(logo-[a-z]+-on-dark)\.webp"/g)].map((m) => m[1]);
   assert.deepEqual(logos, ["warrantyos", "taskbox", "govscape", "wilbolaw", "ascra", "ghostmode"].map((n) => `logo-${n}-on-dark`));
   const css = await (await fetch(BASE + "/v14/css/founders.css")).text();
   assert.doesNotMatch(css, /invert\(/, "no invert filter");
