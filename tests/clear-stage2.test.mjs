@@ -210,3 +210,30 @@ test("clear stage 2: /founders photo banner, two ways with prices in both curren
   const close = closing(html, "/founders", "Tell me what you're building.");
   assert.ok(close.includes('href="/work"><span>See the work</span>'), "See the work");
 });
+
+test("clear stage 2: /contact banner, the side column, the live form (six types, budget, files, review, real reference), closing", async () => {
+  const html = await get("/contact");
+  const bn = innerPage(html, "/contact");
+  squares(bn, "/contact");
+  assert.ok(bn.includes(`<span class="bn-t1">Let's talk</span> <span class="bn-big"><span class="ln"><span>Start here<i class="bn-stop"`), "the headline");
+  assert.ok(bn.includes('<p class="bn-note pen write">A reply within one working day<svg'), "the pen note");
+  const side = html.match(/<aside class="c-side rise"[\s\S]*?<\/aside>/)?.[0] ?? "";
+  for (const [dt, dd] of [["Reply", "Within one working day"], ["Hours", "Mon to Fri, UK and Pacific time"], ["Phone", "+1 (949) 867-0232"]]) assert.ok(side.includes(`<dt>${dt}</dt>`) && side.includes(dd), `side: ${dt}`);
+  assert.match(side, /<button type="button" class="link" data-bb-book>Grab a coffee/, "Rather talk it through? opens the booking window");
+  const form = html.match(/<form class="cpanel"[\s\S]*?<\/form>/)?.[0] ?? "";
+  assert.match(form, /action="\/api\/requests" method="post"/, "the form sends to /api/requests");
+  assert.deepEqual([...form.matchAll(/data-route-pick="([a-z]+)"/g)].map((m) => m[1]), ["project", "discovery", "files", "bug", "support", "assets"], "six request types, Discovery second");
+  assert.equal((form.match(/<kbd class="ctile-n" aria-hidden="true">[1-6]<\/kbd>/g) || []).length, 6, "keys 1 to 6");
+  const budget = form.slice(form.indexOf('data-q="budget"'), form.indexOf('data-q="when"'));
+  assert.equal((budget.match(/class="crow" data-opt-gbp=/g) || []).length, 5, "the budget question, five bands");
+  assert.ok(budget.includes('<span class="only-disc">For the work the discovery leads to'), "asked on Discovery too");
+  assert.match(form, /<input class="sr" type="file" id="c-files" multiple accept="[^"]+">/, "file upload");
+  assert.ok(form.includes("Up to 5 files, 25 MB each") && form.includes('data-file-err="max"') && form.includes('data-file-err="size"') && form.includes('data-file-err="type"'), "the file limits and their messages");
+  assert.ok(form.includes('<div class="cq" data-q="review" hidden>') && (form.match(/class="cedit"/g) || []).length >= 9, "review with an edit on every answer");
+  assert.ok(form.includes('<span class="cdone-ref" data-ref-line hidden>Reference <b data-ref></b></span>') && !/BB-1206/.test(html), "the reference the server returns, not a fixed one");
+  assert.match(form, /<span class="ctop-n" data-steps hidden>/, "the step count (not data-count, which clear.js counts up)");
+  const js = await get("/v14/js/contact.js");
+  assert.ok(js.includes("count = $('[data-steps]', panel)") && js.includes("window.fetch('/api/requests'"), "the script finds the count and sends");
+  const close = closing(html, "/contact", "Or grab a coffee.");
+  assert.ok(close.includes('data-bb-book><span>Grab a coffee</span>'), "Grab a coffee opens the booking window");
+});
