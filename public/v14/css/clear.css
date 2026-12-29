@@ -150,6 +150,9 @@ body.cv{--pg:#FFFFFF;--sec2:#F5F5F7;--pnl:#F5F5F7;--card:#FFFFFF;--pnl2:#E8E8ED;
 .cv main>.sec{position:relative;padding:clamp(80px,10.5vw,160px) 0;background:var(--pg)}
 .cv main>.sec.sec2{background:var(--sec2);--pnl:var(--card)}
 .cv main>.sec.dark{background:#000;--pg:#000;--sec2:#161618;--pnl:#161618;--pnl2:#2C2C2E;--card:#1D1D1F;--ink:#F5F5F7;--mute:#A1A1A6;--line:#2C2C2E;color:#F5F5F7}
+/* a section head inside an inner-page section: the export spaces it a little differently from the home page */
+.cv main>.sec .sh{margin-bottom:clamp(40px,5vw,72px)}
+.cv main>.sec .sh .eyb{margin-bottom:4px}
 /* an Anton headline outside .sh */
 .cv .ah{font-family:var(--bb-display);font-weight:400!important;line-height:.98!important;letter-spacing:.005em!important;text-transform:uppercase}
 /* a button that reads as text: Back, Skip, Previous area */

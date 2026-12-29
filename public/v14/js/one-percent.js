@@ -6,7 +6,8 @@
       Prices up 1% adds 1% of revenue; costs down 1% adds 1% of costs (revenue × (1 − margin)).
       A year of monthly gains: the headline adds 1% of revenue twelve times (12%). Price rises compound on each other
       (1.01^12 − 1 of revenue); cost cuts come off a shrinking bill (1 − 0.99^12 of costs).
-   2. Keep the numbers: "Email me this" opens a small form that posts the sum as set to /api/calc-email.
+   2. Keep the numbers: the email form posts the sum as set to /api/calc-email (its words for each state are in the page;
+      data-state on the form picks the one shown).
    Nothing here moves by itself, so reduced motion needs no special case. */
 (function () {
   'use strict';
@@ -52,7 +53,11 @@
     put('priceUp', pct(priceAdd / E * 100));
     put('priceValue', short(priceAdd * v.x));
     put('costShare', (100 - v.m) + '%');
-    for (var k in inputs) inputs[k].setAttribute('aria-valuetext', $('[data-o="' + k + '"]').textContent.trim());
+    // what a screen reader says for each slider: the value as shown, with only the visitor's currency sign
+    var sign = document.documentElement.getAttribute('data-cur') === 'gbp' ? '£' : '$';
+    inputs.turnover.setAttribute('aria-valuetext', sign + v.t + 'm');
+    inputs.margin.setAttribute('aria-valuetext', v.m + '%');
+    inputs.multiple.setAttribute('aria-valuetext', (v.x % 1 ? v.x.toFixed(1) : v.x) + ' times');
   }
   Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener('input', update); });
   $$('[data-mode-set]', sec).forEach(function (b) {
@@ -64,15 +69,14 @@
     });
   });
   update();
+  // the £/$ switch (site.js) changes <html data-cur>: say the new sign on the sliders too
+  if (window.MutationObserver) new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['data-cur'] });
 
   /* ---------- 2. keep the numbers ---------- */
-  var open = $('.op-mail-open'), form = $('#op-mail');
-  if (!open || !form) return;
+  var form = $('#op-mail');
+  if (!form) return;
   var field = $('#one-mail', form), go = $('.op-mail-go', form), errText = $('[data-err]', form), errPlain = errText.textContent;
   function state(s) { form.setAttribute('data-state', s); }
-  open.addEventListener('click', function () {
-    form.hidden = false; open.setAttribute('aria-expanded', 'true'); field.focus();
-  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = field.value.trim();

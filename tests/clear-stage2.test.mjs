@@ -97,3 +97,32 @@ test("clear stage 2: /method banner, the route, ten areas, the scorecard (one op
   const close = closing(html, "/method", "Ten areas. A few minutes.");
   assert.ok(close.includes('href="/first-read"><span>Take the first read</span>') && close.includes('href="/one-percent"><span>See what 1% is worth</span>'), "the closing buttons");
 });
+
+test("clear stage 2: /one-percent banner, three sliders, the £/$ and mode switches, the live email form, closing", async () => {
+  const html = await get("/one-percent");
+  const bn = innerPage(html, "/one-percent");
+  squares(bn, "/one-percent");
+  assert.ok(bn.includes('<span class="bn-t1">What is</span> <span class="bn-big"><span class="ln"><span>1% worth<i class="bn-q" aria-hidden="true">?</i>'), "the headline, ending in a red question mark");
+  assert.ok(bn.includes('<p class="bn-note pen write">Your own numbers<svg'), "the pen note");
+  const sum = html.match(/<section class="sec sec2 op-sum" id="sum" data-mode="one">[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.ok(sum, "the calculator section, starting on one 1%");
+  for (const [id, min, max, step, value] of [["one-t", 1, 100, 1, 10], ["one-m", 2, 30, 1, 10], ["one-x", 2, 15, 0.5, 5]])
+    assert.ok(sum.includes(`<input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">`), `slider ${id}`);
+  assert.match(sum, /<div class="seg" role="group" aria-label="Currency"><button type="button" data-cur-set="gbp"[^>]*>£ GBP<\/button><button type="button" data-cur-set="usd"[^>]*>\$ USD<\/button><\/div>/, "the £/$ switch");
+  assert.match(sum, /<button type="button" data-mode-set="one" aria-pressed="true">One 1%<\/button><button type="button" data-mode-set="year" aria-pressed="false">1% a month, for a year<\/button>/, "the one 1% / a year switch");
+  // every figure is in the page, in both currencies, at the starting values
+  assert.ok(sum.includes('<p class="add" data-o="added"><i class="gbp">£</i><i class="usd">$</i><span>100,000</span></p>'), "the result, both signs");
+  for (const k of ["ebitda", "valuation", "value", "newValue", "costAdd", "costValue", "priceAdd", "priceValue"])
+    assert.match(sum, new RegExp(`data-o="${k}"><i class="gbp">£</i><i class="usd">\\$</i><span>`), `${k} carries both signs`);
+  assert.ok(sum.includes("Few businesses manage twelve in a row. This is the ceiling, not the plan."), "the ceiling note for a year");
+  assert.ok(sum.includes("Costs are only <b data-o=\"costShare\"><span>90%</span></b> of revenue"), "the live note on why costs add less");
+  const form = html.match(/<form class="op-mail" id="op-mail"[\s\S]*?<\/form>/)?.[0] ?? "";
+  assert.ok(form && !/action=|mailto:[^"]*\?subject/.test(form.split("st-err")[0]), "the email form sends with the page's script, not a mail app");
+  assert.match(form, /<input id="one-mail" name="email" type="email"[^>]*required>/, "the email field");
+  for (const s of ["st-bad", "st-busy", "st-ok", "st-err"]) assert.ok(form.includes(`class="${s}"`), `the ${s} line`);
+  const js = await get("/v14/js/one-percent.js");
+  assert.ok(js.includes("fetch('/api/calc-email'") && js.includes("revenue: v.t * 1e6, margin: v.m, multiple: v.x"), "posts the sum to /api/calc-email");
+  assert.match(html, /<button type="button" class="op-harvey" data-bb-chat>Harvey<\/button>/, "Harvey opens from the email section");
+  const close = closing(html, "/one-percent", "That's the size of it. Now find where it is.");
+  assert.ok(close.includes('href="/contact?route=discovery"><span>Book discovery</span>'), "Book discovery opens the contact form on Discovery");
+});
