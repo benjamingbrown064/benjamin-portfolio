@@ -90,8 +90,9 @@
 .cv .rail:focus-visible{outline:2px solid var(--bb-signal);outline-offset:4px}
 .cv .rail.drag{cursor:grabbing;user-select:none}
 .cv .rail.drag *{pointer-events:none}
-.cv .rail-i{flex:none;margin:0;width:min(100%,max(300px,calc(440px * var(--r))));display:flex;flex-direction:column;gap:8px}
-.cv .rail-i img{width:min(100%,calc(440px * var(--r)));height:min(440px,118vw);border-radius:18px;object-fit:cover;object-position:50% 0;background:var(--pnl);-webkit-user-drag:none}
+/* a picture is 440px high, or 780px wide at most (then lower, keeping its shape); its card is at least 300px wide */
+.cv .rail-i{--w:min(calc(440px * var(--r)),780px);flex:none;margin:0;width:min(100%,max(300px,var(--w)));display:flex;flex-direction:column;gap:8px}
+.cv .rail-i img{width:min(100%,var(--w));height:min(440px,calc(780px / var(--r)),118vw);border-radius:18px;object-fit:cover;object-position:50% 0;background:var(--pnl);-webkit-user-drag:none}
 .cv .rail-i figcaption{margin-top:6px;display:flex;flex-direction:column;gap:6px;color:inherit}
 .cv .rail-k{font-size:12px;font-weight:600;line-height:1.6;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .cv .rail-t{font-size:17px;font-weight:600;line-height:1.3;color:var(--ink)}
@@ -297,7 +298,8 @@
   .cv .cs-stats[data-n="6"],.cv .cs-stats[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cv .cs-stats[data-n="2"],.cv .stp,.cv .stp[data-n="6"],.cv .tl,.cv .ma-g,.cv .duo,.cv .parts,.cv .ints,.cv .trust{grid-template-columns:1fr}
   .cv .parts .parts-hi{grid-column:auto}
-  .cv .ma-top,.cv .tiles-k{flex-direction:column;align-items:flex-start;gap:6px}
+  .cv .ma-top,.cv .tiles-k{flex-direction:column;align-items:flex-start}
+  .cv .tiles-k{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){.cv .nc img{transition:none}}
 /* the kept Visit button (not in the export) goes under "See how it works", so the sentence keeps the export's width */
