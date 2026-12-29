@@ -61,3 +61,39 @@ test("clear stage 2: /work banner, seven cards, client quotes with James's photo
   const css = await get("/v14/css/work-cards.css");
   assert.doesNotMatch(css, /invert\(/, "the colour logos are not inverted");
 });
+
+test("clear stage 2: /method banner, the route, ten areas, the scorecard (one open, no sort), £/$ example, no What it costs", async () => {
+  const html = await get("/method");
+  const bn = innerPage(html, "/method");
+  squares(bn, "/method");
+  assert.ok(bn.includes('<span class="bn-t1">Ten questions.</span> <span class="bn-big"><span class="ln"><span>Asked in order<i class="bn-stop"'), "the headline");
+  assert.ok(bn.includes('<p class="bn-note pen write">One area at a time<svg'), "the pen note");
+  assert.match(bn, /<a class="btn on-dark" href="\/first-read"><span>Take the first read<\/span>/, "the banner's button");
+  assert.doesNotMatch(html, /What it costs|m-cost/, "What it costs is removed");
+  assert.ok(html.includes('<p class="eyb">The route · Four stages, seventy-two skills</p>'), "the route's label");
+  const cards = html.match(/<article class="m-card rise"[\s\S]*?<\/article>/g) || [];
+  assert.equal(cards.length, 10, "ten areas");
+  let skills = 0;
+  for (const [i, c] of cards.entries()) {
+    const chips = (c.match(/<li>/g) || []).length;
+    const n = Number(c.match(/<p class="m-card-big">(\d+)<span> skills<\/span>/)?.[1]);
+    assert.equal(n, chips, `area ${i + 1}: the skill count is its chips`);
+    assert.ok(c.includes("<span>Number tracked</span>"), `area ${i + 1}: number tracked`);
+    skills += n;
+  }
+  assert.equal(skills, 72, "seventy-two skills");
+  const box = html.match(/<div class="scd rise" data-scd>[\s\S]*?\n {4}<\/div>\n/)?.[0] ?? "";
+  const rows = box.match(/<button type="button" aria-label="[^"]+" class="r[ "][^>]*>/g) || [];
+  assert.equal(rows.length, 10, "ten scorecard rows, each a button");
+  assert.equal(rows.filter((r) => r.includes('aria-expanded="true"')).length, 1, "one open at first");
+  assert.ok(rows[8].includes('aria-expanded="true"') && rows[8].includes("Customer support"), "Customer support is the open one");
+  assert.equal((box.match(/<div class="det" id="sd-\d\d"/g) || []).length, 10, "every area's detail is in the HTML");
+  assert.equal((box.match(/<div class="det" id="sd-\d\d" hidden>/g) || []).length, 9, "nine hidden");
+  assert.ok(box.includes('<p class="here pen write" aria-hidden="true">The work starts here'), "the pen note on the row the work starts at");
+  assert.doesNotMatch(html, /data-sort|Sort by/, "no sort control, as the export");
+  assert.ok(html.includes('If a 1% lift is worth <span class="sig"><span class="gbp">£8,000</span><span class="usd">$10,000</span></span> to you and the work costs <span class="sig"><span class="gbp">£12,000</span><span class="usd">$15,000</span></span>'), "the example in pounds and dollars");
+  assert.match(html, /<script src="\/v14\/js\/method\.js\?v=[^"]+"/, "the page's script");
+  assert.doesNotMatch(html, /scorecard\.(css|js)|device\.css/, "the earlier scorecard and device files are gone");
+  const close = closing(html, "/method", "Ten areas. A few minutes.");
+  assert.ok(close.includes('href="/first-read"><span>Take the first read</span>') && close.includes('href="/one-percent"><span>See what 1% is worth</span>'), "the closing buttons");
+});

@@ -210,10 +210,6 @@
 
 /* ---------- what is 1% worth ---------- */
 .h-worth{background:var(--sec2);padding:clamp(88px,11vw,168px) 0 clamp(72px,8vw,120px)}
-.wb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
-.panel{background:var(--card);border-radius:24px;padding:clamp(28px,3.8vw,56px);display:flex;flex-direction:column}
-.small{font-size:14px;line-height:1.55;color:var(--mute);margin-top:26px}
-.small a{color:var(--ink);font-weight:500}
 .wg{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:6px;width:100%}
 .wg span{position:relative;aspect-ratio:1;border-radius:3px;background:var(--line);transition:background .3s}
 .wg span.p{background:var(--ink)}
@@ -231,14 +227,6 @@
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
 .ctop .lab{font-size:13px;font-weight:500;color:var(--mute);display:flex;align-items:center;gap:8px}
 .ctop .lab::before{content:"";width:6px;height:6px;border-radius:1px;background:var(--bb-signal)}
-.cv .seg{border-radius:8px}
-.seg button:focus-visible{outline:2px solid var(--bb-signal);outline-offset:2px}
-.fld{margin-top:30px}
-.fl{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.fl label{font-size:15px;font-weight:600;letter-spacing:-.015em}
-.fl label small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:2px}
-.fl output{font:400 30px/1 var(--bb-display);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fl output i{font-style:normal}
 .slwrap{position:relative;padding-top:56px;transition:padding-top .45s cubic-bezier(.2,.7,.2,1)}
 .slwrap.shut{padding-top:0}
 .try{color:var(--bb-signal);position:absolute;top:0;left:var(--x,50%);width:0;height:56px;pointer-events:none;transition:opacity .3s}
@@ -247,24 +235,8 @@
 .try .pen{position:absolute;left:50px;top:6px;font-size:21px;white-space:nowrap;transform:rotate(-3deg);margin:0}
 .try.flip .mark{left:auto;right:4px;transform:scaleX(-1)}
 @media (max-width:600px){.try .pen{font-size:17px;top:8px}}
-.calc input[type=range]{width:100%;height:44px;background:none;-webkit-appearance:none;appearance:none;margin:0;cursor:pointer;outline:none}
-.calc input[type=range]:focus-visible{outline:2px solid var(--bb-signal);outline-offset:3px;border-radius:6px}
-.calc input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
-.calc input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
-.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:6px;background:var(--bb-signal);margin-top:-10px;border:3px solid var(--card);box-shadow:0 1px 6px rgb(0 0 0/.25)}
-.calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:6px;background:var(--bb-signal);border:3px solid var(--card)}
-.out{margin-top:36px;border-radius:18px;background:#000;color:#F5F5F7;padding:clamp(24px,3vw,44px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
-.out .ol{font-size:13.5px;font-weight:500;color:#A1A1A6}
-.out .add{margin-top:16px;font:400 clamp(52px,5.2vw,74px)/.92 var(--bb-display);font-variant-numeric:tabular-nums;letter-spacing:.005em}
-.out .add i,.out dd i{font-style:normal}
-.out .os{margin-top:12px;font-size:15px;color:#A1A1A6}
-.out dl{margin:30px 0 0;padding-top:10px;border-top:1px solid rgb(255 255 255/.16)}
-.out dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0 0}
-.out dt{font-size:15px;color:#A1A1A6}
-.out dd{flex:none;margin:0;font-size:21px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.out dd.up{color:var(--bb-signal)}
-@media (max-width:860px){.wb{grid-template-columns:1fr}.wg{max-width:300px;gap:4px}}
-@media (max-width:600px){.out .add{font-size:46px}.wg .ring{width:280%;margin:-140% 0 0 -140%}}
+@media (max-width:860px){.wg{max-width:300px;gap:4px}}
+@media (max-width:600px){.wg .ring{width:280%;margin:-140% 0 0 -140%}}
 
 /* ---------- start small ---------- */
 .h-prices{background:var(--sec2);padding:0 0 clamp(88px,11vw,168px)}

@@ -146,6 +146,94 @@ body.cv{--pg:#FFFFFF;--sec2:#F5F5F7;--pnl:#F5F5F7;--card:#FFFFFF;--pnl2:#E8E8ED;
   .bn-sq{width:74vw;right:-12vw;top:84px;gap:4px;opacity:.75}
 }
 
+/* ---------- inner-page sections: white (.pg), grey (.sec2) or black (.dark), the export's spacing ---------- */
+.cv main>.sec{position:relative;padding:clamp(80px,10.5vw,160px) 0;background:var(--pg)}
+.cv main>.sec.sec2{background:var(--sec2);--pnl:var(--card)}
+.cv main>.sec.dark{background:#000;--pg:#000;--sec2:#161618;--pnl:#161618;--pnl2:#2C2C2E;--card:#1D1D1F;--ink:#F5F5F7;--mute:#A1A1A6;--line:#2C2C2E;color:#F5F5F7}
+/* an Anton headline outside .sh */
+.cv .ah{font-family:var(--bb-display);font-weight:400!important;line-height:.98!important;letter-spacing:.005em!important;text-transform:uppercase}
+/* a button that reads as text: Back, Skip, Previous area */
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 15px/1 var(--bb-sans);cursor:pointer;text-decoration:none}
+.tbtn:hover{color:var(--bb-signal)}
+.tbtn:focus-visible{outline:2px solid var(--bb-signal);outline-offset:3px;border-radius:4px}
+.tbtn[hidden]{display:none}
+
+/* ---------- the calculator's parts: the home page's "What is 1% worth" and /one-percent. Two panels side by side (.wb),
+   a white panel (.panel; .calc holds the sliders), the £/$ and other switches (.seg), a slider with its label and value
+   (.fld, .fl), the black result (.out), the small print (.small) ---------- */
+.wb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.panel{background:var(--card);border-radius:24px;padding:clamp(28px,3.8vw,56px);display:flex;flex-direction:column}
+.small{font-size:14px;line-height:1.55;color:var(--mute);margin-top:26px}
+.small a{color:var(--ink);font-weight:500}
+.cv .seg{border-radius:8px}
+.seg button:focus-visible{outline:2px solid var(--bb-signal);outline-offset:2px}
+.fld{margin-top:30px}
+.fl{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.fl label{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.fl label small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:2px}
+.fl output{font:400 30px/1 var(--bb-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl output i{font-style:normal}
+.calc input[type=range]{width:100%;height:44px;background:none;-webkit-appearance:none;appearance:none;margin:0;cursor:pointer;outline:none}
+.calc input[type=range]:focus-visible{outline:2px solid var(--bb-signal);outline-offset:3px;border-radius:6px}
+.calc input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+.calc input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:6px;background:var(--bb-signal);margin-top:-10px;border:3px solid var(--card);box-shadow:0 1px 6px rgb(0 0 0/.25)}
+.calc input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:6px;background:var(--bb-signal);border:3px solid var(--card)}
+.out{margin-top:36px;border-radius:18px;background:#000;color:#F5F5F7;padding:clamp(24px,3vw,44px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+.out .ol{font-size:13.5px;font-weight:500;color:#A1A1A6}
+.out .add{margin-top:16px;font:400 clamp(52px,5.2vw,74px)/.92 var(--bb-display);font-variant-numeric:tabular-nums;letter-spacing:.005em}
+.out .add i,.out dd i{font-style:normal}
+.out .os{margin-top:12px;font-size:15px;color:#A1A1A6}
+.out dl{margin:30px 0 0;padding-top:10px;border-top:1px solid rgb(255 255 255/.16)}
+.out dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0 0}
+.out dt{font-size:15px;color:#A1A1A6}
+.out dd{flex:none;margin:0;font-size:21px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.out dd.up{color:var(--bb-signal)}
+@media (max-width:860px){.wb{grid-template-columns:1fr}}
+@media (max-width:600px){.out .add{font-size:46px}}
+
+/* ---------- the scorecard (.scd): each area today against its target. /method's example and the first read's result.
+   A row is .r (a button where it opens something), its bar .trk (--v today, --t target, --d its delay); .behind is red.
+   The bars fill once the box gets .in (it is a .rise). ---------- */
+.scd{border-radius:24px;background:var(--sec2);padding:clamp(20px,3.2vw,48px)}
+.scd .key{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 28px;font-size:13.5px;color:var(--mute)}
+.scd .key li{display:flex;align-items:center;gap:8px}
+.scd .key i{width:11px;height:11px;border-radius:2.5px;background:var(--ink)}
+.scd .key .kg i{background:#D2D2D7}.scd .key .kb i{background:var(--bb-signal)}.scd .key .kt i{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.scd .grp{display:flex;justify-content:space-between;gap:16px;margin-top:28px;padding:0 20px 10px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.scd .ri{position:relative}
+.scd .r{position:relative;display:grid;grid-template-columns:28px minmax(0,1.25fr) minmax(0,1fr) 74px 70px;gap:18px;align-items:center;width:100%;min-height:68px;padding:8px 20px;border:0;border-radius:14px;background:none;color:inherit;font:inherit;line-height:1.6;text-align:left;transition:background .25s}
+button.r{cursor:pointer}
+.scd .r:hover,.scd .r[aria-expanded="true"]{background:var(--card)}
+.scd .r:focus-visible{outline:2px solid var(--bb-signal);outline-offset:2px}
+.scd .r .n{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.scd .r .nm{font-size:16.5px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.scd .r .nm small{display:block;margin-top:3px;font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.scd .trk{position:relative;height:8px;border-radius:4px;background:var(--line)}
+.scd .trk i{position:absolute;top:0;bottom:0;border-radius:4px}
+.scd .trk .gap{left:0;width:var(--t);background:#D2D2D7;transition:opacity .5s ease calc(var(--d,0s) + .55s)}
+.scd .r.behind .trk .gap{background:#F2AEA5}
+.scd .trk .fill{left:0;width:var(--v);background:var(--ink);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.3,1) var(--d,0s)}
+.scd .r.behind .trk .fill{background:var(--bb-signal)}
+.scd .trk .tgt{left:calc(var(--t) - 7px);top:-3px;bottom:-3px;width:14px;border-radius:4px;background:var(--sec2);box-shadow:inset 0 0 0 2px var(--ink);transition:opacity .4s ease calc(var(--d,0s) + .6s)}
+.js .scd.rise:not(.in) .trk .fill{transform:scaleX(0)}
+.js .scd.rise:not(.in) .trk .gap,.js .scd.rise:not(.in) .trk .tgt{opacity:0}
+.scd .val{font:400 26px/1 var(--bb-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scd .val em{font:500 13px/1 var(--bb-sans);font-style:normal;color:var(--mute);margin-left:4px}
+.scd .pace{font-size:13px;font-weight:500;color:var(--mute);text-align:right}
+.scd .r.behind .pace{color:var(--bb-signal)}
+.scd .here{position:absolute;z-index:1;right:calc((100% - 284px) * .4444 + 246px);top:50%;margin:-14px 0 0;font-size:21px;white-space:nowrap;transform:rotate(-3deg);pointer-events:none}
+.scd .here .mark{left:calc(100% + 4px);top:-14px;width:38px;height:38px;transform:rotate(-58deg)}
+[data-theme="dark"] .scd .key .kg i,[data-theme="dark"] .scd .trk .gap{background:#48484A}
+[data-theme="dark"] .scd .r.behind .trk .gap{background:#7A2E25}
+@media (max-width:860px){
+  .scd .r{grid-template-columns:24px minmax(0,1fr) 56px;gap:6px 12px;padding:14px 8px}
+  .scd .trk{grid-column:2/-1;grid-row:2}.scd .pace{grid-column:2/-1;grid-row:3;text-align:left}
+  .scd .val{font-size:22px;text-align:right}.scd .grp{padding:0 8px 10px}
+  .scd .here{right:8px;top:6px;margin:0;font-size:17px}.scd .here .mark{display:none}
+  .scd .key{justify-content:flex-start}
+}
+
 /* ---------- the closing block (the page's own, above the footer) ---------- */
 .cv .close>.wrap{padding-top:clamp(96px,11vw,168px);padding-bottom:clamp(44px,4.6vw,64px)}
 .cl-main{margin-top:32px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px 96px;align-items:end}
@@ -198,4 +286,7 @@ body.cv{--pg:#FFFFFF;--sec2:#F5F5F7;--pnl:#F5F5F7;--card:#FFFFFF;--pnl2:#E8E8ED;
   .bn.pre .bn-big{background-size:100% 100%}
   .bn.pre .bn-stop,.bn.pre .bn-q{opacity:1;transform:none}
   .bn.pre .bn-sq i.one{background:var(--bb-signal);transform:none}
+  .scd .trk i{transition:none}
+  .js .scd.rise:not(.in) .trk .fill{transform:none}
+  .js .scd.rise:not(.in) .trk .gap,.js .scd.rise:not(.in) .trk .tgt{opacity:1}
 }

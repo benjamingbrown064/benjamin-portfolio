@@ -525,9 +525,11 @@ test("v14 stage 7: WarrantyOS figures say they are for the last 24 months; the c
 
 test("v14 stage 7: /method shows no prices, /about says millions", async () => {
   const method = await (await fetch(BASE + "/method")).text();
-  const cost = method.match(/<div class="m-cost">[\s\S]*?<\/ol>/)?.[0] ?? "";
-  assert.ok(cost.includes("What it costs") && cost.includes("<b>Fixed fee</b>"), "the block stays");
-  assert.doesNotMatch(cost, /[£$]\s?\d/, "no prices in What it costs");
+  // "What it costs" was removed in the clear version (Ben, 29 Dec); the only money left is the 1% example
+  assert.doesNotMatch(method, /What it costs|m-cost|Fixed fee/, "no What it costs block");
+  const main = method.match(/<main id="main">[\s\S]*?<\/main>/)?.[0] ?? "";
+  const money = [...main.matchAll(/[£$][\d,]+/g)].map((m) => m[0]);
+  assert.deepEqual(money, ["£8,000", "$10,000", "£12,000", "$15,000"], "no prices: only the 1% example, in both currencies");
   const about = await (await fetch(BASE + "/about")).text();
   assert.ok(about.includes("ones turning over millions.") && !/billions/.test(about));
 });
