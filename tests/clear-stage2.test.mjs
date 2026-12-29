@@ -126,3 +126,39 @@ test("clear stage 2: /one-percent banner, three sliders, the £/$ and mode switc
   const close = closing(html, "/one-percent", "That's the size of it. Now find where it is.");
   assert.ok(close.includes('href="/contact?route=discovery"><span>Book discovery</span>'), "Book discovery opens the contact form on Discovery");
 });
+
+test("clear stage 2: /first-read banner, the card, both live question sets, Not answered, talk, the read and its email", async () => {
+  const html = await get("/first-read");
+  const bn = innerPage(html, "/first-read");
+  squares(bn, "/first-read");
+  assert.ok(bn.includes('<span class="bn-t1">Ten areas. A few minutes.</span> <span class="bn-big"><span class="ln"><span>The first read<i class="bn-stop"'), "the headline");
+  assert.ok(bn.includes('<p class="bn-note pen write">No wrong answers<svg'), "the pen note");
+  assert.match(bn, /<a class="btn on-dark" href="#read"><span>Start<\/span>/, "Start goes to the card");
+  assert.doesNotMatch(html, /About three minutes/, "the export's time: about five minutes");
+  assert.ok(html.includes("Eleven steps. About five minutes. No wrong answers."), "about five minutes on the fork");
+  assert.match(html, /<meta name="description" content="[^"]*About five minutes/, "and in the description");
+  assert.doesNotMatch(html, /class="bar fr-bar"|data-fr-exit|fr-intro/, "no full-screen bar or intro screen any more: the shell's bar and the banner");
+  const card = html.match(/<div class="fr rise" data-screen="fork">[\s\S]*?<\/section>\n {4}<\/div>/)?.[0] ?? "";
+  assert.ok(card, "the card");
+  assert.deepEqual([...card.matchAll(/<div class="fr-route" aria-hidden="true">([\s\S]*?)<\/div>/g)].map((m) => m[1].replace(/<\/?span>/g, "|").replace(/\|+/g, "|")), ["|Direction|Foundations|Customer|Build|Where to start|"], "the progress groups");
+  assert.equal((card.match(/<div class="fr-bars"[^>]*>((<i><\/i>){10})<\/div>/) || []).length > 0, true, "ten bars");
+  for (const j of ["A", "B"]) {
+    const qs = card.match(new RegExp(`<section class="fr-scr fr-q scr" data-s="q" data-j="${j}" data-i="\\d"[\\s\\S]*?</section>`, "g")) || [];
+    assert.equal(qs.length, 10, `track ${j}: ten questions`);
+    for (const q of qs) {
+      assert.match(q, /<button type="button" class="tbtn" data-fr-back>← Back<\/button>/, `${j}: Back on every question`);
+      assert.match(q, /<button type="button" class="tbtn" data-fr-skip>Not sure, skip →<\/button>/, `${j}: skip on every question`);
+      assert.ok((q.match(/data-g="[spo]"/g) || []).length >= 3, `${j}: graded answers`);
+    }
+  }
+  assert.ok(card.includes("What does success look like in twelve months?") && card.includes("Where do you want the business to be in twelve months?"), "the new-product and running-business questions");
+  assert.match(card, /<button type="button" class="btn sec fr-talk" aria-pressed="false" hidden>/, "the mic, shown where the browser can dictate");
+  assert.equal((card.match(/<span class="g-n">Not answered<\/span>/g) || []).length, 10, "every area can be Not answered");
+  assert.equal((card.match(/<div class="r" role="listitem" data-a="\d" data-g="o"/g) || []).length, 10, "the read as ten scorecard rows");
+  assert.ok(card.includes('href="/contact?route=discovery"><span>Book discovery</span>'), "Book discovery opens Discovery");
+  assert.match(card, /<form class="fr-mail" id="fr-mail" data-state="idle" hidden novalidate>/, "the email form");
+  const js = await get("/v14/js/first-read.js");
+  assert.ok(js.includes("var KEY = 'bb:first-read'") && js.includes("sessionStorage.setItem(KEY"), "progress kept in sessionStorage");
+  assert.ok(js.includes("fetch('/api/discovery'") && js.includes("form: 'first-read', email: email, journey: S.j, picks: S.picks"), "the read is sent only by email, to /api/discovery");
+  closing(html, "/first-read", "Your team, superhuman.");
+});
