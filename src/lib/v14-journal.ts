@@ -185,13 +185,22 @@ function slugify(s: string): string {
   return plain(s).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "section";
 }
 
-type Head = { id: string; text: string };
+/** A section for the side list: its id, its words, and its own number when the article numbers it ("1. …"). */
+type Head = { id: string; text: string; n?: string };
+
+/** "30 Nov–1 Dec" → "30 Nov to 1 Dec" (Ben's version 2: a date range reads with "to", never a dash). */
+export function dateRange(d: string): string {
+  return d.replace(/\s*[–—-]\s*/g, " to ");
+}
 
 /** Prepare a body from site/content/journal (the file is never changed; this only adds around its text):
  *  - ids on the h2s, for the side list;
- *  - a numbered h2 ("1. It starts when the work arrives") gets the export's label above it ("01 / 05 · 30 Nov–1 Dec":
- *    its number, how many numbered sections there are, and the date the article's own list gives that section), and its
- *    "1. " is kept for screen readers but not shown (the label carries the number);
+ *  - a numbered h2 ("1. It starts when the work arrives") gets version 2's label above it ("01 / 05" on the left, in red,
+ *    and on the right the date the article's own list gives that section, "30 Nov to 1 Dec"), and its "1. " is kept for
+ *    screen readers but not shown (the label carries the number);
+ *  - every h2 that does not already end in punctuation gets the red full stop (marked data-ax-add, as the label is);
+ *  - date ranges in the article's own list of sections read "30 Nov to 1 Dec" (the only change to the words: the
+ *    stage 4 text comparison allows it and nothing else);
  *  - a short first paragraph is marked as the standfirst (the export's display line);
  *  - width/height and lazy loading on every local picture, the Copied word on copy buttons, and the earlier design's
  *    contact links pointed at /contact. */
@@ -200,7 +209,8 @@ function prepareBody(body: string): { body: string; heads: Head[] } {
   const used = new Set<string>([...body.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
   // dates from the article's own list of sections (.dg-toc: <a href="#n1">…<span class="d">30 Nov–1 Dec</span>)
   const dates = new Map<string, string>();
-  for (const m of body.matchAll(/<a href="#([^"]+)">(?:(?!<\/a>)[\s\S])*?<span class="d">([^<]+)<\/span>/g)) dates.set(m[1], m[2].trim());
+  for (const m of body.matchAll(/<a href="#([^"]+)">(?:(?!<\/a>)[\s\S])*?<span class="d">([^<]+)<\/span>/g)) dates.set(m[1], dateRange(m[2].trim()));
+  body = body.replace(/(<span class="d">)([^<]+)(<\/span>)/g, (_m, a: string, d: string, b: string) => a + dateRange(d) + b);
   const numbered = [...body.matchAll(/<h2\b[^>]*>\s*\d+\.\s/g)].length;
   body = body.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (_m, attrs: string, inner: string) => {
     let id = /\bid="([^"]+)"/.exec(attrs)?.[1];
@@ -211,13 +221,15 @@ function prepareBody(body: string): { body: string; heads: Head[] } {
       used.add(id);
       attrs = `${attrs} id="${id}"`;
     }
-    heads.push({ id, text: plain(inner).replace(/^\d+\.\s+/, "") });
     const num = /^(\s*)(\d+)\.\s+/.exec(inner);
-    if (!num) return `<h2${attrs}>${inner}</h2>`;
-    const n = String(+num[2]).padStart(2, "0");
+    const n = num ? String(+num[2]).padStart(2, "0") : undefined;
+    heads.push({ id, text: plain(inner).replace(/^\d+\.\s+/, ""), n });
+    // the red full stop, unless the heading already ends in punctuation of its own
+    const stop = /[.?!:;…”’)]$/.test(plain(inner)) ? "" : '<span class="stop" data-ax-add aria-hidden="true">.</span>';
+    if (!num) return `<h2${attrs}>${inner}${stop}</h2>`;
     const date = dates.get(id);
-    const label = `<p class="ax-sk" data-ax-add aria-hidden="true">${n} / ${String(numbered).padStart(2, "0")}${date ? ` · ${esc(date)}` : ""}</p>`;
-    return `${label}<h2${attrs}><span class="ax-num">${num[0].trim()} </span>${inner.slice(num[0].length)}</h2>`;
+    const label = `<p class="ax-sk" data-ax-add aria-hidden="true"><span>${n} / ${String(numbered).padStart(2, "0")}</span>${date ? `<span>${esc(date)}</span>` : ""}</p>`;
+    return `${label}<h2${attrs}><span class="ax-num">${num[0].trim()} </span>${inner.slice(num[0].length)}${stop}</h2>`;
   });
   // the standfirst: a first paragraph of up to 140 characters
   body = body.replace(/^(\s*)<p>([\s\S]*?)<\/p>/, (m, sp: string, inner: string) => (plain(inner).length <= 140 ? `${sp}<p class="ax-first">${inner}</p>` : m));
@@ -241,17 +253,14 @@ function prepareBody(body: string): { body: string; heads: Head[] } {
 function leadSections(lead: string): Head[] {
   const nav = /<nav aria-label="Sections">([\s\S]*?)<\/nav>/.exec(lead)?.[1];
   if (!nav) return [];
-  return [...nav.matchAll(/<a href="#([^"]+)">(?:<i>[^<]*<\/i>)?([\s\S]*?)<\/a>/g)].map((m) => ({ id: m[1], text: plain(m[2]) }));
+  return [...nav.matchAll(/<a href="#([^"]+)">(?:<i>([^<]*)<\/i>)?([\s\S]*?)<\/a>/g)].map((m) => ({ id: m[1], text: plain(m[3]), n: m[2] ? plain(m[2]) : undefined }));
 }
 
-function teaser(x: JournalEntry, label: string): string {
-  return `<a class="ax-tz" href="/journal/${x.slug}"><img src="${x.thumb}" alt=""${wh(x.thumb)} loading="lazy" decoding="async"><span><span class="ax-tz-k">${label}</span><span class="ax-tz-t">${esc(x.title)}</span></span></a>`;
-}
-
-/** The side list ("In this issue" / "In this article"): every section, numbered, the one being read marked by article.js. */
+/** The side list ("In this issue" / "In this article"): every section, its number when the article numbers it and a
+ *  small square when it does not; the one being read is marked by article.js. */
 export function sideList(e: JournalEntry, heads: Head[]): string {
   const t = sideTitle(e);
-  return `<nav class="ax-toc" aria-label="${t}"><span class="ax-toc-h">${t}</span>${heads.map((h, n) => `<a href="#${h.id}"><span>${String(n + 1).padStart(2, "0")}</span>${esc(h.text)}</a>`).join("")}</nav>`;
+  return `<nav class="ax-toc" aria-label="${t}"><span class="ax-toc-h">${t}</span>${heads.map((h) => `<a href="#${h.id}">${h.n ? `<b>${esc(h.n)}</b>` : '<i aria-hidden="true"></i>'}<span>${esc(h.text)}</span></a>`).join("")}</nav>`;
 }
 
 /** Everything an article page shows that is built from its entry and body (exported for the tests). */
@@ -272,14 +281,14 @@ export function renderJournalArticle(slug: string): string | null {
   const parts = articleParts(slug);
   if (!parts) return null;
   const { i, e, lead, body, heads, leadNav } = parts;
-  // In a numbered series the first link goes to the previous issue of that series; otherwise to the entry before this one in time.
+  // Keep reading, two entry cards: in a numbered series the previous issue of that series, otherwise the entry before
+  // this one in time; then the newest other entry.
   const prevInSeries = e.issue ? JOURNAL.slice(i + 1).find((x) => x.category === e.category) : undefined;
   const next = prevInSeries ?? JOURNAL[i + 1];
-  const nextLabel = prevInSeries ? `<span aria-hidden="true">←</span> Previous · ${esc(prevInSeries.issue ?? prevInSeries.category)}` : "Next entry";
-  // The second link: the newest other entry ("Also this week" when it came out within a week of this one).
   const other = JOURNAL.find((x) => x !== e && x !== next);
-  const days = other ? Math.abs(Date.parse(other.date) - Date.parse(e.date)) / 864e5 : 99;
-  const otherLabel = other ? `${days <= 6 ? "Also this week" : JOURNAL[0] === other ? "Latest" : "Also in Notes"} · ${esc(other.category)}` : "";
+  // two cards always: the oldest entry has nothing before it, so the next newest other entry takes that place
+  const keep = [next, other].filter((x): x is JournalEntry => !!x);
+  for (const x of JOURNAL) if (keep.length < 2 && x !== e && !keep.includes(x)) keep.push(x);
 
   const hero = e.hero ?? e.cover;
   const heroAlt = e.hero ? e.heroAlt ?? e.coverAlt : e.coverAlt;
@@ -305,19 +314,19 @@ export function renderJournalArticle(slug: string): string | null {
 
   const content = `${banner}
 <article class="ax${e.articleClass ? ` ${e.articleClass}` : ""}${leadNav ? " ax-leadnav" : ""}" id="article" aria-label="${esc(e.title)}">
-<div class="wrap ax-cv"><figure class="ax-cover${e.grey ? " grey" : ""}">${e.heroSmall ? `<picture><source media="(max-width:699px)" srcset="${e.heroSmall}"${wh(e.heroSmall)}>` : ""}<img src="${hero}" alt="${esc(heroAlt)}"${wh(hero)} decoding="async" fetchpriority="high">${e.heroSmall ? "</picture>" : ""}${e.credit ? `<figcaption>${esc(e.credit)}</figcaption>` : ""}</figure></div>${lead ? `\n<div class="ax-lead">\n${lead}\n</div>` : ""}
 <div class="wrap ax-main">
 ${sideList(e, heads)}
+<div class="ax-col">
+<figure class="ax-cover${e.grey ? " grey" : ""}">${e.heroSmall ? `<picture><source media="(max-width:699px)" srcset="${e.heroSmall}"${wh(e.heroSmall)}>` : ""}<img src="${hero}" alt="${esc(heroAlt)}"${wh(hero)} decoding="async" fetchpriority="high">${e.heroSmall ? "</picture>" : ""}${e.credit ? `<figcaption>${esc(e.credit)}</figcaption>` : ""}</figure>${lead ? `\n<div class="ax-lead">\n${lead}\n</div>` : ""}
 <div class="ax-body">
 ${body}
 </div>
 </div>
-</article>
-<section class="sec sec2 ax-more" aria-label="Keep reading"><div class="wrap">
-<span class="ax-more-k">Keep reading</span>
-<div class="ax-more-g">
-${next ? teaser(next, nextLabel) : ""}${other ? teaser(other, otherLabel) : ""}
 </div>
+</article>
+<section class="sec sec2 ax-more" aria-labelledby="more-h"><div class="wrap">
+<p class="eyb" id="more-h">Keep reading</p>
+<ul class="ents two">${keep.map((x) => entCard(x, 9)).join("")}</ul>
 </div></section>`;
 
   return renderV14("journal-article", {

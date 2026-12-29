@@ -1,5 +1,5 @@
 /* v14 Notes, clear version (Ben's export of 29 Dec 2026, notes.html): /journal's latest entry and the two series, "All
-   entries" with the filters by tag and the cards, and the sign-up row (site/v14/partials/subscribe-row.html), which
+   entries" with the filters by tag and the cards, and the sign-up box (site/v14/partials/subscribe-row.html), which
    every article shows too. The banner and the closing block are clear.css's. Built by src/lib/v14-journal.ts.
    Every rule is scoped to .cv or uses a class only these pages use. Breakpoints are the export's: 960, 860, 600px. */
 
@@ -66,8 +66,8 @@
 @media (max-width:600px){.ents{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- the sign-up row (/journal and every article) ---------- */
-.cv main>.sec.jx-sub{padding:clamp(56px,7vw,104px) 0 clamp(80px,10.5vw,160px)}
-.mailrow{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px clamp(32px,5.6vw,80px);align-items:end}
-.cv .mr-h{margin-top:24px;font-size:clamp(36px,4.4vw,64px);text-wrap:balance}
-.cv .mr-p{margin-top:20px}
+.cv main>.sec.jx-sub{padding:clamp(88px,11vw,168px) 0}
+.mailrow{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px clamp(32px,5.6vw,80px);align-items:end;padding:clamp(36px,6.2vw,100px) clamp(24px,5.4vw,80px);border-radius:32px;background:var(--sec2)}
+.cv .mr-h{margin-top:24px;font-size:clamp(36px,4.4vw,64px);line-height:.98;text-wrap:balance}
+.cv .mr-p{margin-top:20px;max-width:27em}
 @media (max-width:860px){.mailrow{grid-template-columns:minmax(0,1fr)}}

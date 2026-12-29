@@ -101,19 +101,31 @@ test("clear stage 4: each article has the export's banner, cover, side list, sig
     assert.match(bn, /<p class="bn-tags"><b>Benjamin Brown<\/b>\d{1,2} [A-Z][a-z]{2} 2026 · \d+ min read/, `${slug}: author, date and reading time`);
     assert.ok(bn.includes('<a class="btn sec on-dark" href="/journal"><span>All notes</span>'), `${slug}: All notes`);
     assert.match(html, /<figure class="ax-cover[^"]*">(<picture>)?(<source [^>]*>)?<img src="\/media\/journal\//, `${slug}: the cover`);
-    // the side list: built from the article's own sections, each pointing at an id on the page
+    // the cover sits in the reading column beside the side list (version 2)
+    assert.match(html, /<div class="wrap ax-main">\n<nav class="ax-toc"[\s\S]*?<\/nav>\n<div class="ax-col">\n<figure class="ax-cover/, `${slug}: the cover in the reading column`);
+    // the side list: built from the article's own sections, each pointing at an id on the page; the article's own
+    // number for a numbered section, a small square for the others (version 2)
     const toc = html.match(/<nav class="ax-toc" aria-label="(In this issue|In this article)"><span class="ax-toc-h">\1<\/span>([\s\S]*?)<\/nav>/);
     assert.ok(toc, `${slug}: the side list`);
     assert.equal(toc[1], category === "The Handover" ? "In this issue" : "In this article", `${slug}: its title`);
-    const items = [...toc[2].matchAll(/<a href="#([^"]+)"><span>(\d\d)<\/span>([^<]+)<\/a>/g)];
+    const items = [...toc[2].matchAll(/<a href="#([^"]+)">(?:<b>(\d\d)<\/b>|<i aria-hidden="true"><\/i>)<span>([^<]+)<\/span><\/a>/g)];
     assert.ok(items.length >= 5, `${slug}: ${items.length} sections`);
-    items.forEach((m, i) => assert.equal(+m[2], i + 1, `${slug}: numbered in order`));
+    assert.equal(items.length, (toc[2].match(/<a /g) || []).length, `${slug}: every entry has a number or a square`);
     for (const m of items) assert.match(html, new RegExp(`id="${m[1]}"`), `${slug}: #${m[1]} is on the page`);
     if (slug !== "the-1-percent-training-videos") {
-      const heads = [...html.match(/<div class="ax-body">[\s\S]*<\/article>/)[0].matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]).replace(/^\d+\.\s+/, ""));
-      assert.deepEqual(items.map((m) => decode(m[3])), heads, `${slug}: one entry per heading`);
+      const h2s = [...html.match(/<div class="ax-body">[\s\S]*<\/article>/)[0].matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => m[1].replace(/<span class="stop" data-ax-add aria-hidden="true">\.<\/span>/, ""));
+      assert.deepEqual(items.map((m) => decode(m[3])), h2s.map((h) => text(h).replace(/^\d+\.\s+/, "")), `${slug}: one entry per heading`);
+      assert.deepEqual(items.map((m) => m[2] ?? null), h2s.map((h) => { const n = /^\s*<span class="ax-num">(\d+)\. <\/span>/.exec(h); return n ? n[1].padStart(2, "0") : null; }), `${slug}: numbers for numbered sections, squares for the rest`);
+    } else assert.deepEqual(items.map((m) => m[2]), ["01", "02", "03", "04", "05", "06", "07"], "The 1% No. 2: its own numbered sections");
+    // section headings end with the red full stop, added in the markup, unless they already end in punctuation
+    for (const m of html.match(/<div class="ax-body">[\s\S]*<\/article>/)[0].matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)) {
+      const own = text(m[1].replace(/<span class="stop" data-ax-add aria-hidden="true">\.<\/span>/, ""));
+      assert.equal(m[1].includes('<span class="stop" data-ax-add aria-hidden="true">.</span>'), !/[.?!:;…”’)]$/.test(own), `${slug}: «${own}» ${/[.?!:;…”’)]$/.test(own) ? "keeps its own punctuation" : "gets the red stop"}`);
     }
-    assert.ok(html.includes('<section class="sec sec2 ax-more" aria-label="Keep reading">'), `${slug}: keep reading`);
+    const more = html.match(/<section class="sec sec2 ax-more" aria-labelledby="more-h"><div class="wrap">\n<p class="eyb" id="more-h">Keep reading<\/p>\n<ul class="ents two">([\s\S]*?)<\/ul>/);
+    assert.ok(more, `${slug}: keep reading`);
+    assert.equal((more[1].match(/<li class="ent"/g) || []).length, 2, `${slug}: two entry cards`);
+    assert.doesNotMatch(more[1], new RegExp(`href="/journal/${slug}"`), `${slug}: not itself`);
     assert.match(html, /<section class="sec pg jx-sub" id="subscribe"[\s\S]*?<form class="subf" data-sub novalidate>/, `${slug}: the sign-up`);
     assert.ok(html.includes('<h2 class="cl-h rise">In your inbox<br>each week<span class="stop">.</span></h2>') && html.includes('<a class="btn on-dark" href="#subscribe"><span>Subscribe</span>'), `${slug}: the closing`);
     assert.match(html, /href="\/one-percent"[^>]*>[\s\S]{0,200}See what 1% is worth/, `${slug}: what 1% is worth`);
@@ -122,8 +134,11 @@ test("clear stage 4: each article has the export's banner, cover, side list, sig
 
 test("clear stage 4: The Handover's numbered sections carry the export's label (number, count, date) and keep their own words", async () => {
   const html = await get("/journal/the-handover-4");
-  assert.ok(html.includes('<p class="ax-sk" data-ax-add aria-hidden="true">01 / 05 · 30 Nov–1 Dec</p><h2 id="n1"><span class="ax-num">1. </span>It starts when the work arrives</h2>'), "section 1");
-  assert.ok(html.includes('<p class="ax-sk" data-ax-add aria-hidden="true">05 / 05 · 2 Dec</p><h2 id="n5">'), "section 5");
+  // version 2: "01 / 05" on the left, the date on the right, a range read with "to"; the headline ends in the red stop
+  assert.ok(html.includes('<p class="ax-sk" data-ax-add aria-hidden="true"><span>01 / 05</span><span>30 Nov to 1 Dec</span></p><h2 id="n1"><span class="ax-num">1. </span>It starts when the work arrives<span class="stop" data-ax-add aria-hidden="true">.</span></h2>'), "section 1");
+  assert.ok(html.includes('<p class="ax-sk" data-ax-add aria-hidden="true"><span>05 / 05</span><span>2 Dec</span></p><h2 id="n5">'), "section 5");
+  assert.ok(html.includes('<span class="d">30 Nov to 1 Dec</span>') && html.includes('<span class="d">2 to 3 Dec</span>') && html.includes('<span class="d">1 to 3 Dec</span>'), "the list of five reads with to");
+  assert.doesNotMatch(html.match(/<div class="ax-body">[\s\S]*<\/article>/)[0], /<span class="d">[^<]*–/, "no dash in a date range");
   assert.ok(html.includes('<p class="ax-first">Last week AI had its first review. <mark class="hl">This week it stopped waiting for a prompt.</mark></p>'), "the standfirst");
   assert.match(html, /<div class="ax-code"><pre><code>Update my routines\.[\s\S]*?<\/code><\/pre><button class="ax-copy" data-done="Copied" type="button">Copy<\/button><\/div>/, "the prompt and its Copy button");
 });
@@ -134,10 +149,12 @@ test("clear stage 4: every article's text, links and pictures are its file's, un
     let lead = "";
     file = file.replace(/<!--lead-->([\s\S]*?)<!--\/lead-->/, (_m, inner) => { lead = inner; return ""; });
     const html = await get(`/journal/${slug}`);
-    const body = html.match(/<div class="ax-body">\n([\s\S]*)\n<\/div>\n<\/div>\n<\/article>/)?.[1];
+    const body = html.match(/<div class="ax-body">\n([\s\S]*)\n<\/div>\n<\/div>\n<\/div>\n<\/article>/)?.[1];
     assert.ok(body, `${slug}: the body`);
-    const served = body.replace(/<p class="ax-sk" data-ax-add aria-hidden="true">[^<]*<\/p>/g, "");
-    assert.equal(text(served), text(file), `${slug}: the same words`);
+    const served = body.replace(/<p class="ax-sk" data-ax-add aria-hidden="true">(?:<span>[^<]*<\/span>)+<\/p>/g, "").replace(/<span class="stop" data-ax-add aria-hidden="true">\.<\/span>/g, "");
+    // the one allowed change to the words (Ben, version 2): a date range in the article's own list reads with "to"
+    const dated = file.replace(/(<span class="d">)([^<]+)(<\/span>)/g, (_m, a, d, b) => a + d.replace(/\s*–\s*/g, " to ") + b);
+    assert.equal(text(served), text(dated), `${slug}: the same words`);
     const links = (s) => [...s.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]).map((h) => (h === "#contact" ? "/contact" : h));
     assert.deepEqual(links(served), links(file), `${slug}: the same links`);
     const pics = (s) => [...s.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*\balt="([^"]*)"/g)].map((m) => `${m[1]} ${m[2]}`);

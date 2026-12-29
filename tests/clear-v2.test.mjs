@@ -62,3 +62,62 @@ test("v2 home: the team line and WarrantyOS figures are for the first 24 months"
   assert.ok(home.includes('<span class="gbp">£515,000</span><span class="usd">$680,000</span> of revenue for every person on the team, over the first 24 months.'));
   assert.doesNotMatch(home, /same 24 months|last 24 months/);
 });
+
+test("v2 chat: version 2's window, still connected: no preview note, no logo tile, lists escaped, every live part kept", async () => {
+  const js = await get("/v14/js/chat.js");
+  assert.doesNotMatch(js, /Preview|isn.t connected|preview/, "no preview note: the live window is connected");
+  assert.doesNotMatch(js, /bbh-mark|BMARK/, "no logo tile in the bar");
+  assert.match(js, /var CHAT = window\.BB_CHAT \|\| \{ endpoint: '\/api\/chat' \};/, "posts to the site's assistant");
+  for (const live of ["/api/visitor/code", "/api/visitor", "go_to", "book_coffee", "open_request", "report", "toto:sid", "bb-harvey-1", "showGate", "BBTrack('toto_message')", "trap(e)", "resume"]) assert.ok(js.includes(live), `keeps ${live}`);
+  assert.ok(js.includes("<div class=\"bbh-box\">") && js.includes('class="bbh-pen"') && js.includes("Or start with one of these"), "one box with the send button inside; the pen note over the starters");
+  assert.doesNotMatch(js, /<b>0' \+ \(i \+ 1\)/, "starters are plain rows, not numbered");
+  // the list rendering escapes every line before it is used
+  const rich = js.match(/function rich\(t\) \{[\s\S]*?\n {2}\}/)?.[0] ?? "";
+  assert.ok(rich, "a list renderer");
+  assert.doesNotMatch(rich.replace(/esc\(ln(?:\.replace\(BULLET, ''\))?\)/g, ""), /\+ ln\b|ln \+/, "no unescaped line is added to the markup");
+  assert.match(js, /bbh-say">' \+ rich\(m\.text\)/, "Harvey's words go through it");
+  assert.match(js, /bbh-you"><span class="bbh-sr">You: <\/span><p>' \+ esc\(m\.text\)/, "the visitor's words are escaped");
+  const css = await get("/v14/css/chat.css");
+  assert.match(css, /\.bbh\{[^}]*border-radius:18px/, "18px corners");
+  assert.match(css, /\.bbh-head\{[^}]*height:56px/, "the slim bar");
+  assert.match(css, /\.bbh-hello \.bbh-say\{font-size:21px/, "the first line set larger");
+  assert.match(css, /\.bbh-say li::before\{[^}]*background:var\(--bb-signal\)/, "lists with red squares");
+  for (const live of [".bbh-gate{", ".bbh-gate input{", ".bbh-gate-err{", ".bbh-report{", ".bbh-nav{"]) assert.ok(css.includes(live), `the live part ${live} is styled`);
+  assert.match(css, /@media \(max-width:820px\)\{\n {2}\.bbh\{left:0;right:0;top:0;bottom:auto;width:100%/, "full screen on phones");
+});
+
+test("v2 chat: Mansalva (the pen note) is available on every page that opens the chat", async () => {
+  const clear = await get("/v14/css/clear.css");
+  assert.match(clear, /@font-face\{font-family:'Mansalva'[^}]*url\('\/v14\/fonts\/Mansalva\.woff2'\)/, "clear.css declares it");
+  assert.equal((await fetch(BASE + "/v14/fonts/Mansalva.woff2", { method: "HEAD" })).status, 200);
+  for (const p of ["/", "/work", "/method", "/journal", "/journal/the-handover-4", "/privacy", "/login", "/work/taskbox", "/no-such-page"]) {
+    const html = await get(p);
+    assert.ok(/\/v14\/js\/chat\.js/.test(html), `${p} opens the chat`);
+    assert.ok(/\/v14\/css\/clear\.css/.test(html) && html.includes('href="/v14/fonts/Mansalva.woff2"'), `${p} loads clear.css and preloads Mansalva`);
+  }
+});
+
+test("v2 articles: the parts come in version 2's order, for every entry", async () => {
+  for (const { slug } of journal()) {
+    const html = await get(`/journal/${slug}`);
+    const at = (s) => html.indexOf(s);
+    const order = [
+      ['<section class="bn bn-in ax-bn"', "the banner"],
+      ['<nav class="ax-toc"', "the side list"],
+      ['<div class="ax-col">', "the reading column"],
+      ['<figure class="ax-cover', "the cover, inside the column"],
+      ['<div class="ax-body">', "the body"],
+      ['<section class="sec sec2 ax-more"', "keep reading"],
+      ['<section class="sec pg jx-sub" id="subscribe"', "the sign-up box"],
+      ['<div class="cl" id="ask">', "the closing panel"],
+    ];
+    let last = -1;
+    for (const [mark, name] of order) {
+      const i = at(mark);
+      assert.ok(i > last, `${slug}: ${name} comes next`);
+      last = i;
+    }
+    assert.match(html, /<div class="wrap"><div class="mailrow">/, `${slug}: the sign-up in its grey box`);
+    assert.doesNotMatch(html, /Gap · |gapmark|gapbox|class="ax-tz"/, `${slug}: no gap markers, no earlier teasers`);
+  }
+});
