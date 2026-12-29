@@ -131,3 +131,14 @@ test("v2 Notes page: the series cards, the empty-filter box and the sign-up box"
   assert.match(css, /\.jx-empty\{[^}]*border:1\.5px dashed/, "the empty-filter box is dashed");
   assert.match(css, /\.mailrow\{[^}]*border-radius:32px;background:var\(--sec2\)/, "the sign-up box is grey and rounded");
 });
+
+test("v2 login: two equal cards, the form with the label Email, the studio photograph, its four views and messages", async () => {
+  const html = await get("/login");
+  assert.equal((html.match(/<div class="lg-c lg-[lr]">/g) || []).length, 2, "two cards");
+  assert.equal((html.match(/<label class="lg-lb" for="lg-em2?">Email<\/label>/g) || []).length, 2, "the label is Email");
+  for (const [v, h] of [["signin", "Sign in"], ["reset", "Reset your password"], ["sent", "Check your inbox"], ["in", "Welcome back"]]) assert.match(html, new RegExp(`data-v="${v}"[^>]*>\\s*<p class="eyb">Client area</p>\\s*<h1 class="lg-h" tabindex="-1">${h}<span class="stop">\\.</span></h1>`), `${v}: ${h}`);
+  for (const w of ["Enter the email address you use with the studio.", "Enter your password.", "It’s on its way to your inbox. It works once, for the next 15 minutes. Nothing there? Check your spam folder.", "Taking you to your client area.", "Keep me signed in", "Email me a sign-in link", "Send reset link", "← Back to sign in"]) assert.ok(html.includes(w), w);
+  assert.match(html, /<img src="\/v14\/img\/ben-studio-wide-1400\.webp"[^>]*alt="Ben in the studio at night"/, "the photograph of Ben in the dark studio");
+  assert.ok(html.includes('<div class="lg-r-tx"><p class="eyb">Clients only</p><h2 class="lg-r-h">Everything for your project, in one place<span class="stop">.</span></h2><ul class="lg-chips"><li>Progress</li><li>Files</li><li>Invoices</li><li>Support</li></ul></div>'), "label, headline and tags at the bottom");
+  assert.doesNotMatch(html, /ben-study-laptop/, "the earlier photograph is gone");
+});
