@@ -27,16 +27,12 @@ OUT = os.path.join(ROOT, "public", "v14", "img")
 
 # name in the export -> (name on the site, widths to make, quality)
 IMAGES = {
-    "hero-ben-chair.jpg": ("hero-ben-chair", [800, 1200, 1600], 70),
+    # the home banner (the export of 29 Dec: ben-chair.jpg, 2048 wide; shown full width, and 600px high on a phone)
+    "ben-chair.jpg": ("ben-chair", [800, 1200, 1600, 2048], 70),
     "work-wos.jpg": ("work-wos", [600, 1000], 70),
     "work-taskbox.jpg": ("work-taskbox", [600, 1000], 70),
     "work-govscape.jpg": ("work-govscape", [600, 1000], 70),
     "work-wilbolaw.jpg": ("work-wilbolaw", [600, 800], 70),
-    "ui-wos-c.jpg": ("ui-wos", [600], 76),
-    "ui-taskbox-c.jpg": ("ui-taskbox", [600], 76),
-    "ui-gov-c.jpg": ("ui-gov", [600], 76),
-    "ui-wl-c.jpg": ("ui-wl", [600], 76),
-    "ben-studio.jpg": ("ben-studio", [700, 1100], 70),
     "john.jpg": ("john", [120, 240], 80),
     "ben-team-table.jpg": ("ben-team-table", [700, 1200], 70),
     "ben-airport.jpg": ("ben-airport", [700, 1200], 70),
@@ -50,14 +46,8 @@ IMAGES = {
     "wos-showroom.jpg": ("wos-showroom", [700, 1400], 70),
     "wos-tech.jpg": ("wos-tech", [700, 1400], 70),
 }
-# name in the export -> (name on the site, height in pixels: twice the 28px the logo is shown at)
+# name in the export -> (name on the site, height in pixels: twice the height the logo is shown at)
 LOGOS = {
-    "logo-warrantyos.png": ("logo-warrantyos", 56),
-    "logo-taskbox.png": ("logo-taskbox", 56),
-    "logo-govscape.png": ("logo-govscape", 56),
-    "logo-wilbolaw.png": ("logo-wilbolaw", 56),
-    "logo-ascra.png": ("logo-ascra", 56),
-    "logo-ghostmode.png": ("logo-ghostmode", 56),
     # the official colour lockups, drawn for black (case studies show them 30px high)
     "logo-warrantyos-on-dark.png": ("logo-warrantyos-on-dark", 60),
     "logo-taskbox-on-dark.png": ("logo-taskbox-on-dark", 60),

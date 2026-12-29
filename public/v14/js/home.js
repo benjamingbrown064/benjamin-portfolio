@@ -1,109 +1,35 @@
-/* v14 home page: the parts that move. Plain script; the page reads in full without it (every number below is already
-   in the HTML at its starting value). Logic and timings from the design export's DesktopA/Main logic blocks.
-   1. The sum: three sliders drive the result card, in the visitor's currency. The sliders move by themselves once, the
-      first time they are on screen, to show that they are live; taking hold of one stops that for good.
-   2. Your people: the AI share of the bar counts up from 0 to 80% the first time it is properly on screen.
-   3. The scorecard lives in v14/js/scorecard.js (shared with /method).
-   4. The work: one panel open at a time (hover or focus on a desktop, tap on a phone).
-   5. What I build: each item asks Harvey about itself.
-   With reduced motion nothing moves by itself: the bar shows 80 / 20 and the sliders stay where they are. */
+/* v14 home page, clear version: the parts that move. Plain script; the page reads in full without it (every word and
+   every number below is already in the HTML, at its starting value). From the design export of 29 Dec 2026 (the script
+   inside its index.html). clear.js does the banner, the pen marks, things rising into view and the counting figures.
+   1. The work: one panel open at a time (hover or focus on a desktop, tap on a phone).
+   2. Where is it weak: choosing an area (hover, focus or click) shows its card; on a phone the card sits under its row.
+      The bars fill the first time the list is on screen, then "Start here" is written on the open card.
+   3. Three steps: the first time they are on screen, step 1 scans and rings a square, step 2 inks its row and column,
+      step 3 stamps it handed over.
+   4. What is 1% worth: two sliders drive the squares and the result. Money shows in the visitor's currency (both signs
+      are in the page and the CSS shows one, see site.js); the £/$ switch changes every figure on the page at once.
+   With reduced motion nothing moves by itself: every part shows finished. */
 (function () {
   'use strict';
   var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var wide = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: true, addEventListener: function () {} };
+  function mq(q) { return window.matchMedia ? window.matchMedia(q) : { matches: true, addEventListener: function () {} }; }
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-
-  /* ---------- 1. the sum ---------- */
-  (function () {
-    var inputs = { turnover: $('#c-turnover'), margin: $('#c-margin'), multiple: $('#c-multiple') };
-    if (!inputs.turnover) return;
-    function put(key, text) { $$('[data-o="' + key + '"] > span').forEach(function (el) { el.textContent = text; }); }
-    // money without its sign: the sign is in the page twice (£ and $) and the CSS shows the visitor's
-    function short(n) { return n >= 1e6 ? parseFloat((n / 1e6).toFixed(n >= 1e8 ? 0 : 2)) + 'm' : Math.round(n / 1000) + 'k'; }
-    function money(n) { return Math.round(n).toLocaleString('en-US'); }
-    function update() {
-      var t = Number(inputs.turnover.value) || 10, m = Number(inputs.margin.value) || 10, x = Number(inputs.multiple.value) || 6;
-      var turnover = t * 1e6, ebitda = turnover * m / 100, added = turnover * 0.01, up = added / ebitda * 100, costs = turnover - ebitda;
-      put('turnover', t + 'm');
-      put('margin', m + '%');
-      put('multiple', (x % 1 ? x.toFixed(1) : x) + '×');
-      put('ebitda', short(ebitda));
-      put('valuation', short(ebitda * x));
-      put('added', money(added));
-      put('up', '+' + Math.round(up * 10) / 10 + '%');
-      put('newEbitda', short(ebitda + added));
-      put('newValuation', short((ebitda + added) * x));
-      put('value', money(added * x));
-      put('pricesUp', money(added));
-      put('costsDown', money(costs * 0.01));
-      put('costShare', (100 - m) + '%');
-      for (var k in inputs) inputs[k].setAttribute('aria-valuetext', $('[data-o="' + k + '"]').textContent.trim());
-    }
-    var done = false, frame = 0, timer = 0, seen = null, moving = null, home = 0;
-    function stop(taken) {
-      clearTimeout(timer); cancelAnimationFrame(frame); if (seen) seen.disconnect();
-      if (!done && moving && moving !== taken) { inputs[moving].value = home; update(); }
-      done = true; moving = null;
-    }
-    Object.keys(inputs).forEach(function (k) {
-      inputs[k].addEventListener('input', function () { stop(k); update(); });
-      ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { inputs[k].addEventListener(ev, function () { stop(k); }, { passive: true }); });
-    });
-    update();
-    if (calm || !window.IntersectionObserver) return;
-    // revenue out and back, then margin, then the multiple: [slider, how far it goes, its step, ms]
-    var moves = [['turnover', 30, 1, 1000], ['margin', 18, 1, 850], ['multiple', 9, 0.5, 850]];
-    function play() {
-      var i = 0, t0 = 0;
-      function tick(now) {
-        if (done) return;
-        if (!t0) { t0 = now; moving = moves[i][0]; home = Number(inputs[moving].value); }
-        var mv = moves[i], p = Math.min(1, (now - t0) / mv[3]), out = (1 - Math.cos(p * 2 * Math.PI)) / 2;
-        var v = Math.round((home + (mv[1] - home) * out) / mv[2]) * mv[2];
-        if (Number(inputs[mv[0]].value) !== v) { inputs[mv[0]].value = v; update(); }
-        if (p >= 1) { inputs[mv[0]].value = home; update(); i++; t0 = 0; moving = null; if (i >= moves.length) { done = true; return; } }
-        frame = requestAnimationFrame(tick);
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    seen = new IntersectionObserver(function (es) {
-      if (!es.some(function (e) { return e.isIntersecting; })) return;
-      seen.disconnect(); timer = setTimeout(play, 400);
-    }, { rootMargin: '0px 0px -35% 0px', threshold: 1 });   // the last slider is well up the screen, so the results show too
-    seen.observe(inputs.multiple);
-  })();
-
-  /* ---------- 2. the split bar ---------- */
-  (function () {
-    var bar = $('#split'); if (!bar) return;
-    var ai = $('[data-ai]'), you = $('[data-you]');
-    function set(v) { bar.style.setProperty('--ai', v); ai.textContent = Math.round(v); you.textContent = 100 - Math.round(v); }
-    if (calm || !window.IntersectionObserver) return;
-    var rect = bar.getBoundingClientRect();
-    if (rect.top < window.innerHeight * .82 && rect.bottom > 0) return;   // already on screen when the page opened: leave it at 80
-    set(0);
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, calm ? 0 : ms); }); }
+  function once(el, threshold, fn) {
+    if (!el) return;
+    if (!window.IntersectionObserver) { fn(); return; }
     var io = new IntersectionObserver(function (es) {
       if (!es.some(function (e) { return e.isIntersecting; })) return;
-      io.disconnect();
-      setTimeout(function () {
-        var t0 = 0, ms = 1500;
-        function tick(now) {
-          if (!t0) t0 = now;
-          var p = Math.min(1, (now - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;   // slow start, slow finish
-          set(Math.round(800 * e) / 10);
-          if (p < 1) requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-      }, 200);
-    }, { rootMargin: '0px 0px -18% 0px', threshold: 1 });
-    io.observe(bar);
-  })();
+      io.disconnect(); fn();
+    }, { threshold: threshold });
+    io.observe(el);
+  }
 
-  /* ---------- 4. the work ---------- */
+  /* ---------- 1. the work ---------- */
   (function () {
     var box = $('[data-panels]'); if (!box) return;
-    var panels = $$('.wp', box);
+    var panels = $$('.wp', box), hover = mq('(hover: hover) and (min-width: 821px)'), wide = mq('(min-width: 821px)');
     function open(p) {
       panels.forEach(function (q) {
         var on = q === p;
@@ -112,17 +38,121 @@
       });
     }
     panels.forEach(function (p) {
-      var tab = $('.wp-tab', p);
-      tab.addEventListener('click', function () { if (!p.classList.contains('is-on')) open(p); });
-      p.addEventListener('mouseenter', function () { if (wide.matches && !p.classList.contains('is-on')) open(p); });
+      $('.wp-tab', p).addEventListener('click', function () { if (!p.classList.contains('is-on')) open(p); });
+      p.addEventListener('mouseenter', function () { if (hover.matches && !p.classList.contains('is-on')) open(p); });
       p.addEventListener('focusin', function () { if (wide.matches && !p.classList.contains('is-on')) open(p); });
     });
   })();
 
-  /* ---------- 5. what I build: ask Harvey ---------- */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-ask]'); if (!b || b.closest('.bbh')) return;
-    e.preventDefault();
-    if (window.BBChat) window.BBChat.open(b.getAttribute('data-ask'));
-  });
+  /* ---------- 2. where is it weak ---------- */
+  (function () {
+    var sc = $('[data-sc2]'); if (!sc) return;
+    var rows = $$('.row', sc), hover = mq('(hover: hover) and (min-width: 861px)'), cur = -1, went = false;
+    function draw(det) { det.classList.add('in'); }
+    function pick(i, first) {
+      if (i === cur) return;
+      cur = i;
+      rows.forEach(function (r, k) {
+        var on = k === i, det = document.getElementById(r.getAttribute('aria-controls'));
+        r.classList.toggle('on', on);
+        r.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (!det) return;
+        if (!on) { det.hidden = true; return; }
+        det.hidden = false;
+        if (first || calm) return;
+        det.classList.add('enter');
+        void det.offsetWidth;
+        det.classList.remove('enter');
+        if (went) setTimeout(function () { draw(det); }, 380);
+      });
+    }
+    var start = rows.findIndex(function (r) { return r.getAttribute('aria-expanded') === 'true'; });
+    pick(start < 0 ? 0 : start, true);
+    rows.forEach(function (r, k) {
+      r.addEventListener('click', function () { pick(k); });
+      r.addEventListener('mouseenter', function () { if (hover.matches) pick(k); });
+    });
+    once(sc, 0.25, function () {
+      went = true; sc.classList.add('go');
+      setTimeout(function () { var d = document.getElementById(rows[cur].getAttribute('aria-controls')); if (d) draw(d); }, calm ? 0 : 1500);
+    });
+  })();
+
+  /* ---------- 3. three steps ---------- */
+  (function () {
+    var list = $('[data-steps]'); if (!list) return;
+    var steps = $$('.stp', list);
+    if (calm || !window.IntersectionObserver) return;   // the HTML already shows all three finished
+    var HIT = 67, ROW = 6, COL = 7;
+    function cross(i) { return i !== HIT && (Math.floor(i / 10) === ROW || i % 10 === COL); }
+    // back to the start: no bar, no ring, no ink, no stamp (only once the section is still below the screen)
+    var r = list.getBoundingClientRect();
+    if (r.top < window.innerHeight) return;
+    steps.forEach(function (li, k) {
+      li.classList.remove('on');
+      var cells = $$('.g10 > span', li);
+      if (k === 0) { cells[HIT].classList.remove('hit'); var ring = $('.ring', cells[HIT]); if (ring) ring.classList.remove('in'); }
+      if (k === 1) cells.forEach(function (c, i) { if (cross(i)) c.classList.remove('ink'); });
+    });
+    var play = [
+      function (li) {
+        li.classList.add('on', 'play');
+        return wait(1150).then(function () {
+          var c = $$('.g10 > span', li)[HIT]; c.classList.add('hit');
+          return wait(40).then(function () { var ring = $('.ring', c); if (ring) ring.classList.add('in'); });
+        });
+      },
+      function (li) {
+        li.classList.add('on', 'play');
+        $$('.g10 > span', li).forEach(function (c, i) {
+          if (cross(i)) setTimeout(function () { c.classList.add('ink'); }, 250 + (Math.abs(Math.floor(i / 10) - ROW) + Math.abs(i % 10 - COL)) * 85);
+        });
+      },
+      function (li) { li.classList.add('on', 'play'); }
+    ];
+    once(list, 0.35, function () { steps.forEach(function (li, k) { setTimeout(function () { play[k](li); }, k * 1600); }); });
+  })();
+
+  /* ---------- 4. what is 1% worth ---------- */
+  (function () {
+    var rev = $('#w-rev'), mar = $('#w-mar'); if (!rev || !mar) return;
+    var grid = $('#w-grid'), cells = $$('span', grid), ring = $('.ring', grid), nudge = $('#w-try');
+    function money(n) { return Math.round(n).toLocaleString('en-GB'); }
+    function put(id, text) { var el = document.getElementById(id); if (!el) return; var s = $('span', el); (s || el).textContent = text; }
+    function sym() { return document.documentElement.getAttribute('data-cur') === 'gbp' ? '£' : '$'; }
+    function sum() {
+      var t = Number(rev.value) || 10, m = Number(mar.value) || 10;
+      var T = t * 1e6, E = T * m / 100, add = T * 0.01, up = Math.round(add / E * 1000) / 10;
+      put('w-revv', t + 'm'); put('w-marv', m + '%');
+      put('w-add', money(add)); put('w-up', '+' + up + '%'); put('w-val', money(add * 5));
+      cells.forEach(function (c, i) { c.classList.toggle('p', i >= 100 - m); c.classList.toggle('one', i === 99 - m); });
+      if (ring && ring.parentNode !== cells[99 - m]) cells[99 - m].appendChild(ring);
+      put('w-say', 'At a ' + m + '% margin, one more square is ' + up + '% more profit.');
+      rev.setAttribute('aria-valuetext', sym() + t + ' million');
+      mar.setAttribute('aria-valuetext', m + '%');
+      place(t);
+    }
+    // the nudge points at the revenue slider's thumb; its words sit to the right of the arrow, or to the left near the end
+    function place(t) {
+      if (!nudge) return;
+      var rw = rev.clientWidth || 600, tx = (t - 1) / 99 * (rw - 24) + 12, note = $('.pen', nudge), tw = note.offsetWidth, L = 50;
+      nudge.style.setProperty('--x', tx.toFixed(1) + 'px');
+      if (tx + L + tw > rw) { L = -50 - tw; if (tx + L < 0) L = Math.max(-tx, rw - tx - tw); }
+      note.style.left = L + 'px';
+      nudge.classList.toggle('flip', L + tw / 2 < 0);
+    }
+    rev.addEventListener('input', sum); mar.addEventListener('input', sum);
+    // the nudge has done its job the moment someone moves either slider: it fades at once, and the room it took closes
+    // when they let go, so the slider never moves out from under a finger. Only a person's own input counts.
+    var nudged = false;
+    function hush(e) {
+      if (nudged || !e.isTrusted || !nudge) return;
+      nudged = true; nudge.classList.add('gone');
+      e.target.addEventListener('change', function () { setTimeout(function () { nudge.parentElement.classList.add('shut'); }, 200); }, { once: true });
+    }
+    rev.addEventListener('input', hush); mar.addEventListener('input', hush);
+    document.addEventListener('bb:cur', sum);
+    if (window.ResizeObserver) new ResizeObserver(function () { place(Number(rev.value) || 10); }).observe(rev);
+    sum();
+  })();
 })();
