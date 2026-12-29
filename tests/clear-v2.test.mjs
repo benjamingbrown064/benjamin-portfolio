@@ -121,3 +121,13 @@ test("v2 articles: the parts come in version 2's order, for every entry", async 
     assert.doesNotMatch(html, /Gap · |gapmark|gapbox|class="ax-tz"/, `${slug}: no gap markers, no earlier teasers`);
   }
 });
+
+test("v2 Notes page: the series cards, the empty-filter box and the sign-up box", async () => {
+  const html = await get("/journal");
+  assert.ok(html.includes('<span class="jx-ser-h">The Handover<span class="stop">.</span></span>') && html.includes('<span class="jx-ser-h">The 1<span class="stop">%</span></span>'), "the two series cards");
+  assert.ok(html.includes('<p class="jx-empty" id="jn-empty" hidden>Nothing filed under that yet.</p>'), "the empty-filter message, in the page");
+  assert.match(html, /<section class="sec pg jx-sub" id="subscribe"[^>]*>\s*<div class="wrap"><div class="mailrow">/, "the sign-up in its box");
+  const css = await get("/v14/css/journal.css");
+  assert.match(css, /\.jx-empty\{[^}]*border:1\.5px dashed/, "the empty-filter box is dashed");
+  assert.match(css, /\.mailrow\{[^}]*border-radius:32px;background:var\(--sec2\)/, "the sign-up box is grey and rounded");
+});

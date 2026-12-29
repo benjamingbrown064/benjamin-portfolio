@@ -60,7 +60,10 @@
 .ent .rd{display:inline-block;margin-top:14px;font-size:14px;font-weight:500;line-height:1.6}
 .ent a:hover h3{color:var(--bb-signal)}
 .ent a:focus-visible{outline:2px solid var(--bb-signal);outline-offset:6px;border-radius:18px}
-.jx-empty{margin-top:24px;font-size:16px;color:var(--mute)}
+/* no entry under a filter (version 2): a dashed box where the cards would be */
+.jx-empty{margin-top:clamp(36px,4vw,56px);padding:44px 24px;border-radius:18px;border:1.5px dashed #C7C7CC;text-align:center;font-size:16px;color:var(--mute)}
+[data-theme="dark"] .jx-empty{border-color:#48484A}
+.jx-empty[hidden]{display:none}
 @media (max-width:960px){.ents{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.jx-filt{justify-content:flex-start}}
 @media (max-width:600px){.ents{grid-template-columns:minmax(0,1fr)}}
