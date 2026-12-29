@@ -1,5 +1,5 @@
 /* v14 method device (site/v14/partials/device.html): the ten parts drawn as one unit, numbered 01 to 10 on the right.
-   Shared by the home page (where v14/js/device.js builds it while the scene is pinned) and /method (shown finished).
+   Used by /method, where it shows finished (the earlier home page built it while the scene was pinned).
    Size it with the height of its box; the width follows. The area names beside the numbers are hidden unless a page
    shows them (home, from 700px). */
 .bbd{position:relative;height:100%;aspect-ratio:770/830}

@@ -1,5 +1,5 @@
 /* v14 scorecard: the ten areas with a score today and a target, sortable, one area open at a time (v14/js/scorecard.js).
-   Shared by the home page and /method. Phone first: on a phone the open area's detail sits under its row, like an
+   Used by /method (the home page has its own, .sc2 in home.css). Phone first: on a phone the open area's detail sits under its row, like an
    accordion; from 1024px the detail sits beside the list. A scorecard with data-sc-acc (the method page) keeps the detail
    under its row at every width; its own layout is in that page's CSS. */
 .score-t h3{font-size:22px;line-height:1.15;letter-spacing:-.035em;font-weight:600}

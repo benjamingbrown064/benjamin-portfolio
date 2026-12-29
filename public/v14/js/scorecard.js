@@ -1,4 +1,4 @@
-/* v14 scorecard, shared by the home page and /method. Plain script; the list, the scores and the open area's detail are
+/* v14 scorecard, used by /method (the home page has its own, home.js part 2). Plain script; the list, the scores and the open area's detail are
    all in the HTML, and the detail for every area is in the JSON block inside the scorecard
    (<script type="application/json">). Each scorecard on the page ([data-sc]) gets:
    - sort: method order or biggest gap first (the [data-sort] buttons near it);

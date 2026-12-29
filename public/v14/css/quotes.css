@@ -1,5 +1,5 @@
-/* v14 · client quotes (site/v14/partials/quote-*.html): /about shows all three; the home page shows James's card under
-   its own big John Graeme quote (home.css).
+/* v14 · client quotes (site/v14/partials/quote-*.html): /about shows all three; the home page shows James's card (styled
+   by home.css, not this file) beside its own big John Graeme quote.
    Phone first; 700px two columns; 1024px the 1440px design: John's card large on the left, the others stacked right. */
 .ab-tm-grid{margin-top:28px;display:flex;flex-direction:column;gap:10px}
 .ab-q{padding:24px;border-radius:var(--r-lg);background:var(--card);display:flex;flex-direction:column}
