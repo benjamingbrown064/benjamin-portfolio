@@ -224,3 +224,22 @@ test("v2 method: the scorecard detail in v2's layout, with the real What it mean
   assert.equal(dets.filter((d) => d[3]).length, (html.match(/<button type="button" aria-label="[^"]*, behind" class="r behind"/g) || []).length, "the why line is red for the rows behind pace");
   assert.doesNotMatch(html, /Wording to come/);
 });
+
+test("v2 titles: the home page's browser and share titles follow the new headline (Ben approved)", async () => {
+  const home = await get("/");
+  const T = "Benjamin Brown® · Make your team superhuman with AI";
+  const D = "I make established businesses more profitable with AI. I find what 1% is worth in every area, build it into the work and hand it over to your team. For businesses turning over £3m or more.";
+  assert.ok(home.includes(`<title>${T}</title>`), "browser title");
+  assert.ok(home.includes(`<meta name="description" content="${D}">`), "description");
+  for (const m of ["og:title", "twitter:title"]) assert.ok(home.includes(`content="${T}"`) && new RegExp(`<meta (property|name)="${m}" content="${T}">`).test(home), m);
+  for (const m of ["og:description", "twitter:description"]) assert.match(home, new RegExp(`<meta (property|name)="${m}" content="${D.replace(/[.£]/g, (c) => "\\" + c)}">`), m);
+  const ld = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ld["@graph"].find((x) => x["@type"] === "Person").description, D, "structured data");
+  assert.match(home, /<meta property="og:image" content="https:\/\/benjaminbrown\.co\/og\/site-make-your-team-superhuman\.jpg">/, "the new share picture");
+  assert.match(home, /<meta property="og:image:alt" content="Benjamin Brown\. Make your team superhuman\.">/, "its description");
+  assert.equal((await fetch(BASE + "/og/site-make-your-team-superhuman.jpg", { method: "HEAD" })).status, 200);
+  assert.equal((await fetch(BASE + "/og/site.jpg", { method: "HEAD" })).status, 404, "the earlier picture, lettered with the earlier headline, is gone");
+  for (const p of ["/", "/work", "/method", "/about", "/journal", "/contact"]) assert.doesNotMatch(await get(p), /1% better, in every area of your business|Agents that make teams superhuman/, `${p}: no earlier headline in its head`);
+  const md = read("site/assistant.md");
+  assert.doesNotMatch(md, /tap the microphone|start a voice call/, "Harvey's notes do not describe a voice call the window does not have");
+});
