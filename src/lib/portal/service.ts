@@ -138,6 +138,11 @@ export async function audit(action: "download" | "sign_in" | "sign_out" | "sign_
 
 export type DueMail = { id: number; kind: "message" | "file" | "done" | "update" | "need"; client_id: string | null; email: string; staff: boolean };
 
+/** Sign-in tries older than two days and sent-email rows older than 30 go. Client data is never touched here. */
+export async function tidy(): Promise<Record<string, number>> {
+  return rpc("cp_cleanup", {});
+}
+
 /** The emails that are due, each handed out once. */
 export async function takeDueMail(): Promise<DueMail[]> {
   return (await rpc<DueMail[]>("cp_mail_take", {})) ?? [];

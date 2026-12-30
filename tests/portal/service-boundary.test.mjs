@@ -20,7 +20,7 @@ const SERVICE = "src/lib/portal/service.ts";
 // The files that may call the service file's narrow helpers: sign-in and people (api), the email queue (mail), and
 // file links after a read as the signed-in person (pages).
 const MAY_IMPORT_SERVICE = new Set(["src/lib/portal/api.ts", "src/lib/portal/mail.ts", "src/lib/portal/pages.ts"]);
-const SERVICE_EXPORTS = ["ServiceError", "loginAllowed", "loginTry", "createCode", "ensureUser", "removeUserIfUnneeded", "Allowed", "signUpload", "readUploaded", "fileChecked", "signDownload", "audit", "DueMail", "takeDueMail"];
+const SERVICE_EXPORTS = ["ServiceError", "loginAllowed", "loginTry", "createCode", "ensureUser", "removeUserIfUnneeded", "Allowed", "signUpload", "readUploaded", "fileChecked", "signDownload", "audit", "tidy", "DueMail", "takeDueMail"];
 
 test("portal: the service key is read in one file only", () => {
   assert.ok(PORTAL.length > 10, "found the portal files");

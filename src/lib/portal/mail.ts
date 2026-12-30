@@ -10,7 +10,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import facts from "../../../site/facts.json";
 import { mailCaptureDir, onTestProject } from "./config";
-import { type DueMail, takeDueMail } from "./service";
+import { type DueMail, takeDueMail, tidy } from "./service";
 
 const HEAD = "font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400";
 const GREY = "color:#6E6E73";
@@ -130,6 +130,13 @@ export async function sendMail(to: string, m: Mail): Promise<boolean> {
     console.error("portal mail: send failed");
     return false;
   }
+}
+
+/** For the scheduler: send what is due, then tidy the sign-in tries. */
+export async function scheduled(): Promise<{ sent: number; tidied: boolean }> {
+  const sent = await flushMail();
+  const tidied = await tidy().then(() => true, () => false);
+  return { sent, tidied };
 }
 
 /** Sends whatever the database has queued and is due. Safe to call often and from several servers at once. */

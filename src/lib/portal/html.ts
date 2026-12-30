@@ -118,11 +118,12 @@ ${foot()}`;
 }
 
 /** Sign-in, second step and the full-page messages (no access, signed out, something went wrong). */
-export function plainPage(title: string, main: string): string {
+export function plainPage(title: string, main: string, opts: { login?: boolean } = {}): string {
+  // The sign-in pages are the sample's sign-in (body "inner"); full-page messages use the client area's cards.
   return `${head(title)}
-<body id="top" class="inner client portal plain" data-area="login">
+<body id="top" class="inner ${opts.login ? "" : "client "}portal plain" data-area="login">
 ${SYMBOLS}
-<header class="bar cbar"><div class="l"></div><a class="home" href="/" aria-label="Benjamin Brown, home"><img src="/portal/img/wordmark-framed-cloud.svg" alt="" width="165" height="36"></a><div class="r"><div class="ctl"><button class="sq dim th" id="theme" type="button" aria-label="Switch to the dark theme" title="Switch to the dark theme">${THEME}</button></div></div></header>
+<header class="bar cbar"><div class="l"><nav aria-label="Website" class="bbn-links"><a href="/">Back to the website</a></nav></div><a class="home" href="/" aria-label="Benjamin Brown, home"><img src="/portal/img/wordmark-framed-cloud.svg" alt="" width="165" height="36"></a><div class="r"><div class="ctl"><button class="sq dim th" id="theme" type="button" aria-label="Switch to the dark theme" title="Switch to the dark theme">${THEME}</button></div></div></header>
 <main id="main">
 ${main}
 </main>

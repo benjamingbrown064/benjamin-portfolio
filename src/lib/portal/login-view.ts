@@ -4,7 +4,7 @@ import { FILES, MESSAGES, OVERVIEW, PROGRESS } from "./icons";
 
 export function loginPage(o: { next: string; out: boolean; removed?: boolean }): string {
   const note = o.out ? '<p class="banner sm" role="status">You were signed out. Sign in again to carry on; anything you were typing is kept on this device.</p>' : "";
-  const html = `<h1 class="sr">Client area sign in</h1><section class="sec soft login login2"><div class="wrap lg2">
+  const html = `<h1 class="sr">Client area sign in</h1><section class="sec soft login login2" style="--pt:96px;--pb:clamp(24px,2.4vw,32px)"><div class="wrap lg2">
   <div class="lcard form lt" data-login data-next="${esc(o.next)}">
     <div class="lview" id="v-mail"><p class="eyebrow">Client area</p><h2 tabindex="-1">Sign in<i>.</i></h2>${note}<p class="sub">Enter your email and I'll send you a six-digit code. No password to remember.</p>
 <form class="lf" id="mail-form" novalidate><div><label class="fl2" for="lm">Email</label><input id="lm" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="200"><p class="ferr" id="lm-e" hidden>Enter the email address you use with the studio.</p></div><button class="bbtn pri" type="submit">Email me a code ${ARROW}</button><p class="ferr" id="mail-x" role="alert" hidden></p></form>
@@ -21,7 +21,7 @@ export function loginPage(o: { next: string; out: boolean; removed?: boolean }):
       <ul class="inside"><li>${OVERVIEW}<span>Updates</span></li><li>${PROGRESS}<span>Progress</span></li><li>${FILES}<span>Files</span></li><li>${MESSAGES}<span>Messages</span></li></ul></div>
   </div>
 </div></section>`;
-  return plainPage("Sign in · Client area", html);
+  return plainPage("Sign in · Client area", html, { login: true });
 }
 
 /** The second step. `mode`: "enrol" (no authenticator yet, or adding the second), "verify" (pass it). */
@@ -33,7 +33,7 @@ ${qr ? `<p class="qr"><img src="${esc(qr)}" alt="QR code for the authenticator a
 <form class="lf" data-form="mfa" data-factor="${esc(o.enrol.id)}" data-next="${esc(o.next)}" novalidate><div><label class="fl2" for="mc">The six-digit code it shows</label><input class="code6" id="mc" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="ferr" data-err="code" hidden>Enter all six digits.</p></div><button class="bbtn pri" type="submit">Check it ${ARROW}</button><p class="ferr" data-x role="alert" hidden></p></form>`
     : `<p class="eyebrow">Studio · Second step</p><h2 tabindex="-1">Your authenticator<i>.</i></h2><p class="sub">Type the code from your authenticator app.</p>
 <form class="lf" data-form="mfa" data-factor="${esc(o.factors[0]?.id ?? "")}" data-next="${esc(o.next)}" novalidate>${o.factors.length > 1 ? `<div><label class="fl2" for="mf">Which app</label><select id="mf" name="factor" class="in1">${o.factors.map((f) => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("")}</select></div>` : ""}<div><label class="fl2" for="mc">Six-digit code</label><input class="code6" id="mc" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><p class="ferr" data-err="code" hidden>Enter all six digits.</p></div><button class="bbtn pri" type="submit">Open the studio ${ARROW}</button><p class="ferr" data-x role="alert" hidden></p></form>`;
-  const html = `<section class="sec soft login login2"><div class="wrap lg2"><div class="lcard form lt"><div class="lview">${body}<p class="foot2"><span><button type="button" class="linkbtn" data-signout>Sign out</button></span></p></div></div>
+  const html = `<section class="sec soft login login2" style="--pt:96px;--pb:clamp(24px,2.4vw,32px)"><div class="wrap lg2"><div class="lcard form lt"><div class="lview">${body}<p class="foot2"><span><button type="button" class="linkbtn" data-signout>Sign out</button></span></p></div></div>
 <div class="lcard photo dk"><img src="/portal/img/ben-studio-wide.jpg" alt="" style="object-position:50% 30%"><p class="eyebrow top">Studio</p><div class="tx"><h2>Two steps, every time<i>.</i></h2></div></div></div></section>`;
-  return plainPage("Second step · Studio", html);
+  return plainPage("Second step · Studio", html, { login: true });
 }

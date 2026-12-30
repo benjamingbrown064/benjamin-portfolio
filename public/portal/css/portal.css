@@ -52,3 +52,7 @@ code.key{font-family:var(--bb-mono);font-size:14px;letter-spacing:.06em;word-bre
 .ferr:empty{display:none}
 .plain .cbar .l{min-width:44px}
 @media (max-width:600px){.acct-dl div{grid-template-columns:1fr;gap:2px}.chctl{margin-top:8px}}
+.cg.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.cg.c2{grid-template-columns:1fr}}
+.client.plain .state{padding-top:clamp(120px,11.5vw,160px)}
+@media (max-width:860px){.client.plain .state{padding-top:104px}}

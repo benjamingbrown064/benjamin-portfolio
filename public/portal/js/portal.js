@@ -101,7 +101,8 @@
   // ---- tabs (studio client page): data-pane, kept in the address so a link can open one
   const tabs = $$('.stabs [data-pane]');
   if (tabs.length) {
-    const open = id => { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.pane === id)); $$('.pane').forEach(p => { p.hidden = p.id !== id; }); };
+    // the panes are pane-<name> and the address says #<name>, so opening a link does not jump the page past the tabs
+    const open = id => { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.pane === id)); $$('.pane').forEach(p => { p.hidden = p.id !== 'pane-' + id; }); };
     tabs.forEach(b => b.addEventListener('click', () => { open(b.dataset.pane); history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.pane); }));
     const h = location.hash.slice(1); open(tabs.some(b => b.dataset.pane === h) ? h : tabs[0].dataset.pane);
   }
@@ -198,7 +199,6 @@
     busy(b, true); const r = await post('thread/close', { thread: b.dataset.close }); if (r.ok) location.reload(); else { busy(b, false); if (r.error) say(r.error); }
   });
   const reading = $('[data-read]'); if (reading && reading.dataset.read) post('thread/read', { thread: reading.dataset.read });
-  const msgs = $('.thread .msgs'); if (msgs && msgs.lastElementChild) msgs.lastElementChild.scrollIntoView({ block: 'nearest' });
 
   // ---- account: more than one company
   document.addEventListener('click', async e => { const b = e.target.closest('[data-switch]'); if (!b) return; const r = await post('client/select', { client: b.dataset.switch }); if (r.ok) location.href = '/client'; else if (r.error) say(r.error); });
@@ -255,7 +255,7 @@
     ['pj-t', 'pj-s', 'pj-f'].forEach(id => { const e = $('#' + id); if (e) e.addEventListener('input', () => mark('project')); });
     // milestones
     const order = { done: 'now', now: 'next', next: 'done' }, word = { done: 'Done', now: 'Now', next: 'Next' };
-    const pj = $('#project');
+    const pj = $('#pane-project');
     if (pj) {
       pj.addEventListener('click', e => {
         const s = e.target.closest('.stbtn'), x = e.target.closest('[data-x]'), a = e.target.closest('[data-add]');
@@ -266,7 +266,7 @@
       pj.addEventListener('input', e => { const li = e.target.closest('.mst li'); if (!li) return; if (e.target.type === 'date') $('.why', li).hidden = !(li.dataset.was && e.target.value > li.dataset.was); mark('milestones'); });
     }
     // scores
-    const scp = $('#scores');
+    const scp = $('#pane-scores');
     if (scp) scp.addEventListener('click', e => { const b = e.target.closest('.stepper button'); if (!b) return; const o = $('output', b.parentNode); o.value = o.textContent = Math.max(0, Math.min(10, +o.textContent + +b.dataset.step)); mark('scores'); });
     // publish: save what is typed, then one call puts all of it in front of the client
     const pub = $('#pub-go');

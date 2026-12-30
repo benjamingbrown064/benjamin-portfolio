@@ -117,7 +117,7 @@ export async function overview(v: View): Promise<string> {
   const msgCard = `<div class="cc"><div class="top"><p class="eyebrow">Messages · Open</p><span class="count">${open.length}</span></div>${open.length ? `<ul class="trows">${open.slice(0, 3).map((t) => `<li><a href="${esc(v.base)}/messages?t=${esc(t.id)}"><span class="tn"><b>${isUnread(t, r) ? '<i class="dot" aria-label="Unread"></i>' : ""}${esc(t.subject)}</b><small>${esc(when(t.last_at))}</small></span>${chip(t, "client")}</a></li>`).join("")}</ul>` : '<p class="empty">Nothing open. Ask me anything.</p>'}<a class="link more" href="${esc(v.base)}/messages">All messages ${LINK_ARROW}</a></div>`;
   html += `<section class="sec crow"><div class="wrap"><div class="cg a">${needsCard}${u}</div></div></section>`;
   html += `<section class="sec crow"><div class="wrap"><div class="cg a">${stand}${contact}</div></div></section>`;
-  html += `<section class="sec crow last"><div class="wrap"><div class="cg a">${filesCard}${msgCard}</div></div></section>`;
+  html += `<section class="sec crow last"><div class="wrap"><div class="cg c2">${filesCard}${msgCard}</div></div></section>`;
   return clientPage("Overview · Client area", nav(v, "", unread), html);
 }
 
@@ -197,7 +197,7 @@ ${v.role === "finance" ? "" : `<div class="cc drop" id="drop" data-upload data-c
 export function bubble(m: Message, mine: boolean, side: "client" | "studio"): string {
   const who = m.from_staff ? (side === "studio" && mine ? "You" : "Ben") : mine ? "You" : m.author_name;
   const av = m.from_staff ? '<img class="av" src="/portal/img/ben-office.jpg" alt="" loading="lazy">' : `<span class="av${mine ? " me" : ""}">${esc((m.author_name || "?").slice(0, 1).toUpperCase())}</span>`;
-  return `<div class="msg ${mine ? "you" : "ben"}">${mine ? "" : av}<div class="bub"><p class="mh"><b>${esc(who)}</b><time datetime="${esc(m.created_at)}">${esc(when(m.created_at))}</time></p><p>${para(m.body)}</p></div>${mine ? av : ""}</div>`;
+  return `<div class="msg ${mine ? "you" : "ben"}">${av}<div class="bub"><p class="mh"><b>${esc(who)}</b><time datetime="${esc(m.created_at)}">${esc(when(m.created_at))}</time></p><p>${para(m.body)}</p></div></div>`;
 }
 
 export function threadFiles(fl: FileRow[]): string {
