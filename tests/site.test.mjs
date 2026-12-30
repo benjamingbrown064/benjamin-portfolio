@@ -259,13 +259,14 @@ after(async () => {
   for (const [table, filter] of made) await db(`${table}?${filter}`, { method: "DELETE" });
 });
 
-test("v14 stage 3: every article closes on what 1% is worth, and Notes filters by tag (clear version, 29 Dec)", async () => {
+test("v14 stage 3: every article closes on the site's closing panel (version 2: the first read and a coffee), and Notes filters by tag (clear version, 29 Dec)", async () => {
   const html = await (await fetch(BASE + "/journal")).text();
   for (const tag of ["All", "Guides", "The Handover", "Notes"]) assert.match(html, new RegExp(`<button type="button" data-tag="[a-z-]+" aria-pressed="(true|false)">${tag} <span>\\d+</span></button>`), `filter ${tag}`);
   const links = [...new Set([...html.matchAll(/href="(\/journal\/[a-z0-9-]+)"/g)].map((m) => m[1]))];
   for (const l of links) {
     const a = await (await fetch(BASE + l)).text();
-    assert.match(a, /href="\/one-percent"[^>]*>[\s\S]{0,200}See what 1% is worth/, l);
+    assert.match(a, /<div class="cl" id="ask">[\s\S]*?href="\/first-read"[^>]*><span>Take the free first read<\/span>[\s\S]*?data-bb-book><span>Grab a coffee<\/span>/, l);
+    assert.match(a, /<section class="sec pg jx-sub" id="subscribe"/, `${l}: the sign-up box before it`);
     assert.match(a, /<body class="v14 /, l);
   }
 });

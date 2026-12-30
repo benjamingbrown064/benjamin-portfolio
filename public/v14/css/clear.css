@@ -259,7 +259,7 @@ button.r{cursor:pointer}
 .close.slim>.wrap{padding-top:0}
 .close.slim .foot{border-top:0}
 .cv .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px;padding-top:40px}
-.cv .foot-brand{display:flex;flex-direction:column;gap:24px;grid-column:1/-1}
+.cv .foot-brand{display:flex;flex-direction:column;gap:32px;grid-column:1/-1}
 .cv .foot-lock{grid-column:auto}
 .cv .foot-reach{align-self:auto;gap:6px;font-size:15px}
 .cv .foot-time{grid-column:1/-1;align-items:flex-start;text-align:left;gap:14px}
@@ -267,7 +267,7 @@ button.r{cursor:pointer}
 .cv .foot-clocks{flex-direction:row;gap:48px}
 .cv .foot-clock{gap:2px}
 .cv .foot-clock span{font-size:13px}
-.cv .foot-clock b{font-family:var(--bb-display);font-weight:400;font-size:32px;line-height:1;letter-spacing:.005em}
+.cv .foot-clock b{font-family:var(--bb-display);font-weight:400;font-size:32px;line-height:1.16;letter-spacing:.005em}
 .cv .foot-studio{font-size:13px;line-height:1.55}
 .cv .foot-bot{margin-top:48px;font-size:13px}
 .cv .foot-bot a{color:#A1A1A6}

@@ -305,5 +305,3 @@
   .cv .tiles-k{gap:6px}
 }
 @media (prefers-reduced-motion:reduce){.cv .nc img{transition:none}}
-/* the kept Visit button (not in the export) goes under "See how it works", so the sentence keeps the export's width */
-@media (min-width:901px){.cv .cs-bn .bn-xs{max-width:380px}}

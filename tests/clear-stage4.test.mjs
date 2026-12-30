@@ -127,8 +127,9 @@ test("clear stage 4: each article has the export's banner, cover, side list, sig
     assert.equal((more[1].match(/<li class="ent"/g) || []).length, 2, `${slug}: two entry cards`);
     assert.doesNotMatch(more[1], new RegExp(`href="/journal/${slug}"`), `${slug}: not itself`);
     assert.match(html, /<section class="sec pg jx-sub" id="subscribe"[\s\S]*?<form class="subf" data-sub novalidate>/, `${slug}: the sign-up`);
-    assert.ok(html.includes('<h2 class="cl-h rise">In your inbox<br>each week<span class="stop">.</span></h2>') && html.includes('<a class="btn on-dark" href="#subscribe"><span>Subscribe</span>'), `${slug}: the closing`);
-    assert.match(html, /href="\/one-percent"[^>]*>[\s\S]{0,200}See what 1% is worth/, `${slug}: what 1% is worth`);
+    // version 2: the site's usual closing panel (the sign-up box sits just above it)
+    assert.ok(html.includes('<h2 class="cl-h rise">Your team,<br>superhuman<span class="stop">.</span></h2>') && html.includes('<a class="btn on-dark" href="/first-read"><span>Take the free first read</span>') && html.includes('<button type="button" class="btn sec on-dark" data-bb-book><span>Grab a coffee</span>'), `${slug}: the closing`);
+    assert.doesNotMatch(html, /In your inbox<br>each week/, `${slug}: no second sign-up call in the closing`);
   }
 });
 
