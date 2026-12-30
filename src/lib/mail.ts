@@ -4,6 +4,7 @@
 // through here: those emails wait for Ben's approval on Telegram.
 import facts from "../../site/facts.json";
 import { type CalcResult, calcLines } from "./calc";
+import { calcMailHtml } from "./calc-mail";
 
 const FROM = process.env.MAIL_FROM || `${facts.name} <${facts.email}>`;
 const REPLY_TO = process.env.MAIL_REPLY_TO || "ben@benjaminbrown.co";
@@ -91,10 +92,10 @@ export function receiptContent(r: Receipt): { subject: string; lines: string[]; 
         "Here is the sum you worked out on my calculator.",
         ...calcLines(r.result),
         "It is an illustration, not a forecast. A price rise assumes you sell the same amount, a cost saving is never free to make, and a multiple is an opinion until someone writes a cheque.",
-        "If you want to find where your 1% is, reply to this email or book a coffee on the site.",
+        "If you want to find where your 1% is, reply to this email. It comes straight to me.",
         ...sign,
       ],
-      link: { label: "Run the numbers again", url: `${facts.siteUrl}/one-percent` },
+      link: { label: "Take the first read", url: `${facts.siteUrl}/first-read` },
     };
   }
   if (r.kind === "first-read") {
@@ -148,7 +149,7 @@ export async function sendReceipt(r: Receipt): Promise<boolean> {
     const { subject, lines, link, foot = FOOT } = receiptContent(r);
     const body = lines.slice(0, -2), sign = lines.slice(-2);
     const text = [...body, ...(link ? [`${link.label}: ${link.url}`] : []), sign.join("\n"), "--", foot].join("\n\n");
-    const html =
+    const html = r.kind === "calc" ? calcMailHtml(r.result, facts.siteUrl, esc(foot)) :
       `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1d1d1f;max-width:560px">` +
       body.map((l) => `<p style="margin:0 0 16px">${esc(l)}</p>`).join("") +
       (link ? `<p style="margin:8px 0 24px"><a href="${esc(link.url)}" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:500">${esc(link.label)}</a></p>` : "") +

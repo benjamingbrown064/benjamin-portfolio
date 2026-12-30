@@ -50,3 +50,6 @@
 .lg-chips li{display:flex;align-items:center;height:32px;padding:0 12px;border-radius:6px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.28);font-size:13px;font-weight:500;line-height:1.4;color:#F5F5F7}
 @media (max-width:860px){.lg-in{grid-template-columns:minmax(0,1fr)}.lg-c{min-height:0}.lg-r{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.lg-f .btn .spin{animation:none}}
+
+/* the six-digit code */
+.lg-f .lg-code{height:72px;text-align:center;font:400 38px/1 Anton,Impact,sans-serif;letter-spacing:.28em;padding-left:.28em}

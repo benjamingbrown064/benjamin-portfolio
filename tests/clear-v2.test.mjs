@@ -132,12 +132,12 @@ test("v2 Notes page: the series cards, the empty-filter box and the sign-up box"
   assert.match(css, /\.mailrow\{[^}]*border-radius:32px;background:var\(--sec2\)/, "the sign-up box is grey and rounded");
 });
 
-test("v2 login: two equal cards, the form with the label Email, the studio photograph, its four views and messages", async () => {
+test("v2 login: two equal cards, the form with the label Email, the studio photograph, its three views and messages", async () => {
   const html = await get("/login");
   assert.equal((html.match(/<div class="lg-c lg-[lr]">/g) || []).length, 2, "two cards");
-  assert.equal((html.match(/<label class="lg-lb" for="lg-em2?">Email<\/label>/g) || []).length, 2, "the label is Email");
-  for (const [v, h] of [["signin", "Sign in"], ["reset", "Reset your password"], ["sent", "Check your inbox"], ["in", "Welcome back"]]) assert.match(html, new RegExp(`data-v="${v}"[^>]*>\\s*<p class="eyb">Client area</p>\\s*<h1 class="lg-h" tabindex="-1">${h}<span class="stop">\\.</span></h1>`), `${v}: ${h}`);
-  for (const w of ["Enter the email address you use with the studio.", "Enter your password.", "It’s on its way to your inbox. It works once, for the next 15 minutes. Nothing there? Check your spam folder.", "Taking you to your client area.", "Keep me signed in", "Email me a sign-in link", "Send reset link", "← Back to sign in"]) assert.ok(html.includes(w), w);
+  assert.equal((html.match(/<label class="lg-lb" for="lg-em">Email<\/label>/g) || []).length, 1, "the label is Email");
+  for (const [v, h] of [["signin", "Sign in"], ["code", "Enter your code"], ["in", "Welcome back"]]) assert.match(html, new RegExp(`data-v="${v}"[^>]*>\\s*<p class="eyb">Client area</p>\\s*<h1 class="lg-h" tabindex="-1">${h}<span class="stop">\\.</span></h1>`), `${v}: ${h}`);
+  for (const w of ["Enter the email address you use with the studio.", "Enter all six digits.", "Taking you to your client area.", "Email me a code", "No email is sent yet.", "← Use a different email"]) assert.ok(html.includes(w), w);
   assert.match(html, /<img src="\/v14\/img\/ben-studio-wide-1400\.webp"[^>]*alt="Ben in the studio at night"/, "the photograph of Ben in the dark studio");
   assert.ok(html.includes('<div class="lg-r-tx"><p class="eyb">Clients only</p><h2 class="lg-r-h">Everything for your project, in one place<span class="stop">.</span></h2><ul class="lg-chips"><li>Progress</li><li>Files</li><li>Invoices</li><li>Support</li></ul></div>'), "label, headline and tags at the bottom");
   assert.doesNotMatch(html, /ben-study-laptop/, "the earlier photograph is gone");
@@ -175,7 +175,7 @@ test("v2 states.html: every message state it draws is on the site with that word
     ["/one-percent", ["Sending.", "Sent. Check your inbox.", "That email address does not look right."]],
     ["/first-read", ["Sending.", "Sent. Check your inbox.", "That email address does not look right.", "Not answered", "Areas you skipped show as not answered. They are left out of the read, not counted as open.", "Listening. Press to stop"]],
     ["/contact", ["A name, please, so I know who I'm replying to.", "That email doesn't look right. Check it and try again.", "That's the five. Email anything else after I reply.", "One file is over 25 MB. Share a link to it in your message instead.", "One file is not a type that can be sent here. Share a link to it in your message instead.", "That didn't send.", "Your answers are still here. Or email me at", "It's with me", "A reply within one working day, from a person. A copy of the reference is on its way to your inbox."]],
-    ["/login", ["Enter the email address you use with the studio.", "Enter your password.", "Check your inbox", "It’s on its way to your inbox. It works once, for the next 15 minutes. Nothing there? Check your spam folder.", "Welcome back", "Taking you to your client area."]],
+    ["/login", ["Enter the email address you use with the studio.", "Enter all six digits.", "Enter your code", "Welcome back", "Taking you to your client area."]],
     ["/journal", ["Nothing filed under that yet."]],
   ];
   for (const [p, words] of want) for (const w of words) assert.ok(pages[p].includes(w) || pages[p].includes(w.replace(/'/g, "’")) || js.contact.includes(w), `${p}: «${w}»`);
