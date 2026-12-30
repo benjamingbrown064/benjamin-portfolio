@@ -30,6 +30,15 @@ const nextConfig: NextConfig = {
       { source: "/blog/:path*", destination: "/journal", permanent: false },
     ];
   },
+  // The client area and studio, as a clickable sample for Ben (docs/v14.md, "Client area preview"). Static files, no data.
+  async rewrites() {
+    return [
+      { source: "/client", destination: "/client-area/client.html" },
+      { source: "/client/:page(progress|files|invoices|support)", destination: "/client-area/client-:page.html" },
+      { source: "/studio", destination: "/client-area/studio.html" },
+      { source: "/studio/:page(client|new)", destination: "/client-area/studio-:page.html" },
+    ];
+  },
   async headers() {
     const year = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
     return [
@@ -44,6 +53,7 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
         ],
       },
+      ...["/client", "/client/:path*", "/studio", "/studio/:path*", "/client-area/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] })),
       {
         source: "/site/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],

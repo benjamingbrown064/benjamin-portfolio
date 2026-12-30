@@ -224,7 +224,7 @@ test("clear stage 4: /login is in the clear version, still noindex, still front 
   assert.match(html, /<body class="v14 page-login cv">/, "clear version");
   assert.match(html, /<meta name="robots" content="noindex/, "noindex");
   assert.match(html, /<title>Client area · Sign in · Benjamin Brown®<\/title>/, "its title");
-  for (const v of ["signin", "reset", "sent", "in"]) assert.ok(html.includes(`data-v="${v}"`), `the ${v} view`);
+  for (const v of ["signin", "code", "in"]) assert.ok(html.includes(`data-v="${v}"`), `the ${v} view`);
   assert.match(html, /<script src="\/v14\/js\/login\.js\?v=[^"]+" defer><\/script>/, "its script");
   const js = await get("/v14/js/login.js");
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon/, "nothing is sent anywhere");

@@ -1,0 +1,82 @@
+/* The studio (studio*.html): Ben's side of the client area. It sits on client.css and adds only what is new. */
+.studio .tagst{color:#f5f5f7;font:600 11px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;padding:7px 9px;border-radius:4px;background:var(--red)}
+.studio .chead{padding-bottom:clamp(20px,2.4vw,32px)}
+.studio .ch h1{font-size:clamp(44px,5.6vw,80px)}
+.studio .close.slim .giant,.studio .close.slim address,.studio .close.slim .time{display:none}
+/* rows of things to do, and of clients */
+.do{list-style:none;margin:14px 0 0;padding:0}
+.do li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.do li:first-child{border-top:0}
+.do b{display:block;font-size:16px;font-weight:600;line-height:1.35;text-wrap:pretty}
+.do small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
+.cc.ink .do li{border-color:rgb(255 255 255/.16)}.cc.ink .do small{color:#a1a1a6}
+.do .empty{display:block;color:var(--muted);font-size:15px}
+.cl-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) 128px;gap:16px;align-items:center;min-height:80px;padding:14px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.cl-row:hover b{color:var(--red)}.cl-row:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.cl-row b{display:block;font-size:17px;font-weight:600}.cl-row small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
+.cl-row .st{justify-self:end}
+/* the client page: tabs, then one panel */
+.stabs{display:flex;flex-wrap:wrap;gap:8px}
+.stabs button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--card);color:var(--ink);font:500 15px/1 var(--sans);cursor:pointer}
+.stabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.stabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.stabs .n{margin-left:7px;opacity:.6}
+.pane[hidden],.studio [hidden]{display:none!important}
+.f{display:grid;gap:8px;margin-top:20px}
+.f label,.f .l{font-size:13px;font-weight:500;color:var(--muted)}
+.in1,.f input,.f textarea,.f select{width:100%;min-height:48px;padding:12px 14px;border-radius:6px;border:1px solid light-dark(#d2d2d7,#48484a);background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--sans)}
+.f textarea{min-height:92px;resize:vertical}
+.in1:focus-visible,.f :is(input,textarea,select):focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.f .err{margin:0;font-size:13.5px;color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.hint{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.srcs{margin:16px 0 0;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:14px;line-height:1.5}
+/* what the client will see */
+.upd h4{margin:18px 0 4px;font-size:13px;font-weight:500;color:#a1a1a6}
+.upd p.t{margin:0;font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.upd h2{font-size:clamp(30px,3vw,44px)}
+/* milestones */
+.mst{list-style:none;margin:10px 0 0;padding:0}
+.mst li{display:grid;grid-template-columns:104px minmax(0,1fr) 164px 40px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mst li:first-child{border-top:0}
+.stbtn{min-height:44px;border:0;border-radius:6px;background:var(--soft);color:var(--ink);font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.stbtn::before{content:"";width:9px;height:9px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--muted)}
+.stbtn[data-s=done]::before{background:var(--ink);box-shadow:none}.stbtn[data-s=now]::before{background:var(--red);box-shadow:none}
+.stbtn:focus-visible,.stepper button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mst .why{grid-column:2/-1;margin:0}
+.stephead{margin:26px 0 0;font-size:16px;font-weight:600}.stephead span{color:var(--muted);font-weight:500;margin-right:8px}
+/* scores */
+.scr{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:12px 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px;font-weight:500}
+.scr .n{font-size:13px;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:4px}.stepper small{width:44px;font-size:12.5px;font-weight:400;color:var(--muted)}
+.stepper button{width:40px;height:40px;border:0;border-radius:6px;background:var(--soft);color:var(--ink);font:500 18px/1 var(--sans);cursor:pointer}
+.stepper output{width:32px;text-align:center;font:400 22px/1 Anton,Impact,sans-serif}
+/* private: never shown to a client, so it never looks like the rest */
+.cc.priv{border:1.5px dashed var(--red);background:none}
+/* the bar that holds unpublished changes */
+.pub{position:sticky;z-index:40;bottom:20px;margin-top:24px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;border-radius:10px;background:#000;color:#f5f5f7;box-shadow:0 12px 34px rgb(0 0 0/.3)}
+.pub p{flex:1;margin:0;font-size:15px;font-weight:500}
+.client .pub .bbtn{border-color:rgb(255 255 255/.42);color:#f5f5f7;cursor:pointer}.client .pub .bbtn.pri{background:#f5f5f7;color:#000;border-color:#f5f5f7}
+.client .pub .bbtn.pri:hover{background:var(--red);border-color:var(--red);color:#fff}
+.studio .cc button[disabled]{opacity:.45;cursor:default}
+/* the client's side: needs you, and the code sign-in */
+.needs .do li{grid-template-columns:minmax(0,1fr) auto}
+.code6{width:100%;height:72px;border-radius:6px;border:1px solid light-dark(#d2d2d7,#48484a);background:var(--bg);color:var(--ink);text-align:center;font:400 38px/1 Anton,Impact,sans-serif;letter-spacing:.28em;padding-left:.28em}
+@media(max-width:1099px){.studio .ctabs{grid-template-columns:repeat(3,minmax(0,1fr))}.pub{bottom:calc(86px + env(safe-area-inset-bottom))}}
+@media(max-width:860px){.cl-row{grid-template-columns:minmax(0,1fr) auto}.cl-row span:nth-child(2),.cl-row span:nth-child(3){grid-column:1/-1}.cl-row .st{grid-column:2;grid-row:1}.cl-row span:nth-child(2){margin-top:-4px}}
+@media(max-width:600px){
+  .do li{grid-template-columns:minmax(0,1fr) auto}.do li>div{grid-column:1/-1}.do li .st{justify-self:start}
+  .two{grid-template-columns:1fr}
+  .stabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:3px 20px;scrollbar-width:none}.stabs button{flex:none}
+  .mst li{grid-template-columns:104px minmax(0,1fr) 40px;padding:14px 0}.mst .nm{grid-column:1/-1;grid-row:1}.mst .stbtn{grid-row:2}.mst input[type=date]{grid-row:2}.mst .dl{grid-row:2}.mst .why{grid-column:1/-1}
+  .scr{grid-template-columns:24px 1fr 1fr}.scr .nm{grid-column:2/-1}.scr .stepper{grid-row:2}.scr .stepper:nth-of-type(1){grid-column:1/3}
+  .stepper small{width:auto;margin-right:4px}
+  .pub{flex-wrap:wrap;padding:14px}.pub p{flex-basis:100%}.pub .bbtn{flex:1;justify-content:center}
+}
+.studio [data-add]{align-self:flex-start;margin-top:8px}
+@media(max-width:600px){
+  .studio .tagst{display:none}
+  .mst li{grid-template-columns:88px minmax(0,1fr) 40px;gap:8px}.mst input[type=date]{padding:10px 8px;font-size:16px;letter-spacing:-.02em}
+  .scr{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:16px 0}.scr .n{display:none}.scr .nm{grid-column:1/-1}
+  .scr .stepper,.scr .stepper:nth-of-type(1){grid-column:auto;grid-row:auto;flex-wrap:wrap}.stepper small{flex-basis:100%}
+}
