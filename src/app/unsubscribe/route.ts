@@ -16,7 +16,7 @@ export function GET(request: Request) {
       url: "/unsubscribe",
       title: "Unsubscribe",
       lede: q.has("x") ? "That did not go through. Please try the button again, or email hello@benjaminbrown.co." : "Press the button and this address is removed from The Handover. Nothing else will be sent.",
-      actions: `<form method="post" action="/api/unsubscribe?t=${token}"><button class="btn" type="submit">Unsubscribe</button></form>`,
+      actions: `<form method="post" action="/api/unsubscribe?t=${token}"><button class="btn" type="submit"><span>Unsubscribe</span><span class="arr" aria-hidden="true">→</span></button></form>`,
     }),
   );
 }

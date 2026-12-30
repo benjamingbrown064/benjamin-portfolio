@@ -49,19 +49,20 @@
 .m-card-big{font:400 clamp(36px,3.89vw,56px)/1 var(--bb-display);letter-spacing:.005em}
 .m-card-big span{font:500 16px/1 var(--bb-sans);letter-spacing:-.01em;color:var(--mute)}
 
-/* ---------- the scorecard: the detail that opens under a row (the rows are clear.css's .scd) ---------- */
-.m-score .scd .det{margin:4px 0 12px;padding:clamp(20px,2.4vw,28px);border-radius:18px;background:var(--card)}
+/* ---------- the scorecard: the detail opens under its row and joins it (version 2; the rows are clear.css's .scd) ---------- */
+.m-score .scd .r[aria-expanded="true"]{border-radius:14px 14px 0 0}
+.m-score .scd .det{margin:0 0 10px;border-radius:0 0 14px 14px;background:var(--card)}
 .m-score .scd .det[hidden]{display:none}
-.det-k{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:13px;font-weight:500;color:var(--mute)}
-.det-k>b{color:var(--bb-signal);font-weight:600}
-.det-k span b{color:var(--ink);font-weight:600}
-.det-p{margin-top:10px;font-size:16px;line-height:1.5;font-weight:500}
-.det-two{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
-.det-two span{display:block;font-size:13px;font-weight:500;color:var(--mute)}
-.det-two span.sig{color:var(--bb-signal)}
-.det-two p{margin-top:6px;font-size:15.5px;line-height:1.5}
-.det-nav{margin-top:12px;display:flex;justify-content:space-between;gap:12px}
-.det-nav .tbtn{font-size:14px}
+.det-in{display:grid;gap:18px;padding:8px clamp(20px,2.6vw,36px) clamp(22px,2.6vw,32px) calc(20px + 28px + 18px)}
+.det-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding-top:18px;border-top:1px solid var(--line)}
+.det-gp{font-size:14px;font-weight:600}
+.det-why{font-size:15.5px;font-weight:500;line-height:1.6}
+.det-why.behind{color:var(--bb-signal)}
+.det-two{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,4vw,56px)}
+.det-two dt{margin-bottom:8px;font-size:13px;font-weight:500;color:var(--mute)}
+.det-two dd{margin:0;font-size:17px;line-height:1.45;letter-spacing:-.01em;text-wrap:pretty}
+.det-nav{display:flex;justify-content:space-between;gap:16px;padding-top:6px}
+.det-nav .tbtn[disabled]{opacity:.3;cursor:default;color:var(--ink)}
 .cv .m-score-end{margin-top:clamp(40px,5vw,72px);max-width:17em;font-size:clamp(30px,3.6vw,52px)}
 
 /* ---------- where to start ---------- */
@@ -95,4 +96,4 @@
   .m-stats,.m-risks{grid-template-columns:1fr}
   .m-st-a{position:static}
 }
-@media (max-width:600px){.det-two{grid-template-columns:1fr}}
+@media (max-width:860px){.det-in{padding-left:20px}.det-two{grid-template-columns:1fr}}

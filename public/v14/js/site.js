@@ -58,23 +58,45 @@
     if (p !== '/' && (here === p || here.indexOf(p + '/') === 0)) a.setAttribute('aria-current', 'page');
   });
 
-  /* ---------- analytics consent ---------- */
+  /* ---------- analytics consent: version 2's small box, bottom left. The choice is kept (bb:consent) and a visitor who
+     has answered is not asked again. On a phone the box sits beside the Harvey button; if it would cover the page's
+     main button it lifts to sit just above it, checked when it appears, on resize and when scrolling comes to rest. ---------- */
   (function () {
-    var KEY = 'bb:consent', bar = null;
+    var KEY = 'bb:consent', bar = null, rest = 0;
     function set(v) {
       put(KEY, v);
       if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: v === 'granted' ? 'granted' : 'denied' });
       if (bar) { bar.classList.remove('on'); var b = bar; bar = null; setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 400); }
     }
+    // the page's main buttons: filled ones (an outline .sec button can sit under the box)
+    var MAIN = 'main .btn:not(.sec), main .sub-btn';
+    function place() {
+      if (!bar) return;
+      var was = bar.style.bottom, tr = bar.style.transition, vh = document.documentElement.clientHeight, want = '';
+      bar.style.transition = 'none'; bar.style.bottom = '';
+      if (window.innerWidth <= 820) for (var n = 0; n < 4; n++) {
+        var cs = getComputedStyle(bar), bot = parseFloat(cs.bottom), h = bar.offsetHeight, l = parseFloat(cs.left), r = l + bar.offsetWidth, t = vh - bot - h, b = vh - bot, top = Infinity;
+        [].forEach.call(document.querySelectorAll(MAIN), function (x) { var q = x.getBoundingClientRect(); if (q.width && q.bottom > t - 8 && q.top < b + 8 && q.right > l && q.left < r) top = Math.min(top, q.top); });
+        if (top === Infinity) break;
+        var lift = vh - top + 12;
+        if (lift + h > vh - 76) { want = ''; break; } // no room above the button: stay at the foot
+        want = lift + 'px'; bar.style.bottom = want;
+      }
+      bar.style.bottom = was; void bar.offsetHeight; bar.style.transition = tr; bar.style.bottom = want;
+    }
+    function settle() { clearTimeout(rest); rest = setTimeout(place, 160); }
     function show() {
       if (bar) return;
       bar = document.createElement('div'); bar.className = 'ck-bar'; bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', 'Analytics cookies');
-      bar.innerHTML = '<p>' + (window.innerWidth <= 600 ? 'Analytics cookies OK? No advertising. <a href="/privacy">Privacy</a>' : 'OK to use analytics cookies? They show which pages are useful. Nothing is used for advertising. <a href="/privacy">Privacy</a>') + '</p><div class="ck-b"><button type="button" class="no">No thanks</button><button type="button" class="yes">Accept</button></div>';
+      bar.innerHTML = '<p>OK to use analytics cookies? They show which pages are useful. Nothing is used for advertising. <a href="/privacy">Privacy</a></p><div class="ck-b"><button type="button" class="no">No thanks</button><button type="button" class="yes">Accept</button></div>';
       bar.querySelector('.yes').addEventListener('click', function () { set('granted'); });
       bar.querySelector('.no').addEventListener('click', function () { set('denied'); });
       document.body.appendChild(bar);
+      place();
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (bar) bar.classList.add('on'); }); });
     }
+    window.addEventListener('scroll', function () { if (bar) settle(); }, { passive: true });
+    window.addEventListener('resize', function () { if (bar) settle(); });
     document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-cookie-settings]'); if (a) { e.preventDefault(); show(); } });
     if (!get(KEY) && typeof window.gtag === 'function' && /(^|\.)benjaminbrown\.co$/.test(location.hostname)) setTimeout(show, 1200);
   })();

@@ -58,7 +58,7 @@ export function renderV14NotFound(): string {
       small: "404",
       title: "That page is not here",
       lede: "It may have moved when the site was rebuilt. The work, the method and the contact form are all one step away.",
-      actions: `<a class="btn" href="/"><span>Home</span><span class="arr" aria-hidden="true">→</span></a><a class="btn sec" href="/work"><span>The work</span></a><a class="btn sec" href="/contact"><span>Get in touch</span></a>`,
+      actions: `<a class="btn" href="/"><span>Home</span><span class="arr" aria-hidden="true">→</span></a><a class="btn sec" href="/work"><span>The work</span><span class="arr" aria-hidden="true">→</span></a><a class="btn sec" href="/contact"><span>Get in touch</span><span class="arr" aria-hidden="true">→</span></a>`,
     }),
   });
 }

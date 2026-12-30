@@ -182,3 +182,45 @@ test("v2 states.html: every message state it draws is on the site with that word
   for (const w of ["OK to use analytics cookies? They show which pages are useful. Nothing is used for advertising.", "No thanks", "Accept", "Privacy"]) assert.ok(js.site.includes(w), `cookie notice: «${w}»`);
   assert.equal((await fetch(BASE + "/states")).status, 404, "the states sheet is not published");
 });
+
+test("v2 cookie notice: the small box, with the live consent, storage key and analytics logic unchanged", async () => {
+  const js = await get("/v14/js/site.js");
+  assert.ok(js.includes("var KEY = 'bb:consent'"), "the answer is still kept under bb:consent");
+  assert.ok(js.includes("window.gtag('consent', 'update', { analytics_storage: v === 'granted' ? 'granted' : 'denied' })"), "consent is updated as before");
+  assert.ok(js.includes("if (!get(KEY) && typeof window.gtag === 'function' && /(^|\\.)benjaminbrown\\.co$/.test(location.hostname)) setTimeout(show, 1200);"), "asked only of a visitor who has not answered, only on the live site");
+  assert.ok(js.includes("bar.querySelector('.yes').addEventListener('click', function () { set('granted'); });") && js.includes("bar.querySelector('.no').addEventListener('click', function () { set('denied'); });"), "Accept grants, No thanks denies");
+  assert.ok(js.includes("OK to use analytics cookies? They show which pages are useful. Nothing is used for advertising. <a href=\"/privacy\">Privacy</a>"), "the wording");
+  assert.ok(js.includes("var MAIN = 'main .btn:not(.sec), main .sub-btn';") && js.includes("function place()"), "on a phone it lifts clear of the page's main button");
+  const home = await get("/");
+  assert.ok(home.includes('try{c=localStorage.getItem("bb:consent")}catch(e){}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:c==="granted"?"granted":"denied"})'), "the page head still starts from the stored answer, denied by default");
+  const css = await get("/v14/css/base.css");
+  assert.match(css, /\.ck-bar\{position:fixed;left:24px;bottom:24px;z-index:58;width:min\(348px,calc\(100vw - 48px\)\)/, "348px, bottom left");
+  assert.match(css, /\.ck-bar \.ck-b\{display:flex;gap:8px;margin-top:14px\}/, "buttons side by side");
+  assert.match(css, /@media \(max-width:600px\)\{\n {2}\.ck-bar\{left:12px;bottom:12px;width:calc\(100vw - 24px - 52px - 16px\)/, "on a phone, beside the Harvey button");
+});
+
+test("v2 shell: the bar centred, the contact button lit, the tablet bar, outline hover, footer brand link, scroll offset, arrows on every button", async () => {
+  const css = await get("/v14/css/base.css");
+  assert.match(css, /scroll-padding-top:96px/, "scroll offset");
+  assert.match(css, /\.bar-home\{position:relative;left:-10px;width:auto;transform:none;justify-self:center;padding:0 22px\}/, "the wordmark centred on the bar");
+  assert.match(css, /\n\.bar-go\{background:#F5F5F7;color:#1D1D1F\}/, "the contact button is lit at every width");
+  assert.match(css, /@media \(min-width:821px\) and \(max-width:1099px\)\{\n {2}\.bar\{left:24px;right:24px;display:grid/, "the tablet bar");
+  assert.match(css, /\.btn\.sec:hover\{background:var\(--ink\);color:var\(--pg\)/, "outline button hover on light");
+  assert.match(css, /\.btn\.sec\.on-dark:hover\{background:rgba\(255,255,255,\.12\);color:#F5F5F7/, "outline button hover on black: a faint wash, light words");
+  assert.match(css, /\.foot-lock:focus-visible\{outline:2px solid var\(--bb-signal\)/, "the footer brand link shows its focus");
+  for (const p of ["/no-such-page", "/subscribed", "/unsubscribed"]) {
+    const html = await get(p);
+    for (const m of html.matchAll(/<(a|button) class="btn[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)) assert.ok(m[2].includes('<span class="arr" aria-hidden="true">'), `${p}: «${m[2].replace(/<[^>]+>/g, "")}» has its arrow`);
+  }
+});
+
+test("v2 method: the scorecard detail in v2's layout, with the real What it means wording for all ten areas", async () => {
+  const html = await get("/method");
+  const dets = [...html.matchAll(/<div class="det" id="sd-(\d\d)"( hidden)?><div class="det-in"><div class="det-top"><p class="eyb">\1 · [^<]+<\/p><p class="det-gp">Gap to close: \d points?<\/p><\/div><p class="det-why( behind)?">[^<]+<\/p><dl class="det-two"><div><dt>What it means<\/dt><dd>([^<]+)<\/dd><\/div><div><dt>First move<\/dt><dd>[^<]+<\/dd><\/div><\/dl><div class="det-nav">([\s\S]*?)<\/div><\/div><\/div>/g)];
+  assert.equal(dets.length, 10, "ten details");
+  for (const d of dets) assert.ok(d[4].length > 20 && !/Wording to come|gapmark/.test(d[4]), `${d[1]}: real wording`);
+  assert.equal(dets.filter((d) => !d[2]).map((d) => d[1]).join(), "09", "Customer support open first");
+  assert.ok(dets[0][5].includes('data-step="-1" disabled>') && dets[9][5].includes('data-step="1" disabled>'), "Previous disabled on the first, Next on the last");
+  assert.equal(dets.filter((d) => d[3]).length, (html.match(/<button type="button" aria-label="[^"]*, behind" class="r behind"/g) || []).length, "the why line is red for the rows behind pace");
+  assert.doesNotMatch(html, /Wording to come/);
+});

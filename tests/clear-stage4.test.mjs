@@ -203,7 +203,7 @@ test("clear stage 4: the plain pages are in the clear version, with a compact ba
     assert.match(html, /<section class="bn bn-in bn-tx bn-msg"/, `${p}: compact banner (version 2: the taller message banner)`);
     assert.match(html, /<meta name="robots" content="noindex/, `${p} is noindex`);
   }
-  assert.match(await get("/subscribed"), /<form method="get" action="\/journal"><button class="btn on-dark" type="submit">Read Notes<\/button><\/form>/, "the button is set for the black banner");
+  assert.match(await get("/subscribed"), /<form method="get" action="\/journal"><button class="btn on-dark" type="submit"><span>Read Notes<\/span><span class="arr" aria-hidden="true">→<\/span><\/button><\/form>/, "the button is set for the black banner");
 });
 
 test("clear stage 4: an unknown address is still a 404, noindex, in the clear version", async () => {
