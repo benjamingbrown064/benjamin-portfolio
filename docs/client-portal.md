@@ -86,11 +86,57 @@ Client data stays while the work lasts and two years after. The nightly clean-up
 ## Order of building
 
 1. Database, permissions and break-in tests. **Done on the test project, 30 December: 9 of 9 pass.** (`supabase/migrations/20261230_0017_client_portal.sql`, `tests/portal/isolation.mjs`)
-2. Sign-in by code, Ben's second step, sessions, sign out everywhere.
-3. Studio: today, client page, publish, people, new client.
-4. Client area: overview, progress, files, messages.
-5. Files and emails.
-6. Every test above, in Chrome and Safari's engine, desktop and phone, light and dark. Then Ben tries it on a private preview.
+2. Sign-in by code, Ben's second step, sessions, sign out everywhere. **Built 30 December (test project).**
+3. Studio: today, client page, publish, people, new client. **Built.**
+4. Client area: overview, progress, files, messages. **Built.**
+5. Files and emails. **Built; virus scanner not connected.**
+6. Every test above, in Chrome and Safari's engine, desktop and phone, light and dark. **Done locally against the test project.** Then Ben tries it on a private preview.
+
+## Stage 1 as built (30 December, branch `client-portal`, test project only)
+
+**Where things are.** `src/lib/portal/`: `rest.ts` reads and writes as the signed-in person (their token plus the anon
+key); `service.ts` is the one file with the server key (sign-in codes and limits, making and removing sign-ins, the file
+check and one-minute links, the record of downloads and sign-ins, taking due emails); `session.ts` cookies; `api.ts`
+every action; `client-view.ts`, `studio-view.ts`, `login-view.ts` the pages (the sample's markup); `mail.ts` the emails.
+Routes: `src/app/login`, `src/app/login/two-step`, `src/app/client/[[...path]]`, `src/app/studio/[[...path]]`,
+`src/app/api/portal/[...path]`. Browser script and the few extra styles: `public/portal/js/portal.js`,
+`public/portal/css/portal.css` (the sample's CSS, fonts and pictures moved to `public/portal/`). The sample pages and
+their rewrites are gone. Database additions: `supabase/migrations/20261230_0018_client_portal_app.sql`.
+
+**What the database adds in 0018.** Every check also asks whether the sign-in is still live (`cp_session_live`), so
+signing out, signing out everywhere and removing someone work at once, not when the token runs out. `cp_me` (who am I),
+`cp_touch` (last seen), `cp_reopen_thread`, `cp_file_start` and `cp_file_mine` (sending files), `cp_publish` (one atomic
+publish of the draft, refused if the page is stale), `cp_new_client` (the template), the email queue with its triggers,
+and the sign-in limits (`cp_login_try`, one decision at a time per address). Clients can now call ten checked actions,
+not five: the five in 0017 plus `cp_me`, `cp_touch`, `cp_reopen_thread`, `cp_file_start`, `cp_file_mine`. They still
+cannot write to any table.
+
+**Settings.** `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SITE_HASH_SALT` (16+ characters),
+`RESEND_API_KEY`. The portal switches itself on only against the test project, or where `PORTAL_ENABLED=1`. Test
+project only: `PORTAL_MAIL_ALLOW` (comma list: the only addresses mail may go to). Local only (refused on Vercel and
+against any other project): `PORTAL_MAIL_CAPTURE=<folder>` writes mail to files instead of sending; `PORTAL_LOCAL_HTTP=1`
+drops the Secure flag so Safari's engine keeps cookies on http://localhost. `PORTAL_BOT_CHECK=1` adds the site's bot
+check to "Email me a code" (off until it is tried on a preview: see below). `CRON_SECRET` for `/api/portal/mail`.
+
+**Sessions.** Cookies `__Host-bbp_at`, `__Host-bbp_rt` (Supabase's tokens) and `__Host-bbp_m` (signed by the server:
+when the session must end). Staff 12 hours; a client who keeps the box ticked 30 days; otherwise a browser-session
+cookie, which the server also ends after a day. A refresh shared by requests that arrive together; Supabase accepts
+the old refresh token for 10 seconds across servers (tested).
+
+**Ben's second step.** After the email code, /login/two-step: set up the first authenticator, pass it, then set up
+the second. The studio opens only with two. /studio/security lists them and adds or removes one (never below two).
+
+**Tests.** `tests/portal/isolation.mjs` (database, 9), `tests/portal/http.mjs` (the website, 14: rival clients in
+every role, ID swapping, cross-client files, CSRF, harmful text, code guessing in parallel, reused codes, send limits,
+removed member, sign out and sign out everywhere, one-step staff session, draft leakage, grouped emails),
+`tests/portal/service-boundary.test.mjs` (in `npm test`: the one-file rule), `tests/portal/ui.mjs` (Chrome and WebKit
+click-through and screenshots). The first three refuse to run against anything but the test project.
+
+**Not in stage 1, or not connected.** Invoices (stage 2). The virus scanner: `virusScan()` in `src/lib/portal/files.ts`
+is the hook and returns "not scanned"; the studio says so on every file. The email queue's scheduler: grouped follow-up
+emails send when someone next uses the portal, or when `/api/portal/mail` is called; it needs a 10-minute schedule
+(Vercel cron or an outside one) before real use. Export and delete a client on request (by hand in Supabase for now).
+A copy of stored files. Ben's own login: not created.
 
 ## Release and undo
 
