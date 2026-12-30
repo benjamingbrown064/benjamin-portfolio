@@ -1,10 +1,8 @@
-import { htmlResponse } from "@/lib/site";
-import { renderV14 } from "@/lib/v14";
+import { loginRoute } from "@/lib/portal/pages";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-// Client sign-in page (19 Nov 2026; clear version 29 Dec 2026). Front end only for now: the form checks fields and
-// shows its states, but nothing is sent anywhere yet. The page is noindex and is not in the sitemap.
-export function GET() {
-  return htmlResponse(renderV14("login", { url: "/login", noindex: true }));
+// Client and studio sign-in: email, then a six-digit code (docs/client-portal.md). noindex, never cached.
+export function GET(request: Request) {
+  return loginRoute(request);
 }

@@ -30,15 +30,8 @@ const nextConfig: NextConfig = {
       { source: "/blog/:path*", destination: "/journal", permanent: false },
     ];
   },
-  // The client area and studio, as a clickable sample for Ben (docs/v14.md, "Client area preview"). Static files, no data.
-  async rewrites() {
-    return [
-      { source: "/client", destination: "/client-area/client.html" },
-      { source: "/client/:page(progress|files|invoices|support)", destination: "/client-area/client-:page.html" },
-      { source: "/studio", destination: "/client-area/studio.html" },
-      { source: "/studio/:page(client|new)", destination: "/client-area/studio-:page.html" },
-    ];
-  },
+  // The client area and studio are real pages now (src/app/client, src/app/studio; docs/client-portal.md). The clickable
+  // sample that used to be rewritten to these addresses is gone, so it cannot be reached beside them.
   async headers() {
     const year = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
     return [
@@ -47,13 +40,21 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)" },
+        ],
+      },
+      {
+        // Everything but the portal. The client area, studio, sign-in and portal API send their own, stricter policy
+        // and no referrer at all (src/lib/portal/http.ts); a header here would replace theirs.
+        source: "/((?!client$|client/|studio$|studio/|login$|login/|api/portal/).*)",
+        headers: [
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
         ],
       },
-      ...["/client", "/client/:path*", "/studio", "/studio/:path*", "/client-area/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] })),
+      // The portal's pages and API also set no-store, a strict content policy and no-referrer themselves (src/lib/portal/http.ts).
+      ...["/client", "/client/:path*", "/studio", "/studio/:path*", "/login", "/login/:path*", "/api/portal/:path*"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] })),
       {
         source: "/site/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
