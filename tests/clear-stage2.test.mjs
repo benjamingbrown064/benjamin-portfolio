@@ -89,7 +89,7 @@ test("clear stage 2: /method banner, the route, ten areas, the scorecard (one op
   assert.ok(rows[8].includes('aria-expanded="true"') && rows[8].includes("Customer support"), "Customer support is the open one");
   assert.equal((box.match(/<div class="det" id="sd-\d\d"/g) || []).length, 10, "every area's detail is in the HTML");
   assert.equal((box.match(/<div class="det" id="sd-\d\d" hidden>/g) || []).length, 9, "nine hidden");
-  assert.ok(box.includes('<p class="here pen write" aria-hidden="true">The work starts here'), "the pen note on the row the work starts at");
+  assert.ok(!box.includes("The work starts here"), "no pen note over the rows (version 2 of the design removed it)");
   assert.doesNotMatch(html, /data-sort|Sort by/, "no sort control, as the export");
   assert.ok(html.includes('If a 1% lift is worth <span class="sig"><span class="gbp">£8,000</span><span class="usd">$10,000</span></span> to you and the work costs <span class="sig"><span class="gbp">£12,000</span><span class="usd">$15,000</span></span>'), "the example in pounds and dollars");
   assert.match(html, /<script src="\/v14\/js\/method\.js\?v=[^"]+"/, "the page's script");

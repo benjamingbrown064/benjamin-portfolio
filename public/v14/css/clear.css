@@ -225,15 +225,12 @@ button.r{cursor:pointer}
 .scd .val em{font:500 13px/1 var(--bb-sans);font-style:normal;color:var(--mute);margin-left:4px}
 .scd .pace{font-size:13px;font-weight:500;color:var(--mute);text-align:right}
 .scd .r.behind .pace{color:var(--bb-signal)}
-.scd .here{position:absolute;z-index:1;right:calc((100% - 284px) * .4444 + 246px);top:50%;margin:-14px 0 0;font-size:21px;white-space:nowrap;transform:rotate(-3deg);pointer-events:none}
-.scd .here .mark{left:calc(100% + 4px);top:-14px;width:38px;height:38px;transform:rotate(-58deg)}
 [data-theme="dark"] .scd .key .kg i,[data-theme="dark"] .scd .trk .gap{background:#48484A}
 [data-theme="dark"] .scd .r.behind .trk .gap{background:#7A2E25}
 @media (max-width:860px){
   .scd .r{grid-template-columns:24px minmax(0,1fr) 56px;gap:6px 12px;padding:14px 8px}
   .scd .trk{grid-column:2/-1;grid-row:2}.scd .pace{grid-column:2/-1;grid-row:3;text-align:left}
   .scd .val{font-size:22px;text-align:right}.scd .grp{padding:0 8px 10px}
-  .scd .here{right:8px;top:6px;margin:0;font-size:17px}.scd .here .mark{display:none}
   .scd .key{justify-content:flex-start}
 }
 
