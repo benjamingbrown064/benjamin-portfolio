@@ -10,6 +10,7 @@
 // against the live site too.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
 
 const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 const PREVIEW_DB = "mhncyhrwjbgxmsnkpqxf";
@@ -657,4 +658,18 @@ test("v14 clear version: every money figure on the home page is there in pounds 
   assert.ok(worth.includes("Value is worked out at five times yearly profit."), "a fixed five times multiple");
   const js = await (await fetch(BASE + "/v14/js/home.js")).text();
   assert.ok(js.includes("document.addEventListener('bb:cur', sum)"), "the calculator follows the switch");
+});
+
+test("every form the bot check guards is on the browser's bot check list", () => {
+  // A guarded route missing from the list refuses real visitors too: the browser never proves they are a person.
+  const list = readFileSync("scripts/vendor/botid-entry.js", "utf8");
+  const built = readFileSync("public/site/v13/vendor/botid.js", "utf8");
+  const routes = readdirSync("src/app/api", { recursive: true }).filter((f) => f.endsWith("route.ts"));
+  const guarded = routes.filter((f) => /bot: true|await isBot\(/.test(readFileSync(`src/app/api/${f}`, "utf8")));
+  assert.ok(guarded.length >= 8, `found ${guarded.length} guarded routes`);
+  for (const f of guarded) {
+    const path = `"/api/${f.replace(/\/route\.ts$/, "")}"`;
+    assert.ok(list.includes(path), `${path} is in scripts/vendor/botid-entry.js`);
+    assert.ok(built.includes(path), `${path} is in the built botid.js`);
+  }
 });
