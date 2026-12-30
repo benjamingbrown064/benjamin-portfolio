@@ -573,7 +573,8 @@ test("v14 clear version: the home page opts in to the new look, and since stage 
   const css = await (await fetch(BASE + "/v14/css/clear.css")).text();
   assert.ok(css.includes("font-family:'Mansalva'") && css.includes("url('/v14/fonts/Mansalva.woff2')"), "Mansalva is self-hosted");
   // since stage 4 (29 Dec) every page is in the clear version, Notes and the plain pages included
-  for (const path of ["/journal", "/journal/the-handover-4", "/privacy", "/login"]) {
+  // /login left the v14 shell on 30 Dec: it is the client portal's sign-in, with its own strict page (tests/portal)
+  for (const path of ["/journal", "/journal/the-handover-4", "/privacy"]) {
     const html = await (await fetch(BASE + path)).text();
     assert.match(html, /<body class="[^"]*\bcv\b/, `${path} is in the clear version`);
     assert.match(html, /<link rel="stylesheet" href="\/v14\/css\/clear\.css\?v=/, `${path} loads clear.css`);

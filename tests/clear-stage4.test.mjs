@@ -217,17 +217,17 @@ test("clear stage 4: an unknown address is still a 404, noindex, in the clear ve
   for (const h of ["/", "/work", "/contact"]) assert.ok(html.includes(`href="${h}"`), `a way to ${h}`);
 });
 
-test("clear stage 4: /login is in the clear version, still noindex, still front end only, and not in the sitemap", async () => {
+test("/login: the client portal's sign-in (30 Dec), noindex, never cached, a strict content policy, and not in the sitemap", async () => {
   const res = await fetch(BASE + "/login");
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.match(html, /<body class="v14 page-login cv">/, "clear version");
   assert.match(html, /<meta name="robots" content="noindex/, "noindex");
-  assert.match(html, /<title>Client area · Sign in · Benjamin Brown®<\/title>/, "its title");
-  for (const v of ["signin", "code", "in"]) assert.ok(html.includes(`data-v="${v}"`), `the ${v} view`);
-  assert.match(html, /<script src="\/v14\/js\/login\.js\?v=[^"]+" defer><\/script>/, "its script");
-  const js = await get("/v14/js/login.js");
-  assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon/, "nothing is sent anywhere");
+  assert.match(res.headers.get("x-robots-tag") ?? "", /noindex/);
+  assert.match(res.headers.get("cache-control") ?? "", /no-store/);
+  assert.match(res.headers.get("content-security-policy") ?? "", /script-src 'self'(;|$)/);
+  assert.match(html, /<title>Sign in · Client area · Benjamin Brown<\/title>/, "its title");
+  assert.match(html, /<script src="\/portal\/js\/portal\.js" defer><\/script>/, "its script");
+  assert.doesNotMatch(html, /<script>/, "no inline script");
   assert.ok(!(await get("/sitemap.xml")).includes("/login"), "not in the sitemap");
   assert.doesNotMatch(await get("/"), /href="\/login"/, "not linked from the home page");
 });

@@ -1,26 +1,21 @@
-// The clickable client area and studio (sample data, no server). Run with `npm test` against a running copy of the site.
+// The clickable sample of the client area (30 Dec 2026) has been replaced by the real one (docs/client-portal.md).
+// Run with `npm test` against a running copy of the site.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const BASE = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-const PAGES = ["/client", "/client/progress", "/client/files", "/client/invoices", "/client/support", "/studio", "/studio/client", "/studio/new"];
 
-test("client preview: every page answers, is kept out of search, says it is a sample, and every link and file on it works", async () => {
-  const seen = new Set();
-  for (const p of PAGES) {
-    const res = await fetch(BASE + p);
-    assert.equal(res.status, 200, p);
-    assert.match(res.headers.get("x-robots-tag") ?? "", /noindex/, `${p}: noindex header`);
-    const html = await res.text();
-    assert.match(html, /<meta name="robots" content="noindex/, `${p}: noindex`);
-    assert.match(html, /sample data/i, `${p}: marked as sample`);
-    for (const m of html.matchAll(/(?:href|src)="([^"#]+)/g)) if (!/^(https?:|mailto:|tel:|data:)/.test(m[1])) { assert.ok(m[1].startsWith("/"), `${p}: ${m[1]}`); seen.add(m[1]); }
+test("client area: the sample pages are gone, and the real pages ask you to sign in, never cached and kept out of search", async () => {
+  for (const p of ["/client-area/client.html", "/client-area/studio.html", "/client-area/js/client.js", "/client/invoices", "/client/support"]) {
+    const r = await fetch(BASE + p, { redirect: "manual" });
+    assert.ok(r.status === 404 || (r.status === 303 && /\/login/.test(r.headers.get("location") ?? "")), `${p}: ${r.status}`);
   }
-  for (const u of seen) assert.equal((await fetch(BASE + u)).status, 200, u);
-});
-
-test("client preview: its scripts send nothing, and it is not in the sitemap", async () => {
-  for (const f of ["client", "studio", "site"]) assert.doesNotMatch(await (await fetch(`${BASE}/client-area/js/${f}.js`)).text(), /fetch\(|XMLHttpRequest|sendBeacon/, f);
+  for (const p of ["/client", "/client/progress", "/client/files", "/client/messages", "/client/account", "/studio", "/studio/new"]) {
+    const r = await fetch(BASE + p, { redirect: "manual" });
+    assert.equal(r.status, 303, p);
+    assert.match(r.headers.get("location") ?? "", /^\/login\?next=/, `${p}: to the sign-in`);
+    assert.match(r.headers.get("cache-control") ?? "", /no-store/, `${p}: no-store`);
+    assert.match(r.headers.get("x-robots-tag") ?? "", /noindex/, `${p}: noindex`);
+  }
   assert.doesNotMatch(await (await fetch(BASE + "/sitemap.xml")).text(), /\/(client|studio)/);
-  assert.equal((await fetch(BASE + "/client/nothing-here")).status, 404);
 });

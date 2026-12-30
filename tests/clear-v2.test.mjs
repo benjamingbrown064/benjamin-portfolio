@@ -90,7 +90,8 @@ test("v2 chat: Mansalva (the pen note) is available on every page that opens the
   const clear = await get("/v14/css/clear.css");
   assert.match(clear, /@font-face\{font-family:'Mansalva'[^}]*url\('\/v14\/fonts\/Mansalva\.woff2'\)/, "clear.css declares it");
   assert.equal((await fetch(BASE + "/v14/fonts/Mansalva.woff2", { method: "HEAD" })).status, 200);
-  for (const p of ["/", "/work", "/method", "/journal", "/journal/the-handover-4", "/privacy", "/login", "/work/taskbox", "/no-such-page"]) {
+  // not /login: the client area has no Harvey (the approved sample, 30 Dec), and its content policy allows no outside scripts
+  for (const p of ["/", "/work", "/method", "/journal", "/journal/the-handover-4", "/privacy", "/work/taskbox", "/no-such-page"]) {
     const html = await get(p);
     assert.ok(/\/v14\/js\/chat\.js/.test(html), `${p} opens the chat`);
     assert.ok(/\/v14\/css\/clear\.css/.test(html) && html.includes('href="/v14/fonts/Mansalva.woff2"'), `${p} loads clear.css and preloads Mansalva`);
@@ -132,15 +133,14 @@ test("v2 Notes page: the series cards, the empty-filter box and the sign-up box"
   assert.match(css, /\.mailrow\{[^}]*border-radius:32px;background:var\(--sec2\)/, "the sign-up box is grey and rounded");
 });
 
-test("v2 login: two equal cards, the form with the label Email, the studio photograph, its three views and messages", async () => {
+test("login: the approved client-area sign-in, two cards, the form with the label Email, the studio photograph, its three views", async () => {
   const html = await get("/login");
-  assert.equal((html.match(/<div class="lg-c lg-[lr]">/g) || []).length, 2, "two cards");
-  assert.equal((html.match(/<label class="lg-lb" for="lg-em">Email<\/label>/g) || []).length, 1, "the label is Email");
-  for (const [v, h] of [["signin", "Sign in"], ["code", "Enter your code"], ["in", "Welcome back"]]) assert.match(html, new RegExp(`data-v="${v}"[^>]*>\\s*<p class="eyb">Client area</p>\\s*<h1 class="lg-h" tabindex="-1">${h}<span class="stop">\\.</span></h1>`), `${v}: ${h}`);
-  for (const w of ["Enter the email address you use with the studio.", "Enter all six digits.", "Taking you to your client area.", "Email me a code", "No email is sent yet.", "← Use a different email"]) assert.ok(html.includes(w), w);
-  assert.match(html, /<img src="\/v14\/img\/ben-studio-wide-1400\.webp"[^>]*alt="Ben in the studio at night"/, "the photograph of Ben in the dark studio");
-  assert.ok(html.includes('<div class="lg-r-tx"><p class="eyb">Clients only</p><h2 class="lg-r-h">Everything for your project, in one place<span class="stop">.</span></h2><ul class="lg-chips"><li>Progress</li><li>Files</li><li>Invoices</li><li>Support</li></ul></div>'), "label, headline and tags at the bottom");
-  assert.doesNotMatch(html, /ben-study-laptop/, "the earlier photograph is gone");
+  assert.equal((html.match(/<div class="lcard (?:form lt|photo dk)"/g) || []).length, 2, "two cards");
+  assert.equal((html.match(/<label class="fl2" for="lm">Email<\/label>/g) || []).length, 1, "the label is Email");
+  for (const [v, h] of [["v-mail", "Sign in"], ["v-code", "Check your inbox"], ["v-in", "Welcome back"]]) assert.match(html, new RegExp(`id="${v}"[^>]*><p class="eyebrow">Client area</p><h2 tabindex="-1">${h}<i>\\.</i></h2>`), `${v}: ${h}`);
+  for (const w of ["Enter the email address you use with the studio.", "Enter all six digits.", "Taking you to your client area.", "Email me a code", "Use a different email", "Keep me signed in on this device"]) assert.ok(html.includes(w), w);
+  assert.match(html, /<img src="\/portal\/img\/ben-studio-wide\.jpg" alt="Ben in the studio at night"/, "the photograph of Ben in the dark studio");
+  assert.doesNotMatch(html, /Preview\.|No email is sent yet/, "no longer a preview");
 });
 
 test("v2 short pages: privacy, terms, the 404 and the newsletter messages have the short banner, the legal column and the slim footer", async () => {
@@ -175,7 +175,8 @@ test("v2 states.html: every message state it draws is on the site with that word
     ["/one-percent", ["Sending.", "Sent. Check your inbox.", "That email address does not look right."]],
     ["/first-read", ["Sending.", "Sent. Check your inbox.", "That email address does not look right.", "Not answered", "Areas you skipped show as not answered. They are left out of the read, not counted as open.", "Listening. Press to stop"]],
     ["/contact", ["A name, please, so I know who I'm replying to.", "That email doesn't look right. Check it and try again.", "That's the five. Email anything else after I reply.", "One file is over 25 MB. Share a link to it in your message instead.", "One file is not a type that can be sent here. Share a link to it in your message instead.", "That didn't send.", "Your answers are still here. Or email me at", "It's with me", "A reply within one working day, from a person. A copy of the reference is on its way to your inbox."]],
-    ["/login", ["Enter the email address you use with the studio.", "Enter all six digits.", "Enter your code", "Welcome back", "Taking you to your client area."]],
+    // the sign-in is the approved client-area sample's since 30 Dec: "Check your inbox" in place of "Enter your code"
+    ["/login", ["Enter the email address you use with the studio.", "Enter all six digits.", "Check your inbox", "Welcome back", "Taking you to your client area."]],
     ["/journal", ["Nothing filed under that yet."]],
   ];
   for (const [p, words] of want) for (const w of words) assert.ok(pages[p].includes(w) || pages[p].includes(w.replace(/'/g, "’")) || js.contact.includes(w), `${p}: «${w}»`);
