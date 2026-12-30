@@ -1,69 +1,73 @@
-<!--page title="Notes · Benjamin Brown®" description="Things I’ve shipped, lessons I learned the hard way, and the occasional opinion. From Ben Brown." css="motion,notes,journal" js="journal"-->
+<!--page title="Notes · Benjamin Brown®" description="Things I’ve shipped, lessons I learned the hard way, and the occasional opinion. From Ben Brown." look="clear" css="journal" js="journal"-->
 <main id="main">
 
-<!-- HERO -->
-<section class="jn-hero pg" id="top">
-  <div class="wrap jn-hero-in">
-    <div class="jn-hero-a">
-      <div class="lbl inl"><span class="lbl-a"><i class="sq"></i><b>05</b> / Notes</span><span class="lbl-b">From the workshop</span></div>
-      <h1 class="jn-hero-h">
-        <span class="bbm-rise"><span>Notes from</span></span>
-        <span class="bbm-rise"><span>the workshop<span class="stop">.</span></span></span>
-      </h1>
+<!-- BANNER: the inner banner (clear.css) -->
+<section class="bn bn-in" id="top" style="--k:5.896;--km:5.896" aria-label="Introduction">
+  <script>(function(s){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('pre');setTimeout(function(){s.classList.remove('pre');var n=s.querySelector('.bn-nb');if(n)n.classList.add('in')},5000)})(document.currentScript.parentElement)</script>
+  <div class="bn-sq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="one"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="bn-hl">
+      <h1 class="bn-h" aria-label="Notes from the workshop"><span class="bn-t1">Notes from</span> <span class="bn-big"><span class="ln"><span>the workshop<i class="bn-stop" aria-hidden="true"></i></span></span></span></h1>
+      <div class="bn-nb">
+        <svg class="mark bn-ad" viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M42 6 C 26 6, 12 14, 7 38"/><path pathLength="1" d="M7 40 L1 29"/><path pathLength="1" d="M7 40 L15 30"/></svg>
+        <p class="bn-note pen write">In plain English<svg class="mark bn-au" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M4 90 C 34 96, 66 90, 76 66 C 86 42, 72 18, 40 14"/><path pathLength="1" d="M40 14 L52 4"/><path pathLength="1" d="M40 14 L50 26"/></svg></p>
+      </div>
     </div>
-    <p class="jn-hero-p bbm-late">Things shipped. Lessons learned the hard way. The occasional opinion.</p>
+    <div class="bn-strip">
+      <p class="bn-say">Things shipped. Lessons learned the hard way. The occasional opinion.</p>
+      <div class="bn-xs"><a class="btn on-dark" href="#subscribe"><span>Subscribe</span><span class="arr" aria-hidden="true">↓</span></a></div>
+    </div>
   </div>
 </section>
 
-<!-- LATEST + THE TWO SERIES (the featured entry comes from src/lib/v14-journal.ts) -->
-<section class="jn-top pg" aria-label="Latest entry and the series">
-  <div class="wrap jn-top-in">
+<!-- LATEST, AND THE TWO SERIES (the featured entry comes from src/lib/v14-journal.ts) -->
+<section class="sec pg jx-top" aria-label="Latest entry and the series">
+  <div class="wrap jx-top-in">
     {{content}}
-    <div class="jn-series">
-      <a class="jn-ser jn-ser-dark" href="#entries" data-filter="the-handover">
-        <span class="jn-ser-k">Weekly · Fridays</span>
-        <span class="jn-ser-h">The Handover<span class="stop">.</span></span>
-        <span class="jn-ser-p">The AI news worth your time, in plain English, with one thing to do about each. <span class="jn-ser-go">Read every issue <span aria-hidden="true">→</span></span></span>
+    <div class="jx-series">
+      <a class="jx-ser dk" href="/journal?c=the-handover#entries" data-filter="the-handover">
+        <span class="jx-ser-k">Weekly · Fridays</span>
+        <span class="jx-ser-h">The Handover<span class="stop">.</span></span>
+        <span class="jx-ser-p">The AI news worth your time, in plain English, with one thing to do about each.</span>
       </a>
-      <a class="jn-ser" href="/one-percent">
-        <span class="jn-ser-k">Weekly guide</span>
-        <span class="jn-ser-h">The 1<span class="stop">%</span></span>
-        <span class="jn-ser-p">1% better at one thing, every week. <span class="jn-ser-go">See what 1% is worth to a whole business <span aria-hidden="true">→</span></span></span>
+      <a class="jx-ser" href="/one-percent">
+        <span class="jx-ser-k">Weekly guide</span>
+        <span class="jx-ser-h">The 1<span class="stop">%</span></span>
+        <span class="jx-ser-p">1% better at one thing, every week. See what 1% is worth to a whole business <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
 </section>
-<div class="cut cut-up to-sec2" aria-hidden="true"></div>
 
-<!-- ALL ENTRIES (filters and cards come from src/lib/v14-journal.ts) -->
-<section class="jn-all sec2" id="entries" aria-labelledby="entries-h">
+<!-- ALL ENTRIES (the filters, by tag, and the cards come from src/lib/v14-journal.ts) -->
+<section class="sec sec2 jx-all" id="entries" aria-labelledby="entries-h">
   <div class="wrap">
     <!--journal:entries-->
   </div>
 </section>
-<div class="cut cut-down to-pg" aria-hidden="true"></div>
 
-<!-- SUBSCRIBE -->
-<section class="jn-sub pg" id="subscribe" aria-labelledby="sub-h">
-  {{partial.subscribe}}
+<!-- SUBSCRIBE (site/v14/partials/subscribe-row.html; journal.js sends it) -->
+<section class="sec pg jx-sub" id="subscribe" aria-labelledby="sub-h">
+  {{partial.subscribe-row}}
 </section>
-<div class="cut cut-up to-black" aria-hidden="true"></div>
 
 </main>
 
 <!--closing-->
-<section class="next" id="ask" aria-labelledby="next-h">
-  <div class="lbl inl"><span class="lbl-a"><b class="sig">06</b> / The next step</span><span class="lbl-b">Five minutes</span></div>
-  <div class="next-in">
-    <h2 class="h2 next-h bbm-in" id="next-h">What is 1% worth<br class="br-d"> to your business<span class="stop">?</span></h2>
-    <div class="next-say">
-      <p class="lede">Five minutes with your own numbers. Every request gets a reply within one working day, from a person.</p>
-      <div class="btns">
+<div class="cl" id="ask">
+  <p class="eyb">The next step · Five minutes</p>
+  <div class="cl-main">
+    <div>
+      <h2 class="cl-h rise">What is 1% worth<br>to your business<span class="stop">?</span></h2>
+      <p class="pen write rise">One percent at a time<svg class="mark" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M4 90 C 34 96, 66 90, 76 66 C 86 42, 72 18, 40 14"/><path pathLength="1" d="M40 14 L52 4"/><path pathLength="1" d="M40 14 L50 26"/></svg></p>
+    </div>
+    <div class="cl-side">
+      <p>Five minutes with your own numbers. Every request gets a reply within one working day, from a person.</p>
+      <div class="cl-acts">
         <a class="btn on-dark" href="/one-percent"><span>See what 1% is worth</span><span class="arr" aria-hidden="true">→</span></a>
-        <button type="button" class="btn sec on-dark" data-bb-book><span>Let's grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
+        <button type="button" class="btn sec on-dark" data-bb-book><span>Grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
       </div>
-      <button type="button" class="next-ask" data-bb-chat>Not sure yet? <u>Ask Harvey</u>, my AI assistant →</button>
     </div>
   </div>
-</section>
+</div>
 <!--/closing-->

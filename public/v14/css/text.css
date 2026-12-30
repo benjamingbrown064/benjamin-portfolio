@@ -1,25 +1,34 @@
-/* Plain text pages in the v14 shell: privacy, terms, the newsletter message pages and the 404 (site/v14/pages/text.html,
-   built by renderTextPage / renderMessagePage in src/lib/site.ts). */
-.tx{padding-top:calc(var(--pad) + 56px);padding-bottom:var(--pad)}
-.tx-in{max-width:760px}
-.tx-k{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute)}
-.tx-h{margin-top:24px;font-family:var(--bb-display);font-weight:400;font-size:clamp(48px,40px + 3vw,96px);line-height:.98;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
-.tx .lede{max-width:640px}
-.tx-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.tx-go form{display:contents}
-.tx-body{margin-top:48px;padding-top:40px;border-top:1px solid var(--line);font-size:17px;line-height:1.6;color:var(--ink)}
-.tx-body h2{margin-top:40px;font-size:clamp(20px,19px + .3vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
-.tx-body h2:first-child{margin-top:0}
-.tx-body p,.tx-body ul{margin-top:14px}
-.tx-body p,.tx-body li{color:var(--mute)}
-.tx-body b,.tx-body strong{font-weight:600;color:var(--ink)}
-.tx-body ul{padding-left:0;list-style:none}
-.tx-body li{position:relative;padding-left:20px;margin-top:8px}
-.tx-body li::before{content:'';position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:1px;background:var(--bb-signal)}
-.tx-body a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--line)}
-.tx-body a:hover{text-decoration-color:var(--bb-signal)}
-@media (min-width:1024px){
-  .tx{padding-top:calc(var(--pad) + 72px)}
-  .tx-body{margin-top:64px}
+/* Plain pages in the clear version: privacy, terms, the newsletter message pages and the 404 (site/v14/pages/text.html,
+   built by src/lib/v14-text.ts), version 2: a compact inner banner (clear.css's .bn-in, made shorter by .bn-tx, its
+   headline held to 144px; a message or the 404 adds .bn-msg, taller) and, for privacy and terms, the text in a readable
+   column. These pages have no closing block, so they end in the slim footer (clear.css .close.slim). */
+
+/* ---------- the compact banner (version 2's .hero.inner.short; messages and the 404 are .msg, taller) ---------- */
+.bn.bn-in.bn-tx{min-height:0}
+.bn.bn-in.bn-tx>.wrap{padding-top:clamp(132px,13vw,176px)}
+.bn-tx{--cap:clamp(72px,10.4vw,144px)}
+.bn-tx .bn-sq{width:min(30vw,330px);top:clamp(84px,8vw,104px)}
+.bn.bn-in.bn-msg{min-height:min(78svh,700px)}
+.bn-tx .bn-xs{gap:12px}
+.bn-tx .bn-xs form{display:contents}
+@media (max-width:600px){
+  .bn.bn-in.bn-tx>.wrap{padding-top:140px}
+  .bn-tx .bn-big{font-size:min(calc(100cqw / var(--km)),88px)}
+  .bn.bn-in.bn-msg{min-height:0}
+  .bn-tx .bn-sq{width:56vw}
 }
+
+/* ---------- the text: a readable column, small red squares as bullets (version 2's .legalc) ---------- */
+.cv main>.sec.tx{padding:clamp(56px,7vw,104px) 0 clamp(80px,10.5vw,160px)}
+.tx-body{max-width:760px;font-size:17px;line-height:1.6;color:var(--ink)}
+.cv .tx-body h2{margin-top:clamp(40px,4.4vw,56px);font-size:clamp(22px,2vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.cv .tx-body h2:first-child{margin-top:0}
+.tx-body p{margin-top:14px;font-size:17px;line-height:1.6;text-wrap:pretty}
+.tx-body>p:first-child{margin-top:0}
+.tx-body ul{margin:16px 0 0;padding:0;list-style:none}
+.tx-body li{position:relative;padding-left:22px;margin-top:10px;font-size:17px;line-height:1.55}
+.tx-body li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:1px;background:var(--bb-signal)}
+.tx-body b,.tx-body strong{font-weight:600}
+.tx-body a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tx-body a:hover{text-decoration-color:var(--bb-signal)}
 .tx-body code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;color:var(--ink)}

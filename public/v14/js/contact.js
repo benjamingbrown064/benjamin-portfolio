@@ -29,7 +29,7 @@
 
   var q = {};
   $$('.cq', panel).forEach(function (el) { q[el.getAttribute('data-q')] = el; });
-  var bars = $('[data-bars]', panel), count = $('[data-count]', panel);
+  var bars = $('[data-bars]', panel), count = $('[data-steps]', panel);
   var btnBack = $('[data-back]', panel), btnNext = $('[data-next]', panel), btnSend = $('[data-send]', panel);
   var done = $('[data-done]', panel), sendErr = $('[data-send-err]', panel);
   var fileInput = $('#c-files'), drop = $('[data-drop]', panel), fileList = $('[data-files]', panel), fileRow = $('[data-file-row]', panel);

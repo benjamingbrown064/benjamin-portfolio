@@ -1,7 +1,8 @@
 /* The first read (/first-read). Every word is in the page; this shows one screen at a time and fills in numbers.
-   Screens: intro → fork (A something new, B a running business) → ten questions (one per area) → last step (own words,
-   typed or dictated) → the read. A to E pick an answer. "Email me this" posts the picks to /api/discovery, which works
-   the read out again on the server. Progress is kept in sessionStorage so a reload carries on. */
+   Screens, in the card under the banner: fork (A something new, B a running business) → ten questions (one per area) →
+   last step (own words, typed or dictated) → the read. A to E pick an answer. The card's top line counts the steps and
+   marks the stage (.fr-route) and the ten areas (.fr-bars). "Email me this" posts the picks to /api/discovery, which
+   works the read out again on the server. Progress is kept in sessionStorage so a reload carries on. */
 (function () {
   'use strict';
   var root = document.querySelector('.fr');
@@ -10,15 +11,19 @@
   function $$(s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); }
   var KEY = 'bb:first-read', W = { s: 1, p: 2, o: 3 };
   var S = load() || fresh();
-  function fresh() { return { screen: 'intro', j: null, i: 0, picks: [null, null, null, null, null, null, null, null, null, null], note: '' }; }
+  function fresh() { return { screen: 'fork', j: null, i: 0, picks: [null, null, null, null, null, null, null, null, null, null], note: '' }; }
   function load() {
-    try { var s = JSON.parse(sessionStorage.getItem(KEY)); return s && s.picks && s.picks.length === 10 ? s : null; } catch (e) { return null; }
+    try {
+      var s = JSON.parse(sessionStorage.getItem(KEY));
+      if (s && s.screen === 'intro') s.screen = 'fork';   // the earlier page opened on an intro screen; the banner does that now
+      return s && s.picks && s.picks.length === 10 ? s : null;
+    } catch (e) { return null; }
   }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function reduced() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
-  var note = $('#fr-note'), backBtn = $('[data-fr-back]'), exits = $$('.fr-bar-l .fr-exit');
-  var prog = $$('.fr-prog i'), stages = $$('.fr-st'), areas = $$('.fr-areas li');
+  var note = $('#fr-note');
+  var prog = $$('.fr-bars i'), stages = $$('.fr-route span');
 
   /* ---------- drawing ---------- */
   function screenEl() {
@@ -34,23 +39,17 @@
     root.setAttribute('data-screen', S.screen);
     root.setAttribute('data-j', S.j || '');
     $$('[data-j-only]').forEach(function (el) { el.hidden = el.getAttribute('data-j-only') !== S.j; });
-    // the bar: counter, back
+    // the card's top line: the counter
     $$('.fr-count [data-c]').forEach(function (el) { el.hidden = el.getAttribute('data-c') !== S.screen; });
     $('[data-fr-num]').textContent = String(S.i + 1);
-    backBtn.hidden = S.screen === 'intro';
-    exits.forEach(function (a) { a.hidden = S.screen !== 'intro'; });
-    // progress: done areas ink, the current one signal
+    // the ten bars: done areas ink (was), the current one red (on)
     var step = S.screen === 'q' ? S.i : S.screen === 'last' || S.screen === 'done' ? 10 : -1;
-    prog.forEach(function (el, n) { el.className = n < step ? 'on' : n === step ? 'cur' : ''; });
+    prog.forEach(function (el, n) { el.className = n < step ? 'was' : n === step ? 'on' : ''; });
     // the route: stages 0-3 hold areas, 4 is where to start
     var ranges = [[0, 1], [2, 4], [5, 8], [9, 9], [10, 10]];
     stages.forEach(function (el, k) {
       var r = ranges[k];
-      el.className = 'fr-st' + (step >= r[0] && step <= r[1] ? ' is-cur' : step > r[1] ? ' is-done' : '');
-    });
-    areas.forEach(function (el) {
-      var n = +el.getAttribute('data-a');
-      el.className = n === step ? 'is-cur' : n < step ? 'is-done' : '';
+      el.className = step >= r[0] && step <= r[1] ? 'on' : step > r[1] ? 'was' : '';
     });
     // answers picked so far
     if (S.screen === 'q') $$('.fr-opt', cur).forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-k') === S.picks[S.i])); });
@@ -61,15 +60,17 @@
     save();
     if (focus) {
       if (!reduced()) { cur.classList.remove('fr-enter'); void cur.offsetWidth; cur.classList.add('fr-enter'); }
-      var h = S.screen === 'last' ? note : $('.fr-h, .fr-h1', cur);
+      var h = S.screen === 'last' ? note : $('.fr-h', cur);
       if (h) h.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
+      // keep the card's top in view (it sits under the banner): bring it up when it has moved off the top or too far down
+      var top = root.getBoundingClientRect().top;
+      if (top < 60 || top > innerHeight * 0.5) window.scrollTo({ top: Math.max(0, scrollY + top - 90), behavior: reduced() ? 'auto' : 'smooth' });
     }
   }
 
   function result(el) {
     var open = 0, partly = 0, skipped = 0;
-    $$('.fr-res li', el).forEach(function (li, n) {
+    $$('.fr-res .r', el).forEach(function (li, n) {
       var g = grade(n);
       li.setAttribute('data-g', g);
       if (g === 'o') open++; else if (g === 'p') partly++; else if (g === 'n') skipped++;
@@ -78,6 +79,10 @@
     $$('[data-lead]', el).forEach(function (s) { s.hidden = s.getAttribute('data-lead') !== which; });
     $('[data-fr-open]', el).textContent = String(open);
     $('.fr-skipped', el).hidden = !skipped || skipped === 10;
+    // the bars fill once the read shows (at once under reduced motion: the CSS shows them full)
+    var res = $('.fr-res', el);
+    res.classList.remove('in');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { res.classList.add('in'); }); });
     var said = S.note.trim();
     $('.fr-said', el).hidden = !said;
     $('[data-fr-said]', el).textContent = said;
@@ -92,9 +97,7 @@
   function back() {
     if (S.screen === 'q' && S.i > 0) go({ i: S.i - 1 });
     else if (S.screen === 'q') go({ screen: 'fork' });
-    else if (S.screen === 'last') go({ screen: 'q', i: 9 });
-    else if (S.screen === 'fork') go({ screen: 'intro' });
-    else if (S.screen === 'done') go({ screen: 'last' });
+    else if (S.screen === 'last') { S.note = note.value; go({ screen: 'q', i: 9 }); }
   }
   function choose(j) {
     // a new journey starts its answers afresh; the same one keeps them
@@ -105,14 +108,12 @@
   root.addEventListener('click', function (e) {
     var t = e.target.closest('button, a');
     if (!t || !root.contains(t)) return;
-    if (t.hasAttribute('data-fr-start')) go({ screen: 'fork' });
-    else if (t.hasAttribute('data-fr-back')) back();
+    if (t.hasAttribute('data-fr-back')) back();
     else if (t.hasAttribute('data-fr-skip')) { S.picks[S.i] = null; if (S.i < 9) go({ i: S.i + 1 }); else go({ screen: 'last' }); }
     else if (t.hasAttribute('data-fr-finish')) { S.note = note.value; go({ screen: 'done' }); }
     else if (t.hasAttribute('data-fr-restart')) { stopTalk(); S = fresh(); resetMail(); go({}); }
     else if (t.classList.contains('fr-opt') && t.hasAttribute('data-j')) choose(t.getAttribute('data-j'));
     else if (t.classList.contains('fr-opt')) pick(+t.getAttribute('data-k'));
-    else if (t.hasAttribute('data-fr-exit')) exit(e);
   });
 
   // A to E pick an answer (A or B on the fork), as the hint says. Not while typing, and not with a modifier key.
@@ -122,6 +123,8 @@
     if (t && /^(TEXTAREA|INPUT|SELECT)$/.test(t.tagName)) return;
     if (t && t !== document.body && !root.contains(t)) return;   // focus is in another window (cookie bar, chat, booking)
     if (document.documentElement.classList.contains('bbh-on')) return;
+    var box = root.getBoundingClientRect();
+    if (box.bottom < 80 || box.top > innerHeight - 80) return;   // the card is off screen: the keys are the page's own
     var n = 'ABCDE'.indexOf((e.key || '').toUpperCase());
     if (n < 0 || e.key.length !== 1) return;
     var cur = screenEl(), b = cur && $$('.fr-opt', cur)[n];
@@ -133,14 +136,6 @@
   note.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); S.note = note.value; go({ screen: 'done' }); }
   });
-
-  // the close button and "Back to the site": back to the page the visitor came from when it was one of the site's own
-  function exit(e) {
-    try {
-      var from = document.referrer ? new URL(document.referrer) : null;
-      if (from && from.origin === location.origin && from.pathname !== location.pathname && history.length > 1) { e.preventDefault(); history.back(); }
-    } catch (err) {}
-  }
 
   /* ---------- talk instead: the browser's own dictation into the last step ---------- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, talk = $('.fr-talk'), voiceMsg = $('.fr-voice'), rec = null;
@@ -196,4 +191,6 @@
   });
 
   draw(false);
+  // a reload part-way through carries on where it was: bring the card into view rather than the banner
+  if (S.screen !== 'fork' && !location.hash) root.scrollIntoView({ block: 'start' });
 })();

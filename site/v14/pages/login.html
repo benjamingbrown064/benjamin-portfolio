@@ -1,0 +1,52 @@
+<!--page title="Client area · Sign in · Benjamin Brown®" description="Sign in to your Benjamin Brown client area." look="clear" css="login" js="login"-->
+<main id="main">
+
+<!-- SIGN IN (version 2): two equal cards, the form and the studio photograph. Front end only for now
+     (public/v14/js/login.js checks the fields and shows the four views; nothing is sent). noindex, not linked -->
+<section class="sec sec2 lg" id="top" aria-label="Client sign in">
+  <div class="wrap lg-in">
+    <div class="lg-c lg-l">
+      <div class="lg-v" data-v="signin">
+        <p class="eyb">Client area</p>
+        <h1 class="lg-h" tabindex="-1">Sign in<span class="stop">.</span></h1>
+        <p class="lg-sub">Your project, files, invoices and support requests, in one place.</p>
+        <form class="lg-f" novalidate data-f="signin">
+          <div class="lg-fd"><label class="lg-lb" for="lg-em">Email</label><input id="lg-em" type="email" name="email" autocomplete="username" placeholder="you@company.com" aria-describedby="lg-em-e"><p class="lg-msg" id="lg-em-e" hidden>Enter the email address you use with the studio.</p></div>
+          <div class="lg-fd"><div class="lg-lb"><label for="lg-pw">Password</label><button class="lg-tl" type="button" data-go="reset">Forgot password?</button></div><div class="lg-ip"><input id="lg-pw" type="password" name="password" autocomplete="current-password" aria-describedby="lg-pw-e"><button class="lg-show" type="button" aria-controls="lg-pw" aria-pressed="false">Show</button></div><p class="lg-msg" id="lg-pw-e" hidden>Enter your password.</p></div>
+          <label class="lg-ck"><input type="checkbox" name="remember" checked> Keep me signed in</label>
+          <button class="btn" type="submit"><span>Sign in</span><span class="arr" aria-hidden="true">→</span><span class="spin" aria-hidden="true"></span></button>
+          <p class="lg-or">or</p>
+          <button class="btn sec" type="button" data-magic><span>Email me a sign-in link</span><span class="arr" aria-hidden="true">→</span></button>
+        </form>
+        <p class="lg-foot"><span>Not a client yet? <a href="/contact">Start a project <span aria-hidden="true">→</span></a></span><span>Trouble signing in? <a href="mailto:{{facts.email}}">{{facts.email}}</a></span></p>
+      </div>
+      <div class="lg-v" data-v="reset" hidden>
+        <p class="eyb">Client area</p>
+        <h1 class="lg-h" tabindex="-1">Reset your password<span class="stop">.</span></h1>
+        <p class="lg-sub">Enter your email and we’ll send you a link to set a new one.</p>
+        <form class="lg-f" novalidate data-f="reset">
+          <div class="lg-fd"><label class="lg-lb" for="lg-em2">Email</label><input id="lg-em2" type="email" name="email" autocomplete="username" placeholder="you@company.com" aria-describedby="lg-em2-e"><p class="lg-msg" id="lg-em2-e" hidden>Enter the email address you use with the studio.</p></div>
+          <button class="btn" type="submit"><span>Send reset link</span><span class="arr" aria-hidden="true">→</span><span class="spin" aria-hidden="true"></span></button>
+        </form>
+        <p class="lg-foot"><button class="lg-tl" type="button" data-go="signin">← Back to sign in</button></p>
+      </div>
+      <div class="lg-v" data-v="sent" hidden>
+        <p class="eyb">Client area</p>
+        <h1 class="lg-h" tabindex="-1">Check your inbox<span class="stop">.</span></h1>
+        <p class="lg-sub">It’s on its way to your inbox. It works once, for the next 15 minutes. Nothing there? Check your spam folder.</p>
+        <p class="lg-foot"><button class="lg-tl" type="button" data-go="signin">← Back to sign in</button></p>
+      </div>
+      <div class="lg-v" data-v="in" hidden>
+        <p class="eyb">Client area</p>
+        <h1 class="lg-h" tabindex="-1">Welcome back<span class="stop">.</span></h1>
+        <p class="lg-sub">Taking you to your client area.</p>
+      </div>
+    </div>
+    <div class="lg-c lg-r">
+      <img src="/v14/img/ben-studio-wide-1400.webp" srcset="/v14/img/ben-studio-wide-800.webp 800w, /v14/img/ben-studio-wide-1400.webp 1400w" sizes="(max-width:860px) 100vw, 50vw" alt="Ben in the studio at night" width="1400" height="791" decoding="async" style="object-position:50% 30%">
+      <div class="lg-r-tx"><p class="eyb">Clients only</p><h2 class="lg-r-h">Everything for your project, in one place<span class="stop">.</span></h2><ul class="lg-chips"><li>Progress</li><li>Files</li><li>Invoices</li><li>Support</li></ul></div>
+    </div>
+  </div>
+</section>
+
+</main>

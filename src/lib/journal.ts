@@ -1,11 +1,21 @@
 // Journal entries. Each article is written by hand as site/content/journal/<slug>.html (the body only) with its
 // pictures in public/media/journal/<slug>/ (not under public/site, which the design import rebuilds). List it here, newest first, and the journal index, the article page,
 // the home page tile, the sitemap and the assistant all pick it up.
+/** The /journal filters, in the order they show (after "All"). */
+export const JOURNAL_TAGS = ["Guides", "The Handover", "Notes"] as const;
+export type JournalTag = (typeof JOURNAL_TAGS)[number];
+
 export type JournalEntry = {
   slug: string;
   title: string;
   date: string; // ISO date, e.g. 2026-11-30
   category: "Essay" | "Notes" | "Field notes" | "Build log" | "The Handover" | "The 1%" | "Journal";
+  /** The filter on /journal it is listed under (Ben, 29 Dec 2026: by tag, not by category). Required, so no entry can
+   *  be left out of the filters. Guides: how-to pieces (The 1%, and guides filed as Journal or Notes). The Handover: the
+   *  weekly roundup. Notes: opinion and things built. */
+  tag: JournalTag;
+  /** The handwritten note in the article's banner. Leave it out to use the series' own (PEN in src/lib/v14-journal.ts). */
+  pen?: string;
   /** Show the cover and thumbnail in greyscale, like the journal photos (default: in colour, as artwork). */
   grey?: boolean;
   /** Difficulty tag under the meta line, e.g. "Beginner · No experience needed" (how-to articles). */
@@ -59,6 +69,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "This week, AI stopped waiting to be asked",
     date: "2026-12-04", // Ben, 7 Dec: dated 4 Dec
     category: "The Handover",
+    tag: "The Handover",
     issue: "No. 4",
     excerpt: "Five things that changed in AI from 30 November to 4 December, in plain English. What each one looks like in a real business, and one thing to do about it this week.",
     minutes: 7,
@@ -74,6 +85,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "The 1%: stop typing, start talking",
     date: "2026-12-02", // Ben, 3 Dec: dated 2 Dec
     category: "The 1%",
+    tag: "Guides",
     issue: "No. 3",
     level: "Beginner · No experience needed",
     excerpt: "Don’t rebuild your business with AI. Get 1% better at one thing you do every day. This week, that’s how you get your thoughts into the computer.",
@@ -92,6 +104,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "AI may have cracked maths’ biggest puzzle. Now the real question.",
     date: "2026-11-30", // Ben, 3 Dec: dated 30 Nov
     category: "Journal",
+    tag: "Notes",
     level: "Beginner · No experience needed",
     excerpt: "An AI helped prove a problem that has beaten mathematicians for 167 years. Here’s what happened in plain English, where people think it goes next, and why I think the real question is who’s in charge.",
     minutes: 4,
@@ -108,6 +121,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "This week, AI had its first review",
     date: "2026-11-27", // Ben, 29 Nov: dated 27 Nov (matches the cover lettering)
     category: "The Handover",
+    tag: "The Handover",
     issue: "No. 3",
     excerpt: "Five things that changed in AI from 21 to 27 November, in plain English. What each one looks like in a real business, and one thing to do about it this week.",
     minutes: 7,
@@ -122,6 +136,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "The 1%: the training videos nobody films",
     date: "2026-11-25",
     category: "The 1%",
+    tag: "Guides",
     issue: "No. 2",
     level: "Advanced · One agent, start to finish",
     excerpt: "164 narrated training videos for WarrantyOS, written, voiced, filmed and checked by one agent in 24 hours. Here’s how it works, step by step.",
@@ -141,6 +156,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "The AI agent for everyone else",
     date: "2026-11-24",
     category: "Journal",
+    tag: "Guides",
     level: "Beginner · No experience needed",
     excerpt: "Meta’s Muse landed in the UK this week. I’ve been using it in the US since September. Here’s why it’s different, and five jobs to give it.",
     minutes: 5,
@@ -158,6 +174,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "This week, AI was given some jobs",
     date: "2026-11-20",
     category: "The Handover",
+    tag: "The Handover",
     issue: "No. 2",
     excerpt: "Five things that changed in AI from 17 to 20 November, in plain English. And one thing to do about each this week.",
     minutes: 5,
@@ -170,6 +187,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "The 1%: teach Claude to write your emails like you",
     date: "2026-11-18",
     category: "The 1%",
+    tag: "Guides",
     issue: "No. 1",
     level: "Beginner · No experience needed",
     excerpt: "Don’t rebuild your business with AI. Get 1% better at one thing you do every day. This week, that’s email.",
@@ -185,6 +203,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "I let an AI answer my website. Here’s the fence I built round it.",
     date: "2026-11-15",
     category: "Notes",
+    tag: "Notes",
     excerpt: "An AI now answers people on my site, by text and by voice. What it does, the seven rules I put round it, and what it hasn’t proved yet.",
     minutes: 6,
     cover: "/media/journal/ai-answers-my-website/cover.jpg",
@@ -196,6 +215,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "An enterprise agent a small company can afford to try",
     date: "2026-11-14",
     category: "Notes",
+    tag: "Guides",
     excerpt: "What OpenClaw changed, where it is now, and four ways a smaller company can put an agent to work. With a 30-day plan for trying one.",
     minutes: 7,
     cover: "/media/journal/enterprise-agent-small-company/cover.jpg",
@@ -207,6 +227,7 @@ export const JOURNAL: JournalEntry[] = [
     title: "This week, AI turned up to the meeting",
     date: "2026-11-13",
     category: "The Handover",
+    tag: "The Handover",
     issue: "No. 1",
     excerpt: "Five things that changed in AI from 9 to 12 November, in plain English. And one thing to do about each this week.",
     minutes: 4,
@@ -219,4 +240,9 @@ export const JOURNAL: JournalEntry[] = [
 
 export function journalDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** The date as the clear version writes it, without a leading zero: "4 Dec 2026" (journalDate gives "04 Dec 2026"). */
+export function journalDay(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }

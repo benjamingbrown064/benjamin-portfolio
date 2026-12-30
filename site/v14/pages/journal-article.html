@@ -1,29 +1,29 @@
-<!--page title="Notes · Benjamin Brown®" description="An entry from Ben Brown's notes." css="motion,notes,journal,article" js="journal,article"-->
+<!--page title="Notes · Benjamin Brown®" description="An entry from Ben Brown's notes." look="clear" css="journal,article" js="journal,article"-->
 <main id="main">
 {{content}}
+
+<!-- SUBSCRIBE (site/v14/partials/subscribe-row.html; journal.js sends it) -->
+<section class="sec pg jx-sub" id="subscribe" aria-labelledby="sub-h">
+  {{partial.subscribe-row}}
+</section>
 </main>
 
 <!--closing-->
-<section class="next" id="subscribe" aria-labelledby="next-h">
-  <div class="lbl inl"><span class="lbl-a"><i class="sq"></i>The Handover</span><span class="lbl-b">Every Friday</span></div>
-  <div class="next-in">
-    <h2 class="h2 next-h bbm-in" id="next-h">In your inbox<br class="br-d"> each week<span class="stop">.</span></h2>
-    <div class="next-say">
-      <p class="lede">The AI news worth your time, in plain English, with one thing to do about each. Hit reply any time. I read them.</p>
-      <form class="sub-form sub-dark" data-sub novalidate>
-        <label class="sr" for="sub-mail">Email address</label>
-        <div class="sub-row">
-          <input id="sub-mail" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
-          <button type="submit" class="sub-btn" data-idle="Subscribe" data-busy="Sending…" data-done="Subscribed" data-again="Try again">Subscribe</button>
-        </div>
-        <p class="sub-msg" data-sub-ok hidden>Nearly there. Check your inbox for the link to confirm.</p>
-        <p class="sub-msg sub-err" data-sub-err role="alert" hidden data-invalid="Please enter a valid email address." data-default="That did not go through. Please try again, or email me instead."></p>
-      </form>
-      <div class="btns">
-        <a class="btn sec on-dark" href="/one-percent"><span>See what 1% is worth</span><span class="arr" aria-hidden="true">→</span></a>
+<div class="cl" id="ask">
+  <p class="eyb">The next step · Five minutes</p>
+  <div class="cl-main">
+    <div>
+      <h2 class="cl-h rise">Your team,<br>superhuman<span class="stop">.</span></h2>
+      <p class="pen write rise">One percent at a time<svg class="mark" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M4 90 C 34 96, 66 90, 76 66 C 86 42, 72 18, 40 14"/><path pathLength="1" d="M40 14 L52 4"/><path pathLength="1" d="M40 14 L50 26"/></svg></p>
+    </div>
+    <div class="cl-side">
+      <p>I'm not here to help you cut staff. AI takes the heavy lifting, and your people keep the decisions.</p>
+      <p>Start with the first read: ten areas, a few questions each. Every request gets a reply within one working day, from a person.</p>
+      <div class="cl-acts">
+        <a class="btn on-dark" href="/first-read"><span>Take the free first read</span><span class="arr" aria-hidden="true">→</span></a>
+        <button type="button" class="btn sec on-dark" data-bb-book><span>Grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
       </div>
-      <button type="button" class="next-ask" data-bb-chat>Not sure yet? <u>Ask Harvey</u>, my AI assistant →</button>
     </div>
   </div>
-</section>
+</div>
 <!--/closing-->

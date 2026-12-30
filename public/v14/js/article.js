@@ -22,7 +22,7 @@
     });
   });
 
-  /* ---------- contents list: sections read so far are marked ---------- */
+  /* ---------- side list: the section being read is marked (aria-current; article.css shows it semibold) ---------- */
   var toc = d.querySelector('.ax-toc');
   if (!toc) return;
   var links = [].slice.call(toc.querySelectorAll('a')),
@@ -30,16 +30,14 @@
     last = -2, raf = 0;
   function tick() {
     raf = 0;
-    var y = innerHeight * 0.35, cur = -1;
+    var y = innerHeight * 0.35, cur = 0; // the first section is the one being read until another reaches the line
     heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < y) cur = i; });
     if (cur === last) return;
     last = cur;
     links.forEach(function (a, i) {
-      a.classList.toggle('read', i <= cur);
       if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
   }
-  toc.classList.add('live');
   addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener('resize', tick);
   tick();

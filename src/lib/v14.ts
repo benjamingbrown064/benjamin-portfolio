@@ -38,6 +38,14 @@ export type V14Options = {
 
 type PageMeta = { title: string; description: string; css: string[]; js: string[] };
 
+// The clear version (Ben's export of 29 Dec 2026). Every page says look="clear" on its first line: its <body> gets the
+// class "cv" (the new tokens, the narrower column, the new footer) and the shared clear.css and clear.js load before the
+// page's own files. Since stage 4 (29 Dec) there is no other look: a page without it stops the build. See docs/v14.md,
+// "The clear version".
+const CLEAR_CSS = ["/v14/css/clear.css"];
+const CLEAR_JS = ["/v14/js/clear.js"];
+const CLEAR_HEAD = '<link rel="preload" href="/v14/fonts/Mansalva.woff2" as="font" type="font/woff2" crossorigin>';
+
 const files = new Map<string, string>();
 function read(rel: string): string {
   let s = files.get(rel);
@@ -49,7 +57,7 @@ function read(rel: string): string {
   return s;
 }
 
-function icon(name: string): string {
+export function icon(name: string): string {
   const svg = read(`icons/${name}.svg`);
   const d = [...svg.matchAll(/<path\b([^>]*?)\/?>/g)].map((m) => `<path${m[1].replace(/\s*\/$/, "")}/>`).join("");
   return `<svg class="ic ic-${name}" viewBox="0 0 240 240" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false">${d}</svg>`;
@@ -120,6 +128,7 @@ export function renderV14(name: string, opts: V14Options): string {
     css: (a.css ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     js: (a.js ?? "").split(",").map((s) => s.trim()).filter(Boolean),
   };
+  if (a.look !== "clear") throw new Error(`v14: page "${name}" must say look="clear" on its first line (it says ${a.look === undefined ? "nothing" : `"${a.look}"`})`);
   let closing = "";
   page = page.replace(/<!--closing-->([\s\S]*?)<!--\/closing-->/, (_m, inner: string) => {
     closing = inner.trim();
@@ -132,11 +141,14 @@ export function renderV14(name: string, opts: V14Options): string {
   const word = numberWord(years);
   const tokens: Record<string, string> = {
     name,
+    // a page with no closing block ends in the slim footer (version 2's .close.slim)
+    footer: closing ? "close" : "close slim",
     title,
     description,
     head: pageHead({ url: opts.url, noindex: opts.noindex, image: opts.image, ogType: opts.ogType }, title, description, name === "home") + (opts.head ?? ""),
-    css: [...meta.css.map((c) => `/v14/css/${c}.css`), ...(opts.css ?? [])].map((c) => `<link rel="stylesheet" href="${versioned(c)}">`).join("\n"),
-    js: [...meta.js.map((j) => `/v14/js/${j}.js`), ...(opts.js ?? [])].map((j) => `<script src="${versioned(j)}" defer></script>`).join("\n"),
+    css: CLEAR_HEAD + "\n" + [...CLEAR_CSS, ...meta.css.map((c) => `/v14/css/${c}.css`), ...(opts.css ?? [])].map((c) => `<link rel="stylesheet" href="${versioned(c)}">`).join("\n"),
+    js: [...CLEAR_JS, ...meta.js.map((j) => `/v14/js/${j}.js`), ...(opts.js ?? [])].map((j) => `<script src="${versioned(j)}" defer></script>`).join("\n"),
+    look: " cv",
     main: page.trim(),
     closing,
     year: String(new Date().getFullYear()),

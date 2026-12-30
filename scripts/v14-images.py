@@ -27,16 +27,12 @@ OUT = os.path.join(ROOT, "public", "v14", "img")
 
 # name in the export -> (name on the site, widths to make, quality)
 IMAGES = {
-    "hero-ben-chair.jpg": ("hero-ben-chair", [800, 1200, 1600], 70),
+    # the home banner (the export of 29 Dec: ben-chair.jpg, 2048 wide; shown full width, and 600px high on a phone)
+    "ben-chair.jpg": ("ben-chair", [800, 1200, 1600, 2048], 70),
     "work-wos.jpg": ("work-wos", [600, 1000], 70),
     "work-taskbox.jpg": ("work-taskbox", [600, 1000], 70),
     "work-govscape.jpg": ("work-govscape", [600, 1000], 70),
     "work-wilbolaw.jpg": ("work-wilbolaw", [600, 800], 70),
-    "ui-wos-c.jpg": ("ui-wos", [600], 76),
-    "ui-taskbox-c.jpg": ("ui-taskbox", [600], 76),
-    "ui-gov-c.jpg": ("ui-gov", [600], 76),
-    "ui-wl-c.jpg": ("ui-wl", [600], 76),
-    "ben-studio.jpg": ("ben-studio", [700, 1100], 70),
     "john.jpg": ("john", [120, 240], 80),
     "ben-team-table.jpg": ("ben-team-table", [700, 1200], 70),
     "ben-airport.jpg": ("ben-airport", [700, 1200], 70),
@@ -50,14 +46,8 @@ IMAGES = {
     "wos-showroom.jpg": ("wos-showroom", [700, 1400], 70),
     "wos-tech.jpg": ("wos-tech", [700, 1400], 70),
 }
-# name in the export -> (name on the site, height in pixels: twice the 28px the logo is shown at)
+# name in the export -> (name on the site, height in pixels: twice the height the logo is shown at)
 LOGOS = {
-    "logo-warrantyos.png": ("logo-warrantyos", 56),
-    "logo-taskbox.png": ("logo-taskbox", 56),
-    "logo-govscape.png": ("logo-govscape", 56),
-    "logo-wilbolaw.png": ("logo-wilbolaw", 56),
-    "logo-ascra.png": ("logo-ascra", 56),
-    "logo-ghostmode.png": ("logo-ghostmode", 56),
     # the official colour lockups, drawn for black (case studies show them 30px high)
     "logo-warrantyos-on-dark.png": ("logo-warrantyos-on-dark", 60),
     "logo-taskbox-on-dark.png": ("logo-taskbox-on-dark", 60),
@@ -75,19 +65,14 @@ PORTRAITS = {
     "james": ("../james-briers/james-briers-original.jpg", (402, 88, 440), [120, 240], 80),
 }
 
-# The app screens on the work page's cards (cut-outs, so they keep their transparency). ui-<name>-d is the desktop
-# picture, ui-<name>-m the phone's (a different crop). name in the export -> (name on the site, widths)
+# The app screens on the work page's cards (cut-outs, so they keep their transparency). The work page and the home page
+# panels use the desktop cut-outs at every width (the export has no phone crop any more). name in the export -> (name on the site, widths)
 SCREENS = {
     "ui-wos-d.png": ("ui-wos-d", [490, 980]),
     "ui-taskbox-d.png": ("ui-taskbox-d", [300, 600]),
     "ui-gov-d.png": ("ui-gov-d", [480, 960]),
     "ui-wl-d.png": ("ui-wl-d", [520, 1040]),
     "ui-thundernote-d.png": ("ui-thundernote-d", [310, 620]),
-    "ui-wos-m.png": ("ui-wos-m", [500]),
-    "ui-taskbox-m.png": ("ui-taskbox-m", [500]),
-    "ui-gov-m.png": ("ui-gov-m", [520]),
-    "ui-wl-m.png": ("ui-wl-m", [600]),
-    "ui-thundernote-m.png": ("ui-thundernote-m", [440]),
 }
 
 # Case studies. The widths for each kind of picture (about once and twice the width it is shown at):
@@ -105,7 +90,6 @@ PANEL = ([480, 700], 78)
 SQUARE = ([600, 880], 78)
 LAND = ([700, 1400], 78)
 BOARD = ([800, 1460], 78)  # a full-width board that is nearly square
-PHONE_HERO = ([600, 900, 1170], 70)  # a banner drawn upright for phones
 
 
 def spread(kind, *names):
@@ -130,7 +114,7 @@ CASES = {
         "v18": LAND, **spread(PANEL, "v19", "v20", "v21"),
     },
     "thundernote": {
-        "t00": HERO, "t29": PHONE_HERO, "t01": PHOTO, **spread(HALF, "t02", "t03", "t04", "t17"),
+        "t00": HERO, "t01": PHOTO, **spread(HALF, "t02", "t03", "t04", "t17"),
         **spread(SQUARE, "t05", "t06", "t07", "t08", "t13", "t14", "t15", "t16", "t22", "t25"),
         **spread(WIDE, "t09", "t20", "t27"), **spread(LAND, "t10", "t11", "t12", "t21", "t23", "t24", "t26"),
         "t18": BOARD, "t19": WIDE_PHOTO,

@@ -1,92 +1,70 @@
-/* v14 Notes article (/journal/<slug>): the frame from the design export's the-handover.html (header, picture, contents
-   list, keep reading), then the body styles every article in site/content/journal/ was written against (diagrams .dg-*,
-   figures, pull quotes, prompt blocks, steps, tables, highlights …), ported from the earlier design and moved onto the
-   v14 type and theme. Per-article files (public/site/v13/<slug>.css, showcase.css) load after this one and use the
-   earlier names (--bone, --bone-2, --signal, --or …), which are mapped onto the v14 theme here, scoped to the article.
-   Phone first; 700px tablet; 1024px the desktop design. */
+/* v14 Notes article (/journal/<slug>), clear version (Ben's export of 29 Dec 2026, the-handover.html). The banner and the
+   closing block are clear.css's (built by src/lib/v14-journal.ts with src/lib/v14-fit.ts); this file is the rest: the
+   reading column (the side list, sticky beside it from 861px and above it below; the cover, the lead block and the
+   body in one column), and "Keep reading". The sign-up box is journal.css's.
+   The body: first the rules every article in site/content/journal/ was written against (diagrams .dg-*, figures, pull
+   quotes, prompt blocks, steps, tables, highlights …), ported from the earlier design; then, after them so they win, the
+   clear version's type and blocks (the export's paragraphs, section heads, "In the real world", "This week" with its
+   prompt and Copy button, figures, quotes). Per-article files (public/site/v13/<slug>.css, showcase.css) load after this
+   one and use the earlier names (--bone, --bone-2, --signal, --or …), mapped onto the theme here, scoped to the article.
+   Breakpoints are the export's (860, 600px) for the frame. */
 
-/* ---------- the earlier design's names, on the v14 theme (light and dark follow --pg/--pnl/--ink …) ---------- */
+/* ---------- the earlier design's names, on the theme (light and dark follow --pg/--pnl/--ink …) ---------- */
 .ax,.ax-more{
   --bone:var(--pg);--bone-2:var(--pnl);--bone-3:var(--pnl2);--fg:var(--ink);
   --signal:var(--bb-signal);--ember:#C2341F;
   --sans:var(--bb-sans);--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--ease:var(--bb-ease);
-  --r-xs:4px;--r-sm:6px;--r-md:6px;--r-lg:6px;--pill:6px;--max:1440px;
+  --r-xs:4px;--r-sm:6px;--r-md:12px;--r-lg:18px;--pill:6px;--max:1240px;
   /* signal red as text: darker on white for contrast, lighter on black */
   --ax-sig-tx:#C2341F;--ax-sig-dk:#FF6A55;
 }
 [data-theme="dark"] .ax{--ax-sig-tx:#FF6A55}
-/* The 1% No. 2 (showcase.css): its orange accent becomes the v14 signal red */
+/* The 1% No. 2 (showcase.css): its orange accent becomes the signal red */
 .ax.sc{--or:var(--bb-signal)}
 
-/* ---------- header ---------- */
-.ax-head{padding-top:clamp(112px,94.2px + 4.571vw,160px);padding-bottom:clamp(32px,23.1px + 2.286vw,56px)}
-.ax-back{display:inline-block;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none}
-.ax-back:hover{color:var(--ink)}
-.ax-k{margin-top:24px;font-size:13px;font-weight:500;line-height:1.4;color:var(--mute)}
-.ax-k .sig{font-weight:600}
-.ax-t{margin-top:14px;font-family:var(--bb-display);font-weight:400;font-size:clamp(42px,27.9px + 3.619vw,80px);line-height:1.02;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
-.ax-lede{margin-top:16px;max-width:760px;font-size:clamp(18px,16.5px + .381vw,22px);line-height:1.44;letter-spacing:-.015em;color:var(--mute);text-wrap:pretty}
-.ax-by{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 12px}
-.ax-mk{width:40px;height:40px;flex:none;border-radius:var(--r);background:#000;color:#F5F5F7;display:grid;place-items:center}
-[data-theme="dark"] .ax-mk{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.ax-mk svg{width:18px;height:18px}
-.ax-by-tx{display:flex;flex-direction:column;gap:2px}
-.ax-by-tx b{font-size:15px;font-weight:600}
-.ax-by-tx span{font-size:13px;color:var(--mute)}
-.ax-lv{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border:1px solid var(--line);border-radius:var(--r);font-size:13px;font-weight:500;line-height:1.4;color:var(--ink)}
-@media (min-width:700px){.ax-lv{margin-left:12px}}
-@media (min-width:1024px){
-  .ax-head{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,8fr) minmax(0,2fr);gap:40px}
-  .ax-back{padding-top:8px;font-size:15px;align-self:start}
-  .ax-k{margin-top:0;font-size:14px}
-  .ax-t{margin-top:20px}
-  .ax-lede{margin-top:24px}
-  .ax-by{margin-top:32px}
-}
+/* ---------- the banner: the author line, the level ---------- */
+.ax-bn .bn-tags .ax-lv{display:block;margin-top:2px;color:#C7C7CC}
 
-/* ---------- the picture ---------- */
-.ax-hero{margin:0;background:var(--pg)}
-.ax-hero img{width:100%;height:auto;background:var(--pnl)}
-.ax-hero.grey img{filter:grayscale(1)}
-.ax-hero figcaption{margin-top:8px;padding:0 var(--gut);font-size:13px;color:var(--mute)}
-@media (min-width:700px){
-  .ax-hero{width:100%;max-width:1600px;margin:0 auto;padding:0 var(--gut)}
-  .ax-hero img{border-radius:var(--r)}
-  .ax-hero figcaption{padding:0}
-}
+/* ---------- the reading column (version 2): the side list on the left, sticky; on the right the cover, the lead block
+   and the body in one column, 28px apart ---------- */
+.cv .ax{display:block;background:var(--pg)}
+.ax-main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(32px,5.6vw,80px);align-items:start;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(80px,10.5vw,160px)}
+.ax-col{display:flex;flex-direction:column;gap:28px;min-width:0;max-width:816px}
+.ax-cover{margin:0}
+.ax-cover img{display:block;width:100%;height:auto;border-radius:18px;background:var(--pnl)}
+.ax-cover.grey img{filter:grayscale(1)}
+.ax-cover figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--mute)}
+/* a lead block (The 1% No. 2: figures at a glance, the playbook link, the section bar) sits between the cover and the
+   body, in the reading column. display:contents, so its sticky section bar sticks for the whole article. */
+.ax-lead{display:contents}
+.cv .ax .w{width:100%;max-width:1240px;margin:0 auto;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.cv .ax .ax-col .w{max-width:none;padding-left:0;padding-right:0}
 
-/* ---------- the reading column (and, on a desktop, the contents list beside it) ---------- */
-.ax .w{width:100%;max-width:1600px;margin:0 auto;padding:0 var(--gut)}
-.ax .w.ax-w{max-width:calc(720px + 2*var(--gut))}
-.ax-hero+.w{margin-top:clamp(32px,26.1px + 1.524vw,48px)}
-.ax-main{width:100%;max-width:calc(720px + 2*var(--gut));margin:0 auto;padding:clamp(40px,28.1px + 3.048vw,72px) var(--gut) clamp(72px,57.1px + 3.81vw,112px)}
-.ax-toc{display:none}
-@media (min-width:1024px){
-  .ax-has-toc .ax-main{max-width:1600px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:56px;align-items:start}
-  .ax-toc{display:flex;flex-direction:column;position:sticky;top:104px;max-height:calc(100vh - 128px);overflow:auto}
-  .ax-toc-h{margin-bottom:10px;font-size:13px;font-weight:600}
-  .ax-toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;line-height:1.35;font-weight:500;transition:color .25s}
-  .ax-toc a span{font-weight:600;color:var(--bb-signal);font-variant-numeric:tabular-nums}
-  .ax-toc.live a{color:var(--mute)}
-  .ax-toc.live a.read,.ax-toc a:hover{color:var(--ink)}
-  .ax-toc a[aria-current]{box-shadow:inset 2px 0 0 var(--bb-signal);padding-left:10px;margin-left:-10px;grid-template-columns:28px minmax(0,1fr)}
+/* ---------- the side list: numbers for numbered sections, a small square for the others; the one being read is
+   semibold, its square red ---------- */
+.ax-toc{position:sticky;top:96px;display:flex;flex-direction:column;max-height:calc(100vh - 120px);overflow:auto;font-size:14.5px}
+.ax-toc-h{margin-bottom:10px;font-size:13px;font-weight:600;line-height:1.6}
+.ax-toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;padding:10px 0;border-top:1px solid var(--line);color:var(--mute);text-decoration:none;line-height:1.35;transition:color .2s}
+.ax-toc a b{font-weight:600;color:var(--bb-signal);font-variant-numeric:tabular-nums}
+.ax-toc a i{width:6px;height:6px;margin-top:.5em;border-radius:1px;background:#D2D2D7}
+[data-theme="dark"] .ax-toc a i{background:#48484A}
+.ax-toc a:hover,.ax-toc a[aria-current]{color:var(--ink)}
+.ax-toc a[aria-current]{font-weight:600}
+.ax-toc a[aria-current] i{background:var(--bb-signal)}
+.ax-toc a:focus-visible{outline:2px solid var(--bb-signal);outline-offset:2px}
+@media (max-width:860px){
+  .ax-main{grid-template-columns:minmax(0,1fr)}
+  .ax-toc{position:static;max-height:none;overflow:visible}
 }
+/* The 1% No. 2 has its own section bar in its lead: from 861px the side list (the same sections) takes its place;
+   below that the side list gives way to the bar, which sticks under the header as the reader goes */
+@media (min-width:861px){.ax-leadnav .sc-bar{display:none}.cv .ax-leadnav .ax-body .sc-sec{scroll-margin-top:96px}}
+@media (max-width:860px){.ax-leadnav .ax-toc{display:none}.ax-leadnav .ax-main{gap:0}}
 
-/* ---------- keep reading ---------- */
-.ax-more{padding:clamp(56px,51.1px + 1.524vw,72px) 0 clamp(72px,64.2px + 2.286vw,96px)}
-.ax-more-k{display:block;font-size:14px;font-weight:500;color:var(--mute)}
-.ax-more-g{margin-top:20px;display:grid;gap:12px}
-.ax-tz{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:var(--r);background:var(--pnl);color:var(--ink);text-decoration:none;transition:background .25s}
-[data-theme="dark"] .ax-tz{background:var(--pnl)}
-.ax-tz:hover{background:var(--pnl2)}
-.ax-tz img{width:96px;height:72px;border-radius:var(--r);object-fit:cover}
-.ax-tz>span{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ax-tz-k{font-size:12px;color:var(--mute)}
-.ax-tz-t{font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.02em;text-wrap:pretty}
-.ax-all{display:inline-block;margin-top:20px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
-.ax-all:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bb-signal)}
-@media (min-width:700px){.ax-more-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sec2.ax-more{background:var(--sec2)}
+/* ---------- keep reading: two entry cards (journal.css's .ents), on grey ---------- */
+.ax-more .eyb+.ents{margin-top:28px}
+.ents.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+@media (max-width:600px){.ents.two{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- body: ported from the earlier design (public/site/css/journal-article.*.css, which holds
    v11/journal.css and v13/article.css), only the rules for the article body. Colours and type moved onto v14.
@@ -461,27 +439,85 @@ html[data-theme=dark] .dg-card.ink ul li,html[data-theme=dark] .dg-card.ink .dg-
 html[data-theme=dark] .ax-body mark.hl{color:var(--ax-sig-dk)}
 /*</ported>*/
 
-/* ---------- body on the v14 design (after the ported rules, so these win) ---------- */
-.ax-body{padding:0;font-size:clamp(17px,15.5px + .381vw,21px);line-height:1.6;letter-spacing:-.01em;min-width:0;overflow-wrap:break-word}
-.ax-body>*+*{margin-top:1.15em}
-.ax-body h2{margin-top:1.9em;font-family:var(--bb-display);font-weight:400;font-size:clamp(28px,22.8px + 1.333vw,44px);line-height:1.05;letter-spacing:.005em;text-transform:uppercase;text-wrap:balance;scroll-margin-top:96px}
-.ax-body>h2:first-child{margin-top:0}
-.ax-body h2+*{margin-top:.8em}
-.ax-body h3{font-family:var(--bb-sans);font-weight:600;letter-spacing:-.028em}
-.ax-body blockquote{margin:1.6em 0;padding-left:18px;border-left:3px solid var(--bb-signal);font-size:clamp(21px,19.9px + .286vw,24px);font-weight:600;line-height:1.35;letter-spacing:-.025em}
-.ax-body a{text-decoration-color:var(--mute)}
-.ax-body a:hover{text-decoration-color:var(--bb-signal)}
-.ax-body mark.hl{background:none;color:var(--ax-sig-tx);font-weight:600}
-.ax-body figure img{border-radius:var(--r)}
-.ax-body figcaption{font-size:13px}
-/* Next to the desktop contents list, wide figures and diagrams fill the reading column instead of breaking out of it. */
-@media (min-width:1024px){
-  .ax-has-toc .ax-body :is(.ax-fig,.dg,.ax-shot,.ax-pair,.sc-bk){width:auto;margin-left:0;margin-right:0;translate:none}
+/* ---------- the body, clear version (after the ported rules, so these win) ---------- */
+.cv .ax-body{padding:0;min-width:0;font-size:21px;line-height:1.6;letter-spacing:-.01em;color:var(--ink);overflow-wrap:break-word;text-wrap:pretty}
+.cv .ax-body>*{margin-top:0;margin-bottom:0}
+.cv .ax-body>*+*{margin-top:28px}
+/* wide figures and diagrams stay in the reading column (the earlier design let them break out of it) */
+.cv .ax-body :is(.ax-fig,.dg,.ax-shot,.ax-pair,.sc-bk){width:auto;margin-left:0;margin-right:0;translate:none}
+/* the standfirst: a short first paragraph, in the display face */
+.cv .ax-body .ax-first{font:400 clamp(26px,2.22vw,32px)/1.25 var(--bb-display);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance}
+.cv .ax-body .ax-first mark.hl{font-weight:400}
+/* sections (version 2): a light hairline above each, the label row ("01 / 05" in red on the left, the date on the right)
+   when the section is numbered, the headline in the display face ending in a red full stop (added by v14-journal.ts) */
+.cv .ax-body>h2,.cv .ax-body>.ax-sk{padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.cv .ax-body h2{font:400 clamp(30px,3.2vw,46px)/.98 var(--bb-display);letter-spacing:.005em;text-transform:uppercase;text-wrap:balance;scroll-margin-top:96px}
+.cv .ax-body h2 .stop{color:var(--bb-signal)}
+.cv .ax-body .ax-sk{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:600;line-height:1.6;letter-spacing:0;color:var(--mute)}
+.cv .ax-body .ax-sk span:first-child{color:var(--bb-signal)}
+.cv .ax-body .ax-sk+h2{margin-top:16px;padding-top:0;border-top:0}
+.ax-num{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cv .ax-body h3{font-family:var(--bb-sans);font-size:clamp(20px,1.7vw,22px);font-weight:600;line-height:1.25;letter-spacing:-.028em}
+.cv .ax-body h2+*{margin-top:28px}
+.cv .ax-body h3+*{margin-top:12px}
+/* the pull line and any quote: the export's red-ruled quote */
+.cv .ax-body :is(.ax-pull,blockquote){padding-left:18px;border-left:3px solid var(--bb-signal);font-size:23px;font-weight:600;line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
+.cv .ax-body a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--mute)}
+.cv .ax-body a:hover{text-decoration-color:var(--bb-signal)}
+.cv .ax-body mark.hl{background:none;color:var(--ax-sig-tx);font-weight:600}
+/* pictures */
+.cv .ax-body figure img{border-radius:12px;background:var(--pnl);box-shadow:none}
+.cv .ax-body figcaption{margin-top:8px;font-size:13px;line-height:1.5;color:var(--mute);text-align:left}
+.cv .ax-body .ax-fig figcaption{max-width:none;margin-left:0;margin-right:0}
+/* In the real world */
+.cv .ax-body .ax-note{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:18px;background:var(--pnl);font-size:17px;line-height:1.55;letter-spacing:0}
+.cv .ax-body .ax-note h4{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;line-height:1.6;letter-spacing:0}
+.cv .ax-body .ax-note h4::before{content:"";flex:none;width:6px;height:6px;border-radius:1px;background:var(--bb-signal)}
+.cv .ax-body .ax-note p{margin:0;padding:0;border:0}
+.cv .ax-body .ax-note p+p{padding-top:10px;border-top:1px solid var(--line)}
+/* This week, and the prompt that goes with it: one black card (black in both themes), the prompt in its own box with
+   its Copy button under it. A prompt on its own is the same card. */
+.cv .ax-body .ax-do{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:18px;background:#000;color:#F5F5F7}
+.cv .ax-body .ax-do b{display:block;font:600 13px/1.6 var(--bb-sans);letter-spacing:0;text-transform:none;color:var(--bb-signal)}
+.cv .ax-body .ax-do b::before{content:none}
+.cv .ax-body .ax-do>span{font-size:20px;line-height:1.45;letter-spacing:-.02em;font-weight:500}
+.cv .ax-body .ax-do mark.hl{color:var(--ax-sig-dk)}
+.cv .ax-body .ax-do a{text-decoration-color:#A1A1A6}
+.cv .ax-body .ax-code{display:grid;gap:14px;padding:28px;border-radius:18px;background:#000;color:#F5F5F7;box-shadow:none}
+.cv .ax-body .ax-do:has(+.ax-code){border-radius:18px 18px 0 0;padding-bottom:0}
+.cv .ax-body .ax-do+.ax-code{margin-top:0;padding-top:14px;border-radius:0 0 18px 18px}
+.cv .ax-body .ax-code pre{justify-self:stretch;margin:0;padding:16px;border-radius:10px;background:rgba(255,255,255,.08);font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;color:#E8E8ED;white-space:pre-wrap;word-break:break-word;overflow:visible}
+.cv .ax-body .ax-code .ax-fill{color:var(--ax-sig-dk)}
+.cv .ax-body .ax-copy{position:static;min-height:36px;padding:0 12px;border:0;border-radius:6px;background:var(--ink);color:var(--pg);font:500 13px/1 var(--bb-sans);cursor:pointer;transition:background .2s,color .2s}
+.cv .ax-body .ax-copy:hover{background:var(--bb-signal);color:#fff}
+.cv .ax-body .ax-copy.on{background:var(--bb-signal);color:#fff}
+.cv .ax-body .ax-copy:focus-visible{outline:2px solid var(--bb-signal);outline-offset:2px}
+[data-theme="dark"] .cv .ax-body :is(.ax-do,.ax-code){box-shadow:inset 0 0 0 1px #2C2C2E}
+[data-theme="dark"] .cv .ax-body .ax-do:has(+.ax-code){box-shadow:inset 1px 1px 0 #2C2C2E,inset -1px 0 0 #2C2C2E}
+[data-theme="dark"] .cv .ax-body .ax-do+.ax-code{box-shadow:inset 1px -1px 0 #2C2C2E,inset -1px 0 0 #2C2C2E}
+.cv .ax-body .ax-mail.ink{background:#000;color:#F5F5F7}
+/* diagrams: a ruled box, its title in the body face; the article's own list of sections is the export's list */
+.cv .ax-body .dg{padding:clamp(22px,2.6vw,32px);border-radius:18px;background:none;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:1.45;letter-spacing:0}
+.cv .ax-body .dg-h{margin:0 0 16px;font:600 17px/1.35 var(--bb-sans);letter-spacing:-.02em}
+.cv .ax-body .dg-h em{color:inherit}
+.cv .ax-body .dg-card{border-radius:14px;background:var(--pnl);box-shadow:none}
+.cv .ax-body .dg-card.ink{background:#000;color:#F5F5F7}
+html[data-theme=dark] .cv .ax-body .dg-card:not(.ink){background:var(--pnl);box-shadow:none;color:var(--ink)}
+html[data-theme=dark] .cv .ax-body .dg-card.ink{background:#000;box-shadow:inset 0 0 0 1px #2C2C2E}
+.cv .ax-body .dg:has(.dg-tocard){padding:0;box-shadow:none}
+.cv .ax-body .dg:has(.dg-tocard) .dg-h{margin:0 0 12px;font:400 clamp(28px,2.5vw,36px)/.98 var(--bb-display);letter-spacing:.005em;text-transform:uppercase}
+.cv .ax-body .dg-tocard{padding:0;border-radius:0;background:none;box-shadow:none}
+.cv .ax-body .dg-toc li+li{border-top:0}
+.cv .ax-body .dg-toc a{grid-template-columns:40px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-size:18px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
+.cv .ax-body .dg-toc .n{font:600 14px/1.25 var(--bb-sans);letter-spacing:0;color:var(--bb-signal)}
+.cv .ax-body .dg-toc .d{font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute)}
+@media (max-width:520px){.cv .ax-body .dg-toc a{grid-template-columns:32px minmax(0,1fr)}}
+/* tables */
+.cv .ax-body .ax-table{font-size:16px}
+/* The 1% No. 2's sections keep their own kicker; their headlines take the display face without the rule */
+.cv .ax.sc .ax-body .sc-sec h2{margin-top:14px;padding-top:0;border-top:0;font-size:clamp(32px,3.06vw,44px);line-height:.98;letter-spacing:.005em}
+.cv .ax.sc .ax-body .sc-sec h2+p{font-size:clamp(19px,1.7vw,22px)}
+@media (max-width:600px){
+  .cv .ax-body .ax-do,.cv .ax-body .ax-code{padding:22px}
+  .cv .ax-body .ax-do+.ax-code{padding-top:14px}
 }
-/* Black blocks (prompts, sample emails): black in both themes, as the design's "This week" card; fill-ins in light red. */
-.ax-body .ax-code,.ax-body .ax-mail.ink{background:#000;color:#F5F5F7}
-[data-theme="dark"] .ax-body .ax-code,[data-theme="dark"] .ax-body .ax-mail.ink{background:#1C1C1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.ax-body .ax-code .ax-fill{color:var(--ax-sig-dk)}
-.ax-body .ax-copy{border:0;background:rgba(255,255,255,.14);color:#F5F5F7;cursor:pointer}
-.ax-body .ax-copy:hover,.ax-body .ax-copy.on{background:#F5F5F7;color:#000}
-[data-theme="dark"] .dg-n{color:#000}

@@ -1,133 +1,109 @@
-<!--page title="For founders · Benjamin Brown®" description="Someone senior to design, build and ship your product, without the full-time hire." css="motion,founders"-->
+<!--page title="For founders · Benjamin Brown®" description="Someone senior to design, build and ship your product, without the full-time hire." look="clear" css="founders"-->
 <main id="main">
 
-<!-- HERO -->
-<section class="fhero" id="top">
-  <img class="fhero-img bbm-par" src="/v14/img/ben-stair-1200.webp" srcset="/v14/img/ben-stair-700.webp 700w, /v14/img/ben-stair-1200.webp 1200w" sizes="(orientation: portrait) 100vh, 100vw" width="1200" height="1103" alt="Ben on a staircase by a tall window, looking at his phone" fetchpriority="high">
-  <div class="fhero-shade" aria-hidden="true"></div>
-  <div class="fhero-in bbm-lift">
-    <span class="fhero-k"><span class="sig">For founders</span> / Products from scratch</span>
-    <h1 class="fhero-h">
-      <span class="bbm-rise"><span>Building a product</span></span>
-      <span class="bbm-rise"><span>from scratch<span class="stop">?</span></span></span>
-    </h1>
-    <p class="fhero-p bbm-late">I've shipped twenty-six products since 2009. If you need someone senior to design it, build it and get it live, without the full-time hire, this is the page for you.</p>
-    <div class="fhero-go bbm-later">
-      <button type="button" class="btn on-dark" data-bb-book><span>Let's grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
-      <span>Virtual or in person · 30 minutes</span>
-    </div>
-  </div>
-</section>
-<div class="cut cut-up to-sec2" aria-hidden="true"></div>
-
-<!-- 01 WORKING TOGETHER -->
-<section class="sec sec2 ways" id="pricing">
+<!-- BANNER: the inner banner with a photograph, ending in a red question mark -->
+<section class="bn bn-in has-photo" id="top" style="--k:6.316;--km:6.316" aria-label="Introduction">
+  <script>(function(s){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;s.classList.add('pre');setTimeout(function(){s.classList.remove('pre');var n=s.querySelector('.bn-nb');if(n)n.classList.add('in')},5000)})(document.currentScript.parentElement)</script>
+  <picture class="bn-photo"><img src="/v14/img/ben-stair-1200.webp" srcset="/v14/img/ben-stair-700.webp 700w, /v14/img/ben-stair-1200.webp 1200w" sizes="(max-width:600px) 700px, 100vw" width="1200" height="1103" alt="Ben on a staircase by a tall window, looking at his phone" style="object-position:60% 30%" fetchpriority="high" decoding="async"></picture>
   <div class="wrap">
-    <div class="ways-head">
-      <div>
-        <div class="lbl inl"><span class="lbl-a"><i class="sq"></i><b>01</b> / Working together</span><span class="lbl-b">Two ways</span></div>
-        <h2 class="h2 ways-h bbm-in">Two ways to build it<span class="stop">.</span></h2>
-      </div>
-      <div class="ways-say">
-        <p>Your price comes once we've agreed the result you're after.</p>
-        <div class="seg" role="group" aria-label="Currency">
-          <button type="button" data-cur-set="gbp" aria-pressed="false">£ GBP</button>
-          <button type="button" data-cur-set="usd" aria-pressed="true">$ USD</button>
-        </div>
+    <div class="bn-hl">
+      <h1 class="bn-h" aria-label="Building a product from scratch?"><span class="bn-t1">Building a product</span> <span class="bn-big"><span class="ln"><span>from scratch<i class="bn-q" aria-hidden="true">?</i></span></span></span></h1>
+      <div class="bn-nb">
+        <svg class="mark bn-ad" viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M42 6 C 26 6, 12 14, 7 38"/><path pathLength="1" d="M7 40 L1 29"/><path pathLength="1" d="M7 40 L15 30"/></svg>
+        <p class="bn-note pen write">Twenty-six shipped<svg class="mark bn-au" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M4 90 C 34 96, 66 90, 76 66 C 86 42, 72 18, 40 14"/><path pathLength="1" d="M40 14 L52 4"/><path pathLength="1" d="M40 14 L50 26"/></svg></p>
       </div>
     </div>
-    <div class="plans">
-      <article class="plan bbm-in">
-        <div class="plan-top"><h3>Project</h3><span class="tag line"><i class="sq"></i>Fixed</span></div>
-        <div class="plan-p"><span>From</span><span class="num">{{cur.project}}</span><span>fixed scope</span></div>
-        <p class="plan-say">A defined problem. A fixed scope. A shipped outcome.</p>
-        <p class="plan-for">Best when the brief is clear, the timeline is tight and you need one person to own delivery, end to end.</p>
-        <ul class="plan-list">
-          <li>{{icon.check}}Starts with a discovery week, included in the price</li>
-          <li>{{icon.check}}Product design, properly finished</li>
-          <li>{{icon.check}}Built and deployed, front to back</li>
-          <li>{{icon.check}}Two rounds of changes after launch</li>
-          <li>{{icon.check}}Four to twelve weeks</li>
+    <div class="bn-strip">
+      <p class="bn-say">I've shipped twenty-six. If you need someone senior to design it, build it and get it live, without the full-time hire, this is the page for you.</p>
+      <div class="bn-xs"><button type="button" class="btn on-dark" data-bb-book><span>Grab a coffee</span><span class="arr" aria-hidden="true">→</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- TWO WAYS TO BUILD IT: the prices in both currencies (site/facts.json), with the £/$ switch -->
+<section class="sec sec2 fd-ways" id="pricing" aria-labelledby="h-ways">
+  <div class="wrap">
+    <div class="fd-head">
+      <div>
+        <p class="eyb">Working together · Two ways</p>
+        <h2 class="fd-h rise" id="h-ways">Two ways to build it<span class="stop">.</span></h2>
+      </div>
+      <div class="fd-hs">
+        <p>Your price comes once we've agreed the result you're after.</p>
+        <div class="seg" role="group" aria-label="Currency"><button type="button" data-cur-set="gbp" aria-pressed="false">£ GBP</button><button type="button" data-cur-set="usd" aria-pressed="true">$ USD</button></div>
+      </div>
+    </div>
+    <div class="fd-plans">
+      <article class="fd-plan rise" aria-labelledby="h-project">
+        <div class="fd-top"><h3 id="h-project">Project</h3><span class="fd-chip">Fixed</span></div>
+        <p class="fd-price"><span>From</span><b>{{cur.project}}</b><span>fixed scope</span></p>
+        <p class="fd-what">A defined problem. A fixed scope. A shipped outcome.</p>
+        <p class="fd-when">Best when the brief is clear, the timeline is tight and you need one person to own delivery, end to end.</p>
+        <ul class="fd-list">
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>A discovery week to start</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>Product design, properly finished</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>Built and deployed, front to back</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>Two rounds of post-launch iteration</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>4 to 12 week engagements</li>
         </ul>
-        <div class="plan-go"><button type="button" class="btn sec" data-bb-book><span>Let's grab a coffee</span><span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="fd-go"><button type="button" class="btn sec" data-bb-book><span>Grab a coffee</span><span class="arr" aria-hidden="true">→</span></button></div>
       </article>
-      <article class="plan plan-dark dark bbm-in">
-        <div class="plan-top"><h3>Ongoing</h3><span class="tag glass"><i class="sq"></i>Retainer</span></div>
-        <div class="plan-p"><span>From</span><span class="num">{{cur.subscription}}</span><span>a month</span></div>
-        <p class="plan-say">An embedded builder for as long as you need one.</p>
-        <p class="plan-for">For founders who need someone senior to design and build, without the full-time hire.</p>
-        <ul class="plan-list">
-          <li>{{icon.check}}One or two days a week, embedded</li>
-          <li>{{icon.check}}Architecture, hiring and keeping delivery on track</li>
-          <li>{{icon.check}}Reporting your investors can actually read</li>
-          <li>{{icon.check}}Each piece built, taught and handed over, so your team runs it</li>
-          <li>{{icon.check}}Rolling monthly. Pause or stop with 30 days' notice</li>
+      <article class="fd-plan ink rise" aria-labelledby="h-sub">
+        <div class="fd-top"><h3 id="h-sub">Subscription</h3><span class="fd-chip">Retainer</span></div>
+        <p class="fd-price"><span>From</span><b>{{cur.subscription}}</b><span>a month · retainer</span></p>
+        <p class="fd-what">An embedded builder for as long as you need one.</p>
+        <p class="fd-when">For founders who need someone senior to design and build, without the full-time hire.</p>
+        <ul class="fd-list">
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>One or two days a week, embedded</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>Architecture, hiring and keeping delivery on track</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>Reporting your investors can actually read</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>Pause or cancel with 30 days' notice</li>
+          <li><svg class="tk" viewBox="0 0 240 240" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M25.0 125.0 L60.0 90.0 L100.0 130.0 L185.0 45.0 L220.0 80.0 L100.0 200.0Z"/></svg>Rolling monthly</li>
         </ul>
-        <div class="plan-go"><button type="button" class="btn on-dark" data-bb-book><span>Let's grab a coffee</span><span class="arr" aria-hidden="true">→</span></button></div>
+        <div class="fd-go"><button type="button" class="btn on-dark" data-bb-book><span>Grab a coffee</span><span class="arr" aria-hidden="true">→</span></button></div>
       </article>
     </div>
   </div>
 </section>
-<div class="cut cut-down to-black" aria-hidden="true"></div>
 
-<!-- 02 THE PROOF -->
-<section class="sec dark proof" id="proof">
-  <div class="wrap proof-in">
-    <div class="proof-say">
-      <div class="lbl inl"><span class="lbl-a"><b class="sig">02</b> / The proof</span><span class="lbl-b">A selection</span></div>
-      <h2 class="h2 proof-h bbm-in">Six products.<br>One pair of hands<span class="stop">.</span></h2>
-      <p class="lede">Six products, picked to show the range: three live, two in beta and one still in build (that one is not counted in the twenty-six shipped). Each one designed and built by the person you'd be talking to.</p>
+<!-- THE PROOF: six products -->
+<section class="sec dark fd-proof" id="proof" aria-labelledby="h-proof">
+  <div class="wrap fd-proof-in">
+    <div>
+      <p class="eyb">The proof · Six products</p>
+      <h2 class="fd-h2 rise" id="h-proof">Six products.<br>One pair of hands<span class="stop">.</span></h2>
+      <p class="fd-proof-p">Each one designed, built and run by the person you'd be talking to.</p>
+      <a class="btn sec on-dark" href="/work"><span>All case studies</span><span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <ul class="prods">
-      <li class="prod bbm-in">
-        <img src="/v14/img/logo-warrantyos-on-dark.webp" width="407" height="60" alt="WarrantyOS" loading="lazy" decoding="async">
-        <p>£4.12m revenue in 24 months. Eight people.</p>
-        <span class="state live"><i></i>Live</span>
-      </li>
-      <li class="prod bbm-in">
-        <img src="/v14/img/logo-taskbox-on-dark.webp" width="387" height="60" alt="Taskbox" loading="lazy" decoding="async">
-        <p>Proof of work, from WhatsApp.</p>
-        <span class="state"><i></i>Beta</span>
-      </li>
-      <li class="prod bbm-in">
-        <img src="/v14/img/logo-govscape-on-dark.webp" width="344" height="60" alt="Govscape" loading="lazy" decoding="async">
-        <p>Forty spreadsheets, one baseline.</p>
-        <span class="state live"><i></i>Live</span>
-      </li>
-      <li class="prod bbm-in">
-        <img src="/v14/img/logo-wilbolaw-on-dark.webp" width="390" height="60" alt="WilboLaw" loading="lazy" decoding="async">
-        <p>What took a call takes a form.</p>
-        <span class="state live"><i></i>Live</span>
-      </li>
-      <li class="prod bbm-in">
-        <img src="/v14/img/logo-ascra-on-dark.webp" width="283" height="60" alt="Ascra" loading="lazy" decoding="async">
-        <p>Set the goal. Bring your own agents.</p>
-        <span class="state"><i></i>Beta</span>
-      </li>
-      <li class="prod bbm-in">
-        <img src="/v14/img/logo-ghostmode-on-dark.webp" width="313" height="60" alt="Ghost Mode" loading="lazy" decoding="async">
-        <p>Goal tracking without the audience.</p>
-        <span class="state"><i></i>In build</span>
-      </li>
+    <ul class="fd-prods">
+          <li class="rise"><img src="/v14/img/logo-warrantyos-on-dark.webp" width="407" height="60" alt="WarrantyOS" loading="lazy" decoding="async"><p><span class="gbp">£4.12m</span><span class="usd">$5.44m</span> revenue in 24 months. Eight people.</p><span class="st">Live</span></li>
+          <li class="rise"><img src="/v14/img/logo-taskbox-on-dark.webp" width="387" height="60" alt="Taskbox" loading="lazy" decoding="async"><p>Proof of work, from WhatsApp.</p><span class="st grey">Beta</span></li>
+          <li class="rise"><img src="/v14/img/logo-govscape-on-dark.webp" width="344" height="60" alt="Govscape" loading="lazy" decoding="async"><p>Forty spreadsheets, one baseline.</p><span class="st">Live</span></li>
+          <li class="rise"><img src="/v14/img/logo-wilbolaw-on-dark.webp" width="390" height="60" alt="WilboLaw" loading="lazy" decoding="async"><p>What took a call takes a form.</p><span class="st">Live</span></li>
+          <li class="rise"><img src="/v14/img/logo-ascra-on-dark.webp" width="283" height="60" alt="Ascra" loading="lazy" decoding="async"><p>Set the goal. Bring your own agents.</p><span class="st grey">Beta</span></li>
+          <li class="rise"><img src="/v14/img/logo-ghostmode-on-dark.webp" width="313" height="60" alt="Ghost Mode" loading="lazy" decoding="async"><p>Goal tracking without the audience.</p><span class="st grey">In build</span></li>
     </ul>
-    <div class="proof-go"><a class="btn sec on-dark" href="/work"><span>All case studies</span><span class="arr" aria-hidden="true">→</span></a></div>
   </div>
+  <div class="wrap"><p class="fxn usd">WarrantyOS's revenue was earned in pounds. Shown here in dollars at $1.32 to £1.</p></div>
 </section>
 
 </main>
 
 <!--closing-->
-<section class="next" id="ask" aria-labelledby="next-h">
-  <div class="lbl inl"><span class="lbl-a"><b class="sig">03</b> / The next step</span><span class="lbl-b">Thirty minutes</span></div>
-  <div class="next-in">
-    <h2 class="h2 next-h bbm-in" id="next-h">Tell me what<br class="br-d"> you're building<span class="stop">.</span></h2>
-    <div class="next-say">
-      <p class="lede">Thirty minutes, virtual or in person. You'll know by the end whether I'm the right person for it.</p>
-      <div class="btns">
-        <button type="button" class="btn on-dark" data-bb-book><span>Let's grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
+<div class="cl" id="ask">
+  <p class="eyb">The next step · Thirty minutes</p>
+  <div class="cl-main">
+    <div>
+      <h2 class="cl-h rise">Tell me what<br>you're building<span class="stop">.</span></h2>
+      <p class="pen write rise">Thirty minutes<svg class="mark" viewBox="0 0 90 100" aria-hidden="true"><path pathLength="1" d="M4 90 C 34 96, 66 90, 76 66 C 86 42, 72 18, 40 14"/><path pathLength="1" d="M40 14 L52 4"/><path pathLength="1" d="M40 14 L50 26"/></svg></p>
+    </div>
+    <div class="cl-side">
+      <p>Thirty minutes, virtual or in person. You'll know by the end whether I'm the right person for it.</p>
+      <div class="cl-acts">
+        <button type="button" class="btn on-dark" data-bb-book><span>Grab a coffee</span><span class="arr" aria-hidden="true">→</span></button>
+        <a class="btn sec on-dark" href="/work"><span>See the work</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <button type="button" class="next-ask" data-bb-chat>Not sure yet? <u>Ask Harvey</u>, my AI assistant →</button>
     </div>
   </div>
-</section>
+</div>
 <!--/closing-->
